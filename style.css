@@ -3,7 +3,7 @@
    Cambia estos valores y cambiará toda la web a la vez.
    ========================================================= */
 :root {
-  --color-principal: #ff6b4a;   /* naranja: botones y detalles */
+  --color-principal: ##5e76ff;   /* naranja: botones y detalles */
   --color-texto: #1d1d1f;       /* casi negro */
   --color-suave: #6e6e73;       /* gris para textos secundarios */
   --color-fondo: #ffffff;
