@@ -3,7 +3,7 @@
    Cambia estos valores y cambiará toda la web a la vez.
    ========================================================= */
 :root {
-  --color-principal: ##5e76ff;   /* naranja: botones y detalles */
+  --color-principal: #5e76ff;   /* azul: botones y detalles */
   --color-texto: #1d1d1f;       /* casi negro */
   --color-suave: #6e6e73;       /* gris para textos secundarios */
   --color-fondo: #ffffff;
@@ -82,7 +82,7 @@ a {
 
 .boton:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(255, 107, 74, 0.35);
+  box-shadow: 0 8px 20px rgba(94, 118, 255, 0.35);
 }
 
 .boton-secundario {
@@ -111,7 +111,7 @@ a {
 
 .etiqueta {
   display: inline-block;
-  background: #fff0ec;
+  background: #eef1ff;
   color: var(--color-principal);
   font-weight: 600;
   font-size: 0.9rem;
