@@ -1,0 +1,248 @@
+/* =========================================================
+   1. VARIABLES DE COLOR
+   Cambia estos valores y cambiará toda la web a la vez.
+   ========================================================= */
+:root {
+  --color-principal: #ff6b4a;   /* naranja: botones y detalles */
+  --color-texto: #1d1d1f;       /* casi negro */
+  --color-suave: #6e6e73;       /* gris para textos secundarios */
+  --color-fondo: #ffffff;
+  --color-fondo-gris: #f5f5f7;
+  --radio: 16px;                /* lo redondeadas que son las esquinas */
+}
+
+/* =========================================================
+   2. BASE: cosas que afectan a toda la página
+   ========================================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth; /* al pulsar un enlace del menú, baja suavemente */
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================================
+   3. MENÚ DE ARRIBA
+   ========================================================= */
+.menu {
+  position: sticky;   /* se queda pegado arriba al hacer scroll */
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #eee;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.logo span {
+  color: var(--color-principal);
+}
+
+.menu nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* =========================================================
+   4. BOTONES
+   ========================================================= */
+.boton {
+  display: inline-block;
+  background: var(--color-principal);
+  color: white;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 999px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.boton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 107, 74, 0.35);
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--color-texto);
+  border: 2px solid var(--color-texto);
+}
+
+.boton-secundario:hover {
+  box-shadow: none;
+}
+
+.boton-pequeno {
+  padding: 8px 18px;
+}
+
+/* =========================================================
+   5. PORTADA
+   ========================================================= */
+.portada {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 24px 80px;
+  text-align: center;
+}
+
+.etiqueta {
+  display: inline-block;
+  background: #fff0ec;
+  color: var(--color-principal);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 4rem); /* tamaño que se adapta a la pantalla */
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.subtitulo {
+  color: var(--color-suave);
+  font-size: 1.15rem;
+  max-width: 640px;
+  margin: 24px auto 36px;
+}
+
+.botones {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* =========================================================
+   6. SECCIONES Y TARJETAS
+   ========================================================= */
+.seccion {
+  padding: 80px 24px;
+  text-align: center;
+}
+
+.seccion-gris {
+  background: var(--color-fondo-gris);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.intro-seccion {
+  color: var(--color-suave);
+  margin-bottom: 40px;
+}
+
+/* La rejilla de tarjetas: se reorganiza sola según el ancho de pantalla */
+.tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 1100px;
+  margin: 40px auto 0;
+  text-align: left;
+}
+
+.tarjeta {
+  background: white;
+  border: 1px solid #eee;
+  border-radius: var(--radio);
+  padding: 28px;
+}
+
+.tarjeta h3 {
+  margin: 12px 0 8px;
+}
+
+.tarjeta p {
+  color: var(--color-suave);
+}
+
+.icono {
+  font-size: 2rem;
+}
+
+/* Tarjetas de proyecto */
+.miniatura {
+  height: 140px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 3rem;
+}
+
+.estado {
+  display: inline-block;
+  margin-top: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-suave);
+}
+
+.proximamente {
+  opacity: 0.7;
+}
+
+/* =========================================================
+   7. CONTACTO Y PIE
+   ========================================================= */
+.contacto .intro-seccion {
+  margin-bottom: 28px;
+}
+
+footer {
+  text-align: center;
+  padding: 32px 24px;
+  color: var(--color-suave);
+  font-size: 0.9rem;
+  border-top: 1px solid #eee;
+}
+
+/* =========================================================
+   8. MÓVIL: reglas que solo se aplican en pantallas pequeñas
+   ========================================================= */
+@media (max-width: 600px) {
+  .menu nav a:not(.boton) {
+    display: none; /* en el móvil escondemos los enlaces y dejamos solo "Contacto" */
+  }
+
+  .portada {
+    padding: 60px 20px 50px;
+  }
+
+  .seccion {
+    padding: 60px 20px;
+  }
+}
