@@ -376,3 +376,24 @@ footer p + p { margin-top: 6px; }
   .barra-movil svg { width: 17px; height: 17px; }
   footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
+
+/* ============ 11. AVISO DE LOS BOTONES DE DEMO ============ */
+.aviso-demo {
+  position: fixed;
+  left: 50%;
+  top: 20px;
+  z-index: 50;
+  max-width: calc(100% - 32px);
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--espresso);
+  color: var(--papel);
+  font-size: 0.9rem;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(42,29,22,0.3);
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms var(--ease-out);
+}
+.aviso-demo.visible { opacity: 1; transform: translate(-50%, 0); }

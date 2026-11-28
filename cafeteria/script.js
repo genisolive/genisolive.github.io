@@ -24,3 +24,22 @@ if (hora >= abre && hora < cierra) {
 document.querySelectorAll(".horario tr").forEach((fila) => {
   if (fila.dataset.dias.split(",").includes(String(dia))) fila.classList.add("hoy");
 });
+
+// ===== Botones de demo =====
+// El teléfono y el WhatsApp son ficticios: en vez de abrir un error,
+// mostramos un aviso. En una web real, borra este bloque.
+const aviso = document.createElement("div");
+aviso.className = "aviso-demo";
+aviso.setAttribute("role", "status");
+document.body.append(aviso);
+let temporizador;
+
+document.querySelectorAll("[data-demo]").forEach((enlace) => {
+  enlace.addEventListener("click", (evento) => {
+    evento.preventDefault();
+    aviso.textContent = `Web de ejemplo: en un local real, este botón abriría ${enlace.dataset.demo}.`;
+    aviso.classList.add("visible");
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => aviso.classList.remove("visible"), 3200);
+  });
+});
