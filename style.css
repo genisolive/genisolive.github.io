@@ -83,6 +83,43 @@ a { color: inherit; text-decoration: none; }
   .menu a:hover { background: rgba(255,255,255,0.18); }
 }
 
+/* Zona derecha de la cabecera: idiomas + botón */
+.acciones {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Selector de idioma: tres botones en una pastilla de "cristal" */
+.idiomas {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.idiomas button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+/* El idioma activo: fondo blanco */
+.idiomas button[aria-pressed="true"] { background: #fff; color: var(--texto); }
+@media (hover: hover) and (pointer: fine) {
+  .idiomas button[aria-pressed="false"]:hover { background: rgba(255,255,255,0.18); }
+}
+
 .boton-blanco {
   justify-self: end;
   display: inline-flex;
@@ -317,6 +354,7 @@ footer {
 @media (max-width: 760px) {
   .cabecera { grid-template-columns: 1fr auto; padding: 16px; }
   .menu { display: none; }
+  .boton-cabecera { display: none; }
 
   /* En el móvil movemos la foto para que el texto quede sobre la niebla */
   .portada { background-position: 22% center; }
