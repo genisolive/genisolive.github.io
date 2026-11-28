@@ -246,3 +246,18 @@ footer {
     padding: 60px 20px;
   }
 }
+
+/* Tarjetas de proyecto terminado: son enlaces */
+.terminado {
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.terminado:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.terminado .estado {
+  color: var(--color-principal);
+}
