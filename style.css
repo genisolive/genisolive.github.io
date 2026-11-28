@@ -272,6 +272,10 @@ h2 {
   background: #3a2a20 url("https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=70&auto=format") center / cover;
   transition: transform 400ms var(--suave-out);
 }
+.miniatura-tempo {
+  background: #f3f0ea url("assets/tempo.jpg") left top / cover;
+  transition: transform 400ms var(--suave-out);
+}
 .proyecto-texto { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
 .proyecto h3 { font-size: 1.2rem; font-weight: 600; }
 .proyecto p { color: var(--suave); margin: 6px 0 16px; font-size: 0.95rem; }
@@ -279,7 +283,8 @@ h2 {
 .terminado .ver { color: var(--verde); }
 .proximamente { opacity: 0.6; }
 @media (hover: hover) and (pointer: fine) {
-  .terminado:hover .miniatura-cafe { transform: scale(1.04); }
+  .terminado:hover .miniatura-cafe,
+  .terminado:hover .miniatura-tempo { transform: scale(1.04); }
 }
 
 /* =========================================================
