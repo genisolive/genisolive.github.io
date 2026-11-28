@@ -1,30 +1,26 @@
 // ===== "¿Está abierto ahora?" =====
-// Mira el día y la hora actuales y muestra "Abierto" o "Cerrado".
-
-// Horario: para cada día de la semana, [hora de abrir, hora de cerrar].
-// Los días van de 0 (domingo) a 6 (sábado), como los cuenta JavaScript.
-// 8.5 significa 8:30, 19 significa 19:00.
+// Para cada día (0 = domingo ... 6 = sábado): [abre, cierra]. 9.5 = 9:30.
 const horario = {
-  0: [9.5, 14.5], // domingo
-  1: [8, 19],     // lunes
-  2: [8, 19],     // martes
-  3: [8, 19],     // miércoles
-  4: [8, 19],     // jueves
-  5: [8, 19],     // viernes
-  6: [9, 20],     // sábado
+  0: [9.5, 14.5], 1: [8, 19], 2: [8, 19], 3: [8, 19],
+  4: [8, 19], 5: [8, 19], 6: [9, 20],
 };
 
 const ahora = new Date();
 const dia = ahora.getDay();
 const hora = ahora.getHours() + ahora.getMinutes() / 60;
 const [abre, cierra] = horario[dia];
+const formato = (h) => `${Math.floor(h)}:${h % 1 ? "30" : "00"}`;
 
 const etiqueta = document.getElementById("estado-abierto");
-
 if (hora >= abre && hora < cierra) {
-  etiqueta.textContent = "● Abierto ahora";
+  etiqueta.textContent = `Abierto ahora · hasta las ${formato(cierra)}`;
   etiqueta.classList.add("abierto");
 } else {
-  etiqueta.textContent = "● Cerrado ahora";
+  etiqueta.textContent = hora < abre ? `Cerrado · abrimos a las ${formato(abre)}` : "Cerrado ahora";
   etiqueta.classList.add("cerrado");
 }
+
+// Resalta el día de hoy en la tabla de horario
+document.querySelectorAll(".horario tr").forEach((fila) => {
+  if (fila.dataset.dias.split(",").includes(String(dia))) fila.classList.add("hoy");
+});

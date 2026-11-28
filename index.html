@@ -1,115 +1,148 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <!-- ===== CABECERA: información para el navegador y para Google ===== -->
   <meta charset="UTF-8">
-  <!-- Esta línea hace que la web se vea bien en el móvil -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Webs para comercios locales | Genís Olivé Fernández</title>
-  <!-- La descripción que aparece en los resultados de Google -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1c2420">
+  <title>Genís Olivé · Webs para comercios locales</title>
   <meta name="description" content="Diseño webs sencillas, rápidas y bonitas para comercios de barrio: cafeterías, peluquerías, restaurantes y tiendas.">
-  <!-- Tipografía gratuita de Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-  <!-- Nuestros estilos (colores, tamaños, posiciones) están en otro archivo -->
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Precargamos la foto de fondo para que la portada aparezca rápido -->
+  <link rel="preload" as="image" href="assets/fondo.jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- ===== MENÚ DE ARRIBA ===== -->
-  <header class="menu">
-    <a href="#" class="logo">Genís Olivé Fernández<span>.</span></a>
-    <nav>
+  <!-- ===== CABECERA: logo, menú en "cristal" y botón ===== -->
+  <header class="cabecera">
+    <a href="#" class="logo">
+      <span class="logo-icono" aria-hidden="true"></span>
+      Genís Olivé
+    </a>
+    <nav class="menu" aria-label="Secciones">
       <a href="#servicios">Servicios</a>
       <a href="#proyectos">Proyectos</a>
-      <a href="#contacto" class="boton boton-pequeno">Contacto</a>
+      <a href="#contacto">Contacto</a>
     </nav>
+    <a href="#contacto" class="boton-blanco">Pide tu web</a>
   </header>
 
   <main>
-    <!-- ===== PORTADA (lo primero que se ve) ===== -->
-    <section class="portada">
-      <p class="etiqueta">Webs para comercios de barrio</p>
-      <h1>Tu negocio merece que lo encuentren en Google.</h1>
-      <p class="subtitulo">
-        Hago webs sencillas, rápidas y bonitas para cafeterías, peluquerías,
-        restaurantes y tiendas. Que se vean bien en el móvil y que tus clientes
-        sepan dónde estás, a qué hora abres y cómo contactarte.
-      </p>
-      <div class="botones">
-        <a href="#proyectos" class="boton">Ver ejemplos</a>
-        <a href="#contacto" class="boton boton-secundario">Hablemos</a>
+    <!-- ===== PORTADA: el interior de un tren mirando por la ventana =====
+         La pared es oscura; las "ventanas" son agujeros redondeados que
+         dejan ver la foto de fondo. -->
+    <section class="tren">
+      <div class="ventana lateral izquierda" aria-hidden="true"><div class="cristal"></div></div>
+
+      <div class="ventana central">
+        <div class="cristal">
+          <div class="contenido">
+            <p class="insignia">Plazas abiertas para diciembre</p>
+            <h1>Haz que tu negocio<br>se vea desde lejos</h1>
+            <p class="subtitulo">
+              Webs sencillas, rápidas y bonitas para cafeterías, peluquerías,
+              restaurantes y tiendas de barrio. Que tus clientes sepan dónde estás,
+              cuándo abres y cómo contactarte.
+            </p>
+            <!-- Parece un campo de texto, pero es un enlace: lleva al contacto -->
+            <a href="#contacto" class="barra-cta">
+              <span>¿Tienes un negocio? Cuéntame qué necesitas</span>
+              <span class="boton-blanco">Hablemos</span>
+            </a>
+          </div>
+        </div>
       </div>
+
+      <div class="ventana lateral derecha" aria-hidden="true"><div class="cristal"></div></div>
+
+      <!-- Panel de abajo con remaches y los respaldos de los asientos -->
+      <div class="panel" aria-hidden="true"></div>
+      <div class="asiento izquierdo" aria-hidden="true"></div>
+      <div class="asiento derecho" aria-hidden="true"></div>
     </section>
 
-    <!-- ===== SERVICIOS: qué ofreces ===== -->
+    <!-- ===== SERVICIOS ===== -->
     <section id="servicios" class="seccion">
-      <h2>Qué incluye tu web</h2>
-      <div class="tarjetas">
-        <article class="tarjeta">
-          <div class="icono">📱</div>
-          <h3>Perfecta en el móvil</h3>
-          <p>La mayoría de tus clientes te buscarán desde el teléfono. Tu web se verá genial en cualquier pantalla.</p>
-        </article>
-        <article class="tarjeta">
-          <div class="icono">📍</div>
-          <h3>Fácil de encontrar</h3>
-          <p>Mapa, horario, teléfono y botón de WhatsApp. Todo lo que tu cliente necesita, a un toque.</p>
-        </article>
-        <article class="tarjeta">
-          <div class="icono">⚡</div>
-          <h3>Rápida y sin líos</h3>
-          <p>En pocos días la tienes lista. Sin cuotas complicadas y con cambios sencillos cuando los necesites.</p>
-        </article>
+      <div class="contenedor">
+        <p class="antetitulo">Qué incluye tu web</p>
+        <h2>Lo que necesita un local, sin complicaciones</h2>
+        <div class="tarjetas">
+          <article class="tarjeta">
+            <span class="numero">01</span>
+            <h3>Perfecta en el móvil</h3>
+            <p>La mayoría de tus clientes te buscarán desde el teléfono. Tu web se verá genial en cualquier pantalla.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="numero">02</span>
+            <h3>Fácil de encontrar</h3>
+            <p>Mapa, horario, teléfono y botón de WhatsApp. Todo lo que tu cliente necesita, a un toque.</p>
+          </article>
+          <article class="tarjeta">
+            <span class="numero">03</span>
+            <h3>Rápida y sin líos</h3>
+            <p>En pocos días la tienes lista. Sin cuotas complicadas y con cambios sencillos cuando los necesites.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ===== PROYECTOS: aquí irán tus webs de ejemplo ===== -->
-    <section id="proyectos" class="seccion seccion-gris">
-      <h2>Proyectos</h2>
-      <p class="intro-seccion">Webs de ejemplo para distintos tipos de negocio.</p>
-      <div class="tarjetas">
-        <!-- Cuando terminemos un ejercicio, cambiaremos "proximamente" por el enlace real -->
-        <a href="cafeteria/" class="tarjeta proyecto terminado">
-          <div class="miniatura" style="background:#f4d9c6">☕</div>
-          <h3>La Tassa Lenta</h3>
-          <p>Cafetería: carta, horario con «abierto ahora», mapa y botones de llamar y WhatsApp.</p>
-          <span class="estado">Ver la web →</span>
-        </a>
-        <article class="tarjeta proyecto proximamente">
-          <div class="miniatura" style="background:#e3d7f5">💇</div>
-          <h3>Peluquería</h3>
-          <p>Galería, reseñas y reserva de cita.</p>
-          <span class="estado">Próximamente</span>
-        </article>
-        <article class="tarjeta proyecto proximamente">
-          <div class="miniatura" style="background:#d6efd8">🍝</div>
-          <h3>Restaurante</h3>
-          <p>Carta fácil de actualizar.</p>
-          <span class="estado">Próximamente</span>
-        </article>
-        <article class="tarjeta proyecto proximamente">
-          <div class="miniatura" style="background:#d4e6f7">🛍️</div>
-          <h3>Tienda local</h3>
-          <p>Formulario de contacto y SEO local.</p>
-          <span class="estado">Próximamente</span>
-        </article>
+    <!-- ===== PROYECTOS ===== -->
+    <section id="proyectos" class="seccion seccion-clara">
+      <div class="contenedor">
+        <p class="antetitulo">Mis webs</p>
+        <h2>Proyectos</h2>
+        <div class="proyectos">
+          <!-- Proyecto terminado: toda la tarjeta es un enlace -->
+          <a href="cafeteria/" class="proyecto terminado">
+            <div class="miniatura miniatura-cafe"></div>
+            <div class="proyecto-texto">
+              <h3>La Tassa Lenta</h3>
+              <p>Cafetería en Gràcia: carta, horario con «abierto ahora», mapa y botones de llamar y WhatsApp.</p>
+              <span class="ver">Ver la web →</span>
+            </div>
+          </a>
+          <!-- Próximos ejercicios -->
+          <div class="proyecto proximamente">
+            <div class="miniatura" style="--tono:#e6dff2">💇</div>
+            <div class="proyecto-texto">
+              <h3>Peluquería</h3>
+              <p>Galería, reseñas y reserva de cita.</p>
+              <span class="ver">Próximamente</span>
+            </div>
+          </div>
+          <div class="proyecto proximamente">
+            <div class="miniatura" style="--tono:#dcefd6">🍝</div>
+            <div class="proyecto-texto">
+              <h3>Restaurante</h3>
+              <p>Carta fácil de actualizar.</p>
+              <span class="ver">Próximamente</span>
+            </div>
+          </div>
+          <div class="proyecto proximamente">
+            <div class="miniatura" style="--tono:#d9e7f2">🛍️</div>
+            <div class="proyecto-texto">
+              <h3>Tienda local</h3>
+              <p>Formulario de contacto y SEO local.</p>
+              <span class="ver">Próximamente</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ===== CONTACTO ===== -->
-    <section id="contacto" class="seccion contacto">
+    <section id="contacto" class="contacto">
       <h2>¿Tienes un negocio?</h2>
-      <p class="intro-seccion">Cuéntame qué necesitas y te enseño una propuesta sin compromiso.</p>
-      <!-- Cambia el correo de abajo por el tuyo (mailto: abre el programa de correo) -->
-      <a href="mailto:genis.webs@example.com" class="boton">Escríbeme</a>
+      <p>Cuéntame qué necesitas y te enseño una propuesta sin compromiso.</p>
+      <!-- Correo provisional: cámbialo por el tuyo cuando lo tengas -->
+      <a href="mailto:genis.webs@example.com" class="boton-blanco">Escríbeme</a>
     </section>
   </main>
 
-  <!-- ===== PIE DE PÁGINA ===== -->
   <footer>
-    <p>© 2026 Genís Olivé Fernández · Hecho a mano (y con IA) 🤖</p>
+    <p>© 2026 Genís Olivé · Hecho a mano (y con IA)</p>
   </footer>
 
 </body>

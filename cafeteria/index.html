@@ -2,146 +2,147 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#5a3d2b">
   <title>La Tassa Lenta · Café de especialidad en Gràcia</title>
   <meta name="description" content="Café de especialidad, pasteles caseros y brunch los domingos en el barrio de Gràcia, Barcelona. Terraza y perros bienvenidos.">
-  <!-- Dos tipografías: una con personalidad para títulos (Fraunces) y otra fácil de leer para textos (Inter) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=1800&q=70&auto=format">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Aviso: es una web de ejemplo para el portafolio -->
-  <div class="aviso-demo">Proyecto de ejemplo · negocio ficticio · <a href="../">Volver al portafolio</a></div>
+  <!-- Cinta superior: lo que el cliente necesita saber de un vistazo -->
+  <div class="cinta" aria-label="Avisos">
+    <div class="cinta-pista">
+      <span>Brunch todos los domingos de 9:30 a 14:30</span>
+      <span>Terraza con perros bienvenidos</span>
+      <span>Café tostado a 3 km de aquí</span>
+      <span>Web de ejemplo · negocio ficticio</span>
+      <span aria-hidden="true">Brunch todos los domingos de 9:30 a 14:30</span>
+      <span aria-hidden="true">Terraza con perros bienvenidos</span>
+      <span aria-hidden="true">Café tostado a 3 km de aquí</span>
+      <span aria-hidden="true">Web de ejemplo · negocio ficticio</span>
+    </div>
+  </div>
 
   <!-- ===== MENÚ ===== -->
   <header class="menu">
-    <a href="#" class="logo">La Tassa Lenta</a>
-    <nav>
+    <a href="#" class="logo">La Tassa <em>Lenta</em></a>
+    <nav aria-label="Secciones">
       <a href="#carta">Carta</a>
       <a href="#horario">Horario</a>
       <a href="#donde">Dónde estamos</a>
     </nav>
+    <a href="#reservas" class="boton boton-oscuro">Reservar</a>
   </header>
 
   <main>
     <!-- ===== PORTADA ===== -->
     <section class="portada">
-      <div class="portada-texto">
-        <!-- Este texto lo cambia JavaScript según la hora (mira script.js) -->
-        <p id="estado-abierto" class="estado-abierto">Consultando horario…</p>
-        <h1>Café sin prisas en el corazón de Gràcia.</h1>
-        <p class="subtitulo">
-          Café de especialidad tostado en Barcelona, pasteles hechos cada mañana
-          y una terraza donde tu perro también es bienvenido.
-        </p>
-        <div class="botones">
-          <a href="#carta" class="boton">Ver la carta</a>
-          <a href="#donde" class="boton boton-claro">Cómo llegar</a>
-        </div>
+      <p id="estado-abierto" class="estado etiqueta">Consultando horario…</p>
+      <h1>Café sin prisas en el corazón de <em>Gràcia</em>.</h1>
+      <p class="subtitulo">Café de especialidad, pasteles hechos cada mañana y una terraza para quedarse.</p>
+      <div class="botones">
+        <a href="#carta" class="boton">Ver la carta</a>
+        <a href="#donde" class="boton boton-borde">Cómo llegar</a>
       </div>
-      <!-- Ilustración hecha con código (SVG): no necesita fotos -->
-      <div class="portada-dibujo" aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <circle cx="100" cy="100" r="95" fill="#f1dcc4"/>
-          <path d="M70 52c-6 8 6 14 0 22M100 46c-6 8 6 14 0 22M130 52c-6 8 6 14 0 22" stroke="#c8643b" stroke-width="5" fill="none" stroke-linecap="round"/>
-          <path d="M45 85h110v30a45 45 0 0 1-45 45h-20a45 45 0 0 1-45-45z" fill="#3b2a20"/>
-          <path d="M155 95h8a17 17 0 0 1 0 34h-12" stroke="#3b2a20" stroke-width="9" fill="none"/>
-          <ellipse cx="100" cy="166" rx="62" ry="8" fill="#e3c4a2"/>
-        </svg>
-      </div>
-    </section>
-
-    <!-- ===== POR QUÉ VENIR ===== -->
-    <section class="seccion">
-      <div class="ventajas">
-        <div class="ventaja">
-          <span>☕</span>
-          <h3>Café de especialidad</h3>
-          <p>Grano de origen único, tostado a 3 km de aquí.</p>
-        </div>
-        <div class="ventaja">
-          <span>🥐</span>
-          <h3>Hecho en casa</h3>
-          <p>Cada mañana horneamos croissants, bizcochos y tartas.</p>
-        </div>
-        <div class="ventaja">
-          <span>🐶</span>
-          <h3>Terraza pet-friendly</h3>
-          <p>Agua y galletas para tu perro, siempre.</p>
-        </div>
+      <div class="ventajas etiqueta" aria-label="Por qué venir">
+        <span>Origen único</span>
+        <span>Horneado en casa</span>
+        <span>Pet-friendly</span>
       </div>
     </section>
 
     <!-- ===== CARTA ===== -->
-    <section id="carta" class="seccion seccion-crema">
-      <h2>La carta</h2>
-      <p class="intro">Los favoritos de la casa. Pregunta por el café del mes.</p>
-      <div class="carta">
-        <div class="carta-columna">
-          <h3>Cafés</h3>
-          <!-- Cada plato es una fila: nombre ... precio -->
-          <div class="plato"><span>Espresso</span><span class="puntos"></span><span>1,60 €</span></div>
-          <div class="plato"><span>Cortado</span><span class="puntos"></span><span>1,80 €</span></div>
-          <div class="plato"><span>Flat white</span><span class="puntos"></span><span>2,90 €</span></div>
-          <div class="plato"><span>Capuchino con avena</span><span class="puntos"></span><span>3,20 €</span></div>
-          <div class="plato"><span>Cold brew</span><span class="puntos"></span><span>3,50 €</span></div>
+    <section id="carta" class="seccion" style="padding-top: clamp(32px, 4vw, 48px)">
+      <div class="contenedor">
+        <div class="cabecera">
+          <h2>La carta</h2>
+          <p class="nota">Pregunta por el café del mes.</p>
         </div>
-        <div class="carta-columna">
-          <h3>Para acompañar</h3>
-          <div class="plato"><span>Croissant de mantequilla</span><span class="puntos"></span><span>2,20 €</span></div>
-          <div class="plato"><span>Bizcocho de limón</span><span class="puntos"></span><span>3,00 €</span></div>
-          <div class="plato"><span>Tarta de queso casera</span><span class="puntos"></span><span>4,50 €</span></div>
-          <div class="plato"><span>Tostada de aguacate y huevo</span><span class="puntos"></span><span>7,50 €</span></div>
-          <div class="plato destacado"><span>Brunch del domingo</span><span class="puntos"></span><span>14,90 €</span></div>
+
+        <div class="carta">
+          <div class="carta-columna">
+            <h3 class="etiqueta">Cafés</h3>
+            <div class="plato"><span>Espresso</span><span class="precio">1,60 €</span></div>
+            <div class="plato"><span>Cortado</span><span class="precio">1,80 €</span></div>
+            <div class="plato"><span>Flat white</span><span class="precio">2,90 €</span></div>
+            <div class="plato"><span>Capuchino <small>con bebida de avena</small></span><span class="precio">3,20 €</span></div>
+            <div class="plato"><span>Cold brew</span><span class="precio">3,50 €</span></div>
+          </div>
+          <div class="carta-columna">
+            <h3 class="etiqueta">Para acompañar</h3>
+            <div class="plato"><span>Croissant de mantequilla</span><span class="precio">2,20 €</span></div>
+            <div class="plato"><span>Bizcocho de limón</span><span class="precio">3,00 €</span></div>
+            <div class="plato"><span>Tarta de queso casera</span><span class="precio">4,50 €</span></div>
+            <div class="plato"><span>Tostada <small>de aguacate y huevo</small></span><span class="precio">7,50 €</span></div>
+          </div>
+
+          <div class="brunch">
+            <div>
+              <span class="pastilla etiqueta">Solo domingos</span>
+              <h3>Brunch del domingo</h3>
+              <p>De 9:30 a 14:30. Mejor si reservas.</p>
+            </div>
+            <span class="precio">14,90 €</span>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===== HORARIO Y UBICACIÓN ===== -->
-    <section id="horario" class="seccion">
-      <div class="info">
-        <div>
+    <section id="horario" class="seccion" style="padding-top: 0">
+      <div class="contenedor info">
+        <div class="tarjeta">
           <h2>Horario</h2>
           <table class="horario">
-            <tr><td>Lunes a viernes</td><td>8:00 – 19:00</td></tr>
-            <tr><td>Sábado</td><td>9:00 – 20:00</td></tr>
-            <tr><td>Domingo <small>(brunch)</small></td><td>9:30 – 14:30</td></tr>
+            <tr data-dias="1,2,3,4,5"><td>Lunes a viernes</td><td>8:00 – 19:00</td></tr>
+            <tr data-dias="6"><td>Sábado</td><td>9:00 – 20:00</td></tr>
+            <tr data-dias="0"><td>Domingo <small>· brunch</small></td><td>9:30 – 14:30</td></tr>
           </table>
-          <h2 id="donde" class="titulo-donde">Dónde estamos</h2>
-          <p>Barrio de Gràcia, Barcelona<br>A 3 minutos del metro Fontana (L3)</p>
-          <a class="enlace" href="https://www.google.com/maps/search/?api=1&query=Gr%C3%A0cia%2C+Barcelona" target="_blank" rel="noopener">Abrir en Google Maps →</a>
+          <div id="donde" class="direccion">
+            <h3 class="etiqueta">Dónde estamos</h3>
+            <p>Barrio de Gràcia, Barcelona<br>A 3 minutos del metro Fontana (L3)</p>
+            <a class="boton boton-oscuro" href="https://www.google.com/maps/search/?api=1&query=Gr%C3%A0cia%2C+Barcelona" target="_blank" rel="noopener">Abrir en Google Maps</a>
+          </div>
         </div>
-        <!-- Mapa de Google incrustado (gratis, sin clave) -->
         <iframe class="mapa" title="Mapa de Gràcia, Barcelona"
           src="https://maps.google.com/maps?q=Gr%C3%A0cia%2C%20Barcelona&z=15&output=embed"
           loading="lazy"></iframe>
       </div>
     </section>
 
-    <!-- ===== CONTACTO ===== -->
-    <section class="seccion seccion-oscura">
-      <h2>¿Reservas para un grupo?</h2>
-      <p class="intro">Escríbenos y te guardamos mesa en la terraza.</p>
-      <div class="botones botones-centro">
+    <!-- ===== RESERVAS ===== -->
+    <section id="reservas" class="reservas">
+      <h2>¿Venís en grupo?</h2>
+      <p>Escríbenos y te guardamos mesa en la terraza.</p>
+      <div class="botones">
         <!-- Número ficticio: en una web real pondríamos el del local -->
         <a href="https://wa.me/34000000000" class="boton">WhatsApp</a>
-        <a href="tel:+34930000000" class="boton boton-claro">Llamar</a>
+        <a href="tel:+34930000000" class="boton boton-borde">Llamar</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>La Tassa Lenta · Gràcia, Barcelona · Web de ejemplo hecha por <a href="../">Genís Olivé</a></p>
+    <p>La Tassa Lenta · Gràcia, Barcelona</p>
+    <p>Proyecto de ejemplo · negocio ficticio · Web hecha por <a href="../">Genís Olivé</a></p>
   </footer>
 
   <!-- Barra fija en el móvil: las 3 acciones que más hace un cliente -->
-  <nav class="barra-movil">
-    <a href="tel:+34930000000">📞<span>Llamar</span></a>
-    <a href="https://wa.me/34000000000">💬<span>WhatsApp</span></a>
-    <a href="https://www.google.com/maps/search/?api=1&query=Gr%C3%A0cia%2C+Barcelona" target="_blank" rel="noopener">📍<span>Llegar</span></a>
+  <nav class="barra-movil" aria-label="Acciones rápidas">
+    <a href="tel:+34930000000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+      Llamar</a>
+    <a href="https://wa.me/34000000000">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>
+      WhatsApp</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Gr%C3%A0cia%2C+Barcelona" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Llegar</a>
   </nav>
 
   <script src="script.js"></script>
