@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Precargamos la foto de fondo para que la portada aparezca rápido -->
   <link rel="preload" as="image" href="assets/fondo.jpg">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -23,6 +23,7 @@
     </a>
     <nav class="menu" aria-label="Seccions">
       <a href="#servicios" data-i18n="menuServicios">Serveis</a>
+      <a href="#precios" data-i18n="menuPrecios">Preus</a>
       <a href="#proyectos" data-i18n="menuProyectos">Projectes</a>
       <a href="#contacto" data-i18n="menuContacto">Contacte</a>
     </nav>
@@ -52,6 +53,37 @@
       </div>
     </section>
 
+    <!-- ===== POR QUÉ YO: 4 motivos para confiar ===== -->
+    <section id="por-que" class="seccion seccion-clara">
+      <div class="contenedor">
+        <p class="antetitulo" data-i18n="porqueAnte">Per què jo</p>
+        <h2 data-i18n="porqueTitulo">Per què treballar amb mi?</h2>
+        <p class="entradilla" data-i18n="porqueEdad">Tinc 17 anys i faig webs modernes per als negocis del meu barri.</p>
+        <div class="tarjetas tarjetas-4">
+          <article class="tarjeta tarjeta-niebla">
+            <span class="emoji" aria-hidden="true">🤝</span>
+            <h3 data-i18n="porque1Titulo">Tracte directe</h3>
+            <p data-i18n="porque1Texto"></p>
+          </article>
+          <article class="tarjeta tarjeta-niebla">
+            <span class="emoji" aria-hidden="true">📱</span>
+            <h3 data-i18n="porque2Titulo">Pensada per al mòbil</h3>
+            <p data-i18n="porque2Texto"></p>
+          </article>
+          <article class="tarjeta tarjeta-niebla">
+            <span class="emoji" aria-hidden="true">💶</span>
+            <h3 data-i18n="porque3Titulo">Preu tancat</h3>
+            <p data-i18n="porque3Texto"></p>
+          </article>
+          <article class="tarjeta tarjeta-niebla">
+            <span class="emoji" aria-hidden="true">⚡</span>
+            <h3 data-i18n="porque4Titulo">Ràpid i fàcil</h3>
+            <p data-i18n="porque4Texto"></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== SERVICIOS ===== -->
     <section id="servicios" class="seccion">
       <div class="contenedor">
@@ -74,6 +106,38 @@
             <p data-i18n="s3Texto">En pocs dies la tens llesta. Sense quotes complicades i amb canvis senzills quan els necessitis.</p>
           </article>
         </div>
+
+        <!-- ===== PRECIOS (dentro de Servicios) ===== -->
+        <div id="precios" class="bloque-precios">
+          <p class="antetitulo" data-i18n="preciosAnte">Preus</p>
+          <h2 data-i18n="preciosTitulo">Preus clars, sense sorpreses</h2>
+          <p class="entradilla" data-i18n="preciosSub"></p>
+          <div class="precios">
+            <article class="precio">
+              <p class="precio-etiqueta" data-i18n="p1Etiqueta">Preu de llançament</p>
+              <h3 data-i18n="p1Nombre">Web Bàsica</h3>
+              <p class="precio-cifra">150–200 € <span data-i18n="precioUnico">pagament únic</span></p>
+              <ul class="lista-check" data-i18n="p1Lista"></ul>
+            </article>
+            <article class="precio precio-destacado">
+              <p class="precio-etiqueta" data-i18n="p2Etiqueta">La més completa</p>
+              <h3 data-i18n="p2Nombre">Web Completa</h3>
+              <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">pagament únic</span></p>
+              <ul class="lista-check" data-i18n="p2Lista"></ul>
+            </article>
+            <article class="precio">
+              <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
+              <h3 data-i18n="p3Nombre">Manteniment</h3>
+              <p class="precio-cifra">10 € <span data-i18n="p3Unidad">al mes</span></p>
+              <ul class="lista-check" data-i18n="p3Lista"></ul>
+            </article>
+          </div>
+          <p class="nota" data-i18n="preciosNota"></p>
+          <div class="no-incluido">
+            <h3 data-i18n="noIncluidoTitulo">Què no hi està inclòs</h3>
+            <ul data-i18n="noIncluidoLista"></ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -87,6 +151,7 @@
           <a href="cafeteria/" class="proyecto terminado">
             <div class="miniatura miniatura-cafe"></div>
             <div class="proyecto-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
               <h3>La Tassa Lenta</h3>
               <p data-i18n="cafeTexto">Cafeteria a Gràcia: carta, horari amb «obert ara», mapa i botons per trucar i per WhatsApp.</p>
               <span class="ver" data-i18n="verWeb">Veure la web →</span>
@@ -130,12 +195,129 @@
       </div>
     </section>
 
+    <!-- ===== CÓMO TRABAJO + GARANTÍA ===== -->
+    <section id="como-trabajo" class="seccion">
+      <div class="contenedor">
+        <p class="antetitulo" data-i18n="comoAnte">Com treballo</p>
+        <h2 data-i18n="comoTitulo">Així de fàcil, en 4 passos</h2>
+        <ol class="pasos">
+          <li class="tarjeta"><span class="numero">1</span><h3 data-i18n="paso1Titulo"></h3><p data-i18n="paso1Texto"></p></li>
+          <li class="tarjeta"><span class="numero">2</span><h3 data-i18n="paso2Titulo"></h3><p data-i18n="paso2Texto"></p></li>
+          <li class="tarjeta"><span class="numero">3</span><h3 data-i18n="paso3Titulo"></h3><p data-i18n="paso3Texto"></p></li>
+          <li class="tarjeta"><span class="numero">4</span><h3 data-i18n="paso4Titulo"></h3><p data-i18n="paso4Texto"></p></li>
+        </ol>
+
+        <!-- Flujo completo: desplegable (se abre al tocarlo) -->
+        <details class="flujo">
+          <summary data-i18n="flujoResumen">Veure el procés complet, dia a dia</summary>
+          <div class="flujo-tabla">
+            <div class="flujo-fila flujo-cabecera" data-i18n="flujoCabecera"></div>
+            <div class="flujo-fila" data-i18n="f1"></div>
+            <div class="flujo-fila" data-i18n="f2"></div>
+            <div class="flujo-fila" data-i18n="f3"></div>
+            <div class="flujo-fila" data-i18n="f4"></div>
+            <div class="flujo-fila" data-i18n="f5"></div>
+            <div class="flujo-fila" data-i18n="f6"></div>
+            <div class="flujo-fila" data-i18n="f7"></div>
+            <div class="flujo-fila" data-i18n="f8"></div>
+            <div class="flujo-fila" data-i18n="f9"></div>
+            <div class="flujo-fila" data-i18n="f10"></div>
+          </div>
+          <p data-i18n="flujoInfo"></p>
+          <p data-i18n="flujoHerramientas"></p>
+        </details>
+
+        <!-- Garantía -->
+        <div class="garantia">
+          <h3 data-i18n="garantiaTitulo">Treballes sense risc</h3>
+          <ul class="lista-check">
+            <li data-i18n="g1"></li>
+            <li data-i18n="g2"></li>
+            <li data-i18n="g3"></li>
+            <li data-i18n="g4"></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OFERTA DE LANZAMIENTO =====
+         Cuando consigas un cliente, cambia el número "plazas" al principio de idioma.js.
+         Cuando ya tengas reseñas, borra esta sección y quita "hidden" de la de reseñas. -->
+    <section id="oferta" class="seccion seccion-clara">
+      <div class="contenedor">
+        <div class="oferta">
+          <p class="antetitulo" data-i18n="ofertaAnte">Oferta de llançament</p>
+          <h2 data-i18n="ofertaTitulo">🎉 Oferta per als meus 3 primers clients</h2>
+          <p data-i18n="ofertaTexto"></p>
+          <p class="plazas" data-i18n="ofertaPlazas"></p>
+          <a href="#contacto" class="boton-blanco" data-i18n="ofertaBoton">Vull una plaça</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESEÑAS (OCULTA de momento) =====
+         Para enseñarla: quita la palabra "hidden" de la etiqueta <section>.
+         Usa solo reseñas reales y con permiso del cliente. Copia el <figure> para cada reseña. -->
+    <section id="resenas" class="seccion seccion-clara" hidden>
+      <div class="contenedor">
+        <p class="antetitulo" data-i18n="resenasAnte">Ressenyes</p>
+        <h2 data-i18n="resenasTitulo">Què diuen els meus clients</h2>
+        <div class="resenas">
+          <figure class="resena">
+            <blockquote>«Frase corta del cliente»</blockquote>
+            <figcaption>
+              <span class="estrellas" aria-label="5 de 5">★★★★★</span>
+              Nombre · <a href="https://web-del-cliente.example">Negocio</a> · Barrio
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE MÍ ===== -->
+    <section id="sobre-mi" class="seccion">
+      <div class="contenedor sobre-mi">
+        <!-- Cuando tengas tu foto: guárdala como assets/genis.jpg y cambia este div por
+             <img src="assets/genis.jpg" alt="Genís" class="foto"> -->
+        <div class="foto foto-vacia" aria-hidden="true">G</div>
+        <div>
+          <p class="antetitulo" data-i18n="sobreAnte">Sobre mi</p>
+          <h2 data-i18n="sobreTitulo">Hola, soc el Genís 👋</h2>
+          <p class="entradilla" data-i18n="sobreTexto"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PREGUNTAS FRECUENTES: cada una es un desplegable ===== -->
+    <section id="faq" class="seccion seccion-clara">
+      <div class="contenedor">
+        <p class="antetitulo" data-i18n="faqAnte">Preguntes freqüents</p>
+        <h2 data-i18n="faqTitulo">El que em solen preguntar</h2>
+        <div class="faq">
+          <details><summary data-i18n="q1"></summary><p data-i18n="r1"></p></details>
+          <details><summary data-i18n="q2"></summary><p data-i18n="r2"></p></details>
+          <details><summary data-i18n="q3"></summary><p data-i18n="r3"></p></details>
+          <details><summary data-i18n="q4"></summary><p data-i18n="r4"></p></details>
+          <details><summary data-i18n="q5"></summary><p data-i18n="r5"></p></details>
+          <details><summary data-i18n="q6"></summary><p data-i18n="r6"></p></details>
+          <details><summary data-i18n="q7"></summary><p data-i18n="r7"></p></details>
+          <details><summary data-i18n="q8"></summary><p data-i18n="r8"></p></details>
+          <details><summary data-i18n="q9"></summary><p data-i18n="r9"></p></details>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== CONTACTO ===== -->
     <section id="contacto" class="contacto">
-      <h2 data-i18n="contactoTitulo">Tens un negoci?</h2>
-      <p data-i18n="contactoTexto">Explica'm què necessites i t'ensenyo una proposta sense compromís.</p>
-      <!-- Correo provisional: cámbialo por el tuyo cuando lo tengas -->
-      <a href="mailto:genis.webs@example.com" class="boton-blanco" data-i18n="escribeme">Escriu-me</a>
+      <h2 data-i18n="contactoTitulo">Parlem?</h2>
+      <p data-i18n="contactoTexto">Escriu-me i et responc el mateix dia. La primera xerrada és gratis i sense compromís.</p>
+      <div class="botones-contacto">
+        <!-- Botón de WhatsApp: cambia las X por tu número (sin espacios) y quita los signos de comentario
+        <a href="https://wa.me/34XXXXXXXXX?text=Hola%20Gen%C3%ADs,%20quiero%20una%20web" class="boton-blanco" target="_blank" rel="noopener">💬 <span data-i18n="whatsapp">Escriu-me per WhatsApp</span></a>
+        -->
+        <!-- Correo provisional: cámbialo por el tuyo cuando lo tengas -->
+        <a href="mailto:genis.webs@example.com" class="boton-blanco">✉️ <span data-i18n="escribeme">Envia'm un missatge</span></a>
+      </div>
     </section>
   </main>
 
