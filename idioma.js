@@ -423,6 +423,13 @@ function cambiarIdioma(idioma) {
     boton.setAttribute("aria-pressed", boton.dataset.idioma === idioma);
   });
 
+  // Cambia la dirección de la barra (/, /es/, /en/) sin recargar la página,
+  // así si alguien copia el enlace, lo comparte en su idioma
+  const ruta = idioma === "ca" ? "/" : `/${idioma}/`;
+  if (location.protocol.startsWith("http") && location.pathname !== ruta) {
+    history.replaceState(null, "", ruta + location.hash);
+  }
+
   // Recuerda la elección para la próxima visita (si el navegador lo permite)
   try { localStorage.setItem("idioma", idioma); } catch (e) {}
 }
@@ -432,7 +439,13 @@ document.querySelectorAll("[data-idioma]").forEach((boton) => {
   boton.addEventListener("click", () => cambiarIdioma(boton.dataset.idioma));
 });
 
-// Al cargar: el idioma guardado, o catalán si no hay ninguno
+// Al cargar: cada página ya viene con su idioma (lo pone generar-idiomas.js).
+// Solo cambiamos si alguien entra en la portada (catalán) pero la última vez eligió otro.
+const idiomaPagina = document.documentElement.lang;
 let guardado = null;
 try { guardado = localStorage.getItem("idioma"); } catch (e) {}
-cambiarIdioma(textos[guardado] ? guardado : "ca");
+if (idiomaPagina === "ca" && textos[guardado] && guardado !== "ca") {
+  cambiarIdioma(guardado);
+} else if (textos[idiomaPagina]) {
+  try { localStorage.setItem("idioma", idiomaPagina); } catch (e) {}
+}

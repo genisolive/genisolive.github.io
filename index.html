@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- NO EDITES ESTE ARCHIVO: se crea solo con «node generar-idiomas.js».
+     Cambia plantilla.html o idioma.js y vuelve a ejecutarlo. -->
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
@@ -11,30 +13,33 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Precargamos la foto de fondo para que la portada aparezca rápido
        (WebP: pesa mucho menos que el JPG; en el móvil, una versión más pequeña) -->
-  <link rel="preload" as="image" href="assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
-  <link rel="preload" as="image" href="assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="/assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
 
   <!-- Dirección principal de la web (para que Google no vea copias) -->
   <link rel="canonical" href="https://genisolive.github.io/">
+  <!-- Las 3 versiones de la web, para que Google enseñe la de tu idioma -->
+  <link rel="alternate" hreflang="ca" href="https://genisolive.github.io/">
+  <link rel="alternate" hreflang="es" href="https://genisolive.github.io/es/">
+  <link rel="alternate" hreflang="en" href="https://genisolive.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://genisolive.github.io/">
 
   <!-- Icono de la pestaña del navegador (la nube del logo) -->
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
   <!-- Cómo se ve la web al compartirla por WhatsApp, Instagram, etc. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Genís Olivé">
-  <meta property="og:title" content="Genís Olivé · Webs per a comerços locals">
-  <meta property="og:description" content="Webs senzilles, ràpides i boniques per a cafeteries, perruqueries, restaurants i botigues.">
+  <meta property="og:title" content="Genís Olivé Fernández · Webs per a comerços locals">
+  <meta property="og:description" content="Dissenyo webs senzilles, ràpides i boniques per a comerços de barri: cafeteries, perruqueries, restaurants i botigues.">
   <meta property="og:url" content="https://genisolive.github.io/">
   <meta property="og:image" content="https://genisolive.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Genís Olivé · Webs per a comerços locals, sobre una muntanya amb boira">
   <meta property="og:locale" content="ca_ES">
-  <meta property="og:locale:alternate" content="es_ES">
-  <meta property="og:locale:alternate" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Datos para Google: quién soy y qué ofrezco (sin inventar nada) -->
@@ -52,7 +57,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="/style.css?v=12">
 </head>
 <body>
 
@@ -115,13 +120,13 @@
     <!-- ===== POR QUÉ YO: una frase grande y 4 líneas, sin tarjetas ===== -->
     <section id="por-que" class="seccion">
       <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="porqueTitulo">Per què jo?</h2>
-        <p class="entradilla" data-i18n="porqueEdad"></p>
+        <h2 class="titulo-grande" data-i18n="porqueTitulo">Per què jo? <span class='gris'>Perquè parles amb mi, no amb una agència.</span></h2>
+        <p class="entradilla" data-i18n="porqueEdad">Tinc 17 anys i faig webs modernes per als negocis del meu barri.</p>
         <dl class="motivos">
-          <div><dt data-i18n="porque1Titulo"></dt><dd data-i18n="porque1Texto"></dd></div>
-          <div><dt data-i18n="porque2Titulo"></dt><dd data-i18n="porque2Texto"></dd></div>
-          <div><dt data-i18n="porque3Titulo"></dt><dd data-i18n="porque3Texto"></dd></div>
-          <div><dt data-i18n="porque4Titulo"></dt><dd data-i18n="porque4Texto"></dd></div>
+          <div><dt data-i18n="porque1Titulo">Tracte directe</dt><dd data-i18n="porque1Texto">Parles sempre amb mi, sense intermediaris ni centraletes. Et responc el mateix dia.</dd></div>
+          <div><dt data-i18n="porque2Titulo">Pensada per al mòbil</dt><dd data-i18n="porque2Texto">Els teus clients et busquen des del mòbil. La teva web tindrà botons per trucar, escriure per WhatsApp i reservar.</dd></div>
+          <div><dt data-i18n="porque3Titulo">Preu tancat</dt><dd data-i18n="porque3Texto">Saps què pagues des del principi. Sense quotes mensuals sorpresa.</dd></div>
+          <div><dt data-i18n="porque4Titulo">Ràpid i fàcil</dt><dd data-i18n="porque4Texto">La teva web llesta en 7–10 dies. I t'ensenyo a canviar els textos tu mateix.</dd></div>
         </dl>
       </div>
     </section>
@@ -129,8 +134,8 @@
     <!-- ===== PRECIOS + OFERTA: cristal encima de la foto de la montaña ===== -->
     <section id="precios" class="seccion banda-montana">
       <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="preciosTitulo">Preus clars.</h2>
-        <p class="entradilla" data-i18n="preciosSub"></p>
+        <h2 class="titulo-grande" data-i18n="preciosTitulo">Preus clars. <span class='gris'>Sense sorpreses.</span></h2>
+        <p class="entradilla" data-i18n="preciosSub">Pagues un cop i la web és teva. Sense quotes obligatòries. Si vols que m'encarregui jo dels canvis, tens el manteniment per 10 € al mes.</p>
         <div class="precios">
           <article class="precio cristal">
             <div class="precio-cabeza">
@@ -141,7 +146,7 @@
             <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
             <details class="incluye">
               <summary data-i18n="queIncluye">Què inclou</summary>
-              <ul class="lista-check" data-i18n="p1Lista"></ul>
+              <ul class="lista-check" data-i18n="p1Lista"><li>Una pàgina amb tot: qui sou, serveis, horari i mapa</li><li>Botons de trucar, WhatsApp i «Com arribar-hi»</li><li>Perfecta al mòbil</li><li>Publicada a internet</li><li>2 rondes de canvis</li></ul>
             </details>
           </article>
           <article class="precio cristal precio-destacado">
@@ -153,7 +158,7 @@
             <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
             <details class="incluye">
               <summary data-i18n="queIncluye">Què inclou</summary>
-              <ul class="lista-check" data-i18n="p2Lista"></ul>
+              <ul class="lista-check" data-i18n="p2Lista"><li>Tot el de la Bàsica</li><li>Diverses seccions: carta o catàleg, galeria de fotos, ressenyes</li><li>Formulari de contacte o de reserves</li><li>Fins a 3 idiomes (català, castellà, anglès)</li><li>Preparada per sortir a Google (SEO local)</li><li>3 rondes de canvis</li></ul>
             </details>
           </article>
           <article class="precio cristal">
@@ -165,11 +170,11 @@
             <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
             <details class="incluye">
               <summary data-i18n="queIncluye">Què inclou</summary>
-              <ul class="lista-check" data-i18n="p3Lista"></ul>
+              <ul class="lista-check" data-i18n="p3Lista"><li>Canvis de preus, horaris, carta o fotos, fins a 10 canvis al mes</li><li>Reviso que tot funcioni</li><li>Sense permanència: ho deixes quan vulguis</li><li>Si no el vols, t'ensenyo a canviar els textos tu mateix</li></ul>
             </details>
           </article>
         </div>
-        <p class="nota" data-i18n="preciosNota"></p>
+        <p class="nota" data-i18n="preciosNota">Preus de llançament per als meus primers clients. El preu final depèn del que necessitis i te'l dic tancat abans de començar. Pagues la meitat quan aproves la primera versió i l'altra meitat a l'entrega.</p>
 
         <!-- OFERTA DE LANZAMIENTO (cristal oscuro, como la barra de la portada).
              Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
@@ -177,17 +182,17 @@
         <div id="oferta" class="oferta">
           <div>
             <h3 data-i18n="ofertaTitulo">Oferta per als meus 3 primers clients</h3>
-            <p data-i18n="ofertaTexto"></p>
+            <p data-i18n="ofertaTexto">Web Bàsica a <strong>150 €</strong> (en lloc de 200 €) a canvi de dues coses: una ressenya sincera a Google i permís per ensenyar la teva web al meu portafoli.</p>
           </div>
           <div class="oferta-accion">
-            <p class="plazas" data-i18n="ofertaPlazas"></p>
+            <p class="plazas" data-i18n="ofertaPlazas">Queden <strong>3</strong> places</p>
             <a href="#contacto" class="boton-blanco" data-i18n="ofertaBoton">Vull una plaça</a>
           </div>
         </div>
 
         <details class="no-incluido">
           <summary data-i18n="noIncluidoTitulo">Què no hi està inclòs</summary>
-          <ul data-i18n="noIncluidoLista"></ul>
+          <ul data-i18n="noIncluidoLista"><li><strong>Domini propi</strong> (elteunegoci.com): es paga a part, uns 10–15 € l'any. Sense domini, la web funciona igual amb una adreça gratuïta.</li><li><strong>Fotos professionals:</strong> faig servir les fotos que em passis (les del mòbil solen servir).</li><li><strong>Botiga en línia amb pagaments:</strong> de moment no l'ofereixo.</li></ul>
         </details>
       </div>
     </section>
@@ -195,16 +200,16 @@
     <!-- ===== PROYECTOS: la cafetería de verdad, dentro de un móvil ===== -->
     <section id="proyectos" class="seccion">
       <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projectes.</h2>
-        <a href="cafeteria/" class="destacado">
+        <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projectes. <span class='gris'>Webs que pots provar.</span></h2>
+        <a href="/cafeteria/" class="destacado">
           <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
           <div class="movil" aria-hidden="true">
-            <iframe src="cafeteria/" loading="lazy" tabindex="-1" title="La Tassa Lenta"></iframe>
+            <iframe src="/cafeteria/" loading="lazy" tabindex="-1" title="La Tassa Lenta"></iframe>
           </div>
           <div class="destacado-texto">
             <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
             <h3>La Tassa Lenta</h3>
-            <p data-i18n="cafeTexto"></p>
+            <p data-i18n="cafeTexto">Cafeteria a Gràcia. Carta clara, horari que et diu si és obert ara i botons per trucar, escriure o arribar-hi des del mòbil.</p>
             <span class="ver" data-i18n="verWeb">Veure la demo →</span>
           </div>
         </a>
@@ -217,29 +222,29 @@
           <div class="destacado-texto">
             <span class="etiqueta-muestra" data-i18n="tempoEtiqueta">App web</span>
             <h3>Tempo</h3>
-            <p data-i18n="tempoTexto"></p>
+            <p data-i18n="tempoTexto">App web per planificar l'estudi: calendari, agenda del dia, estadístiques i progrés desat al navegador.</p>
             <span class="ver" data-i18n="verApp">Veure l'app ↗</span>
           </div>
         </a>
         <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
-        <p class="proximos" data-i18n="proximosTexto"></p>
+        <p class="proximos" data-i18n="proximosTexto">Properament: perruqueria, restaurant i botiga local.</p>
       </div>
     </section>
 
     <!-- ===== CÓMO TRABAJO: un camino que sube la montaña ===== -->
     <section id="como-trabajo" class="seccion seccion-clara">
       <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="comoTitulo">De la primera xerrada a la web publicada.</h2>
+        <h2 class="titulo-grande" data-i18n="comoTitulo">De la primera xerrada <span class='gris'>a la web publicada.</span></h2>
         <div class="camino">
           <!-- La línea discontinua que une los 4 puntos (solo en pantallas grandes) -->
           <svg class="camino-linea" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
             <polyline points="50,188 150,128 250,68 350,8" />
           </svg>
           <ol class="pasos">
-            <li><span class="punto"></span><h3 data-i18n="paso1Titulo"></h3><p data-i18n="paso1Texto"></p></li>
-            <li><span class="punto"></span><h3 data-i18n="paso2Titulo"></h3><p data-i18n="paso2Texto"></p></li>
-            <li><span class="punto"></span><h3 data-i18n="paso3Titulo"></h3><p data-i18n="paso3Texto"></p></li>
-            <li><span class="punto punto-cima"></span><h3 data-i18n="paso4Titulo"></h3><p data-i18n="paso4Texto"></p></li>
+            <li><span class="punto"></span><h3 data-i18n="paso1Titulo">Xerrada gratis</h3><p data-i18n="paso1Texto">Ens veiem al teu local o per WhatsApp. M'expliques què necessites. Sense compromís.</p></li>
+            <li><span class="punto"></span><h3 data-i18n="paso2Titulo">Proposta i preu</h3><p data-i18n="paso2Texto">Et dic què inclou la teva web, el preu tancat i quan estarà llesta.</p></li>
+            <li><span class="punto"></span><h3 data-i18n="paso3Titulo">Disseny amb els teus canvis</h3><p data-i18n="paso3Texto">T'ensenyo la primera versió i l'ajustem junts fins que t'agradi.</p></li>
+            <li><span class="punto punto-cima"></span><h3 data-i18n="paso4Titulo">Web publicada</h3><p data-i18n="paso4Texto">La poso a internet i t'ensenyo a canviar els textos tu mateix.</p></li>
           </ol>
         </div>
 
@@ -247,30 +252,30 @@
         <details class="flujo">
           <summary data-i18n="flujoResumen">Veure el procés complet, dia a dia</summary>
           <div class="flujo-tabla">
-            <div class="flujo-fila flujo-cabecera" data-i18n="flujoCabecera"></div>
-            <div class="flujo-fila" data-i18n="f1"></div>
-            <div class="flujo-fila" data-i18n="f2"></div>
-            <div class="flujo-fila" data-i18n="f3"></div>
-            <div class="flujo-fila" data-i18n="f4"></div>
-            <div class="flujo-fila" data-i18n="f5"></div>
-            <div class="flujo-fila" data-i18n="f6"></div>
-            <div class="flujo-fila" data-i18n="f7"></div>
-            <div class="flujo-fila" data-i18n="f8"></div>
-            <div class="flujo-fila" data-i18n="f9"></div>
-            <div class="flujo-fila" data-i18n="f10"></div>
+            <div class="flujo-fila flujo-cabecera" data-i18n="flujoCabecera"><span>Quan</span><span>Què passa</span><span>Què reps tu</span></div>
+            <div class="flujo-fila" data-i18n="f1"><span>Dia 0</span><span>Xerrada gratis (20–30 min) al teu local o per WhatsApp. M'expliques el teu negoci i què vols aconseguir.</span><span>Idees concretes per a la teva web, sense compromís.</span></div>
+            <div class="flujo-fila" data-i18n="f2"><span>Dia 1–2</span><span>Proposta per escrit: quines seccions tindrà, preu tancat i data d'entrega.</span><span>Un missatge clar. Sense lletra petita.</span></div>
+            <div class="flujo-fila" data-i18n="f3"><span>Dia 2–3</span><span>Em passes el material: textos, fotos, horari, carta o serveis. Si et falta alguna cosa, t'ajudo.</span><span>Una llista del que necessito.</span></div>
+            <div class="flujo-fila" data-i18n="f4"><span>Dia 3–5</span><span>Primera versió: t'envio un enllaç per veure-la al mòbil, tal com la veuran els teus clients.</span><span>La teva web de prova. Si no t'agrada, no pagues res.</span></div>
+            <div class="flujo-fila" data-i18n="f5"><span>En aprovar-la</span><span>Primer pagament (50 %).</span><span>Confirmació del pagament.</span></div>
+            <div class="flujo-fila" data-i18n="f6"><span>Dia 5–8</span><span>Ajustos: canviem colors, textos i fotos (2 rondes a la Bàsica, 3 a la Completa).</span><span>Cada canvi, visible al mateix enllaç.</span></div>
+            <div class="flujo-fila" data-i18n="f7"><span>Dia 8–9</span><span>Revisió final: provo la web en diversos mòbils, tots els botons i que carregui ràpid.</span><span>Una web sense errors.</span></div>
+            <div class="flujo-fila" data-i18n="f8"><span>Dia 9–10</span><span>Publicació i segon pagament (50 %). La web ja és a internet.</span><span>La teva web en línia i l'accés a tot.</span></div>
+            <div class="flujo-fila" data-i18n="f9"><span>Entrega</span><span>Mini classe (15 min): t'ensenyo a canviar textos i preus tu mateix.</span><span>Una guia curta per no oblidar-ho.</span></div>
+            <div class="flujo-fila" data-i18n="f10"><span>30 dies</span><span>Seguiment: si alguna cosa falla, l'arreglo gratis.</span><span>Tranquil·litat.</span></div>
           </div>
-          <p data-i18n="flujoInfo"></p>
-          <p data-i18n="flujoHerramientas"></p>
+          <p data-i18n="flujoInfo">Durant el projecte t'escric per WhatsApp cada cop que hi ha alguna cosa nova per veure. Mai et quedes sense saber com va la teva web.</p>
+          <p data-i18n="flujoHerramientas">Faig servir eines modernes, inclosa la intel·ligència artificial, per treballar més ràpid, i reviso cada detall a mà. La teva web s'allotja a GitHub Pages: ràpida, segura i sense cost d'allotjament.</p>
         </details>
 
         <!-- Garantía -->
         <div class="garantia">
           <h3 data-i18n="garantiaTitulo">Treballes sense risc</h3>
           <ul>
-            <li data-i18n="g1"></li>
-            <li data-i18n="g2"></li>
-            <li data-i18n="g3"></li>
-            <li data-i18n="g4"></li>
+            <li data-i18n="g1"><strong>Primer la veus, després pagues.</strong> T'ensenyo una primera versió de la teva web. Si no et convenç, no pagues res.</li>
+            <li data-i18n="g2"><strong>Canvis inclosos.</strong> Ajustem colors, textos i fotos fins que t'agradi (2 rondes a la Bàsica, 3 a la Completa).</li>
+            <li data-i18n="g3"><strong>30 dies d'arranjaments gratis.</strong> Si alguna cosa no funciona com vam acordar, l'arreglo sense cost. Les coses noves (una secció més, un altre disseny) es parlen a part.</li>
+            <li data-i18n="g4"><strong>La web és teva.</strong> Et dono accés a tot. No depens de mi.</li>
           </ul>
         </div>
       </div>
@@ -298,11 +303,11 @@
     <section id="sobre-mi" class="seccion seccion-clara">
       <div class="contenedor sobre-mi">
         <!-- Cuando tengas tu foto: guárdala como assets/genis.jpg y cambia este div por
-             <img src="assets/genis.jpg" alt="Genís" class="foto"> -->
+             <img src="/assets/genis.jpg" alt="Genís" class="foto"> -->
         <div class="foto foto-vacia" aria-hidden="true">G</div>
         <div>
           <h2 class="titulo-grande" data-i18n="sobreTitulo">Hola, soc el Genís.</h2>
-          <p class="entradilla" data-i18n="sobreTexto"></p>
+          <p class="entradilla" data-i18n="sobreTexto">Tinc 17 anys, visc a Barcelona i faig webs per als negocis del meu barri. Cuido cada web com si fos per a un amic. Si tens un negoci a prop, passo a conèixer-te i a fer un cafè.</p>
         </div>
       </div>
     </section>
@@ -310,22 +315,22 @@
     <!-- ===== PREGUNTAS FRECUENTES: título a la izquierda, preguntas a la derecha ===== -->
     <section id="faq" class="seccion">
       <div class="contenedor faq-columnas">
-        <h2 class="titulo-grande faq-titulo" data-i18n="faqTitulo">Dubtes?</h2>
+        <h2 class="titulo-grande faq-titulo" data-i18n="faqTitulo">Dubtes? <span class='gris'>Aquí tens les respostes.</span></h2>
         <div class="faq">
-          <details><summary data-i18n="q1"></summary><p data-i18n="r1"></p></details>
-          <details><summary data-i18n="q2"></summary><p data-i18n="r2"></p></details>
-          <details><summary data-i18n="q3"></summary><p data-i18n="r3"></p></details>
-          <details><summary data-i18n="q4"></summary><p data-i18n="r4"></p></details>
-          <details><summary data-i18n="q5"></summary><p data-i18n="r5"></p></details>
-          <details><summary data-i18n="q6"></summary><p data-i18n="r6"></p></details>
-          <details><summary data-i18n="q7"></summary><p data-i18n="r7"></p></details>
-          <details><summary data-i18n="q8"></summary><p data-i18n="r8"></p></details>
-          <details><summary data-i18n="q9"></summary><p data-i18n="r9"></p></details>
-          <details><summary data-i18n="q10"></summary><p data-i18n="r10"></p></details>
-          <details><summary data-i18n="q11"></summary><p data-i18n="r11"></p></details>
-          <details><summary data-i18n="q12"></summary><p data-i18n="r12"></p></details>
-          <details><summary data-i18n="q13"></summary><p data-i18n="r13"></p></details>
-          <details><summary data-i18n="q14"></summary><p data-i18n="r14"></p></details>
+          <details><summary data-i18n="q1">Quant triga a estar llesta?</summary><p data-i18n="r1">Entre 7 i 10 dies des que em passes els textos i les fotos.</p></details>
+          <details><summary data-i18n="q2">Necessito comprar un domini?</summary><p data-i18n="r2">No és obligatori. La teva web pot funcionar gratis amb una adreça gratuïta. Si en vols una de pròpia (elteunegoci.com), costa uns 10–15 € l'any i t'ajudo a comprar-la al teu nom.</p></details>
+          <details><summary data-i18n="q3">Hi ha quotes mensuals?</summary><p data-i18n="r3">No. Pagues un cop i la web és teva. El manteniment de 10 €/mes és opcional.</p></details>
+          <details><summary data-i18n="q4">Podré canviar coses després?</summary><p data-i18n="r4">Sí. T'ensenyo a canviar textos i preus tu mateix. Si prefereixes que ho faci jo, amb el manteniment ho faig quan m'ho demanis.</p></details>
+          <details><summary data-i18n="q5">Què necessites de mi?</summary><p data-i18n="r5">El nom del negoci, l'horari, l'adreça, el telèfon, algunes fotos i la llista de serveis o la carta. Si no tens fotos bones, t'ajudo a fer-les amb el mòbil.</p></details>
+          <details><summary data-i18n="q6">Com es paga?</summary><p data-i18n="r6">La meitat quan aproves la primera versió i l'altra meitat a l'entrega. Per Bizum o transferència.</p></details>
+          <details><summary data-i18n="q7">I si no m'agrada?</summary><p data-i18n="r7">Primer veus una versió de prova. Si no et convenç, no pagues res.</p></details>
+          <details><summary data-i18n="q8">Es veurà bé al mòbil?</summary><p data-i18n="r8">Sí. Dissenyo primer per al mòbil, que és des d'on et busquen els teus clients.</p></details>
+          <details><summary data-i18n="q9">Sortiré a Google?</summary><p data-i18n="r9">Preparo la web perquè Google la pugui trobar i entendre, però ningú no pot garantir una posició concreta. Per sortir al mapa, també t'ajudo amb la teva fitxa de Google Business, que és gratuïta.</p></details>
+          <details><summary data-i18n="q10">La web funcionarà si deixo el manteniment?</summary><p data-i18n="r10">Sí. La web és teva i continua funcionant igual. Només deixo de fer-te els canvis jo.</p></details>
+          <details><summary data-i18n="q11">Puc tenir un correu propi (hola@elteunegoci.com)?</summary><p data-i18n="r11">Sí, si tens domini propi. Va a part del preu de la web (sol costar pocs euros al mes) i t'ajudo a configurar-lo.</p></details>
+          <details><summary data-i18n="q12">Puc afegir més seccions més endavant?</summary><p data-i18n="r12">Sí. Et dic el preu tancat abans de fer-ho, igual que amb la web.</p></details>
+          <details><summary data-i18n="q13">I si necessito reserves en línia?</summary><p data-i18n="r13">Es pot fer amb un servei extern de reserves, que de vegades té quota pròpia. T'explico les opcions abans i tu tries.</p></details>
+          <details><summary data-i18n="q14">Quan comencen els 7–10 dies?</summary><p data-i18n="r14">Quan tinc tot el material: textos, fotos, horari i dades. Si alguna cosa triga a arribar, la data es mou els mateixos dies.</p></details>
         </div>
       </div>
     </section>
@@ -348,7 +353,7 @@
     <p data-i18n="pie">© 2026 Genís Olivé Fernández · Fet a mà (i amb IA)</p>
   </footer>
 
-  <script src="idioma.js"></script>
+  <script src="/idioma.js"></script>
   <script>
     // Precios: en pantallas grandes, la lista de cada plan sale siempre abierta
     const pantallaGrande = window.matchMedia("(min-width: 761px)");
@@ -358,8 +363,8 @@
     abrirListas();
     pantallaGrande.addEventListener("change", abrirListas);
   </script>
-  <script src="pastillas.js"></script>
-  <script src="desplegables.js"></script>
-  <script src="menu-movil.js"></script>
+  <script src="/pastillas.js"></script>
+  <script src="/desplegables.js"></script>
+  <script src="/menu-movil.js"></script>
 </body>
 </html>
