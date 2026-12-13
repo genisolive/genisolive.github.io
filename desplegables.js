@@ -7,6 +7,7 @@ const menosMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
 document.querySelectorAll("details").forEach((desplegable) => {
   const titulo = desplegable.querySelector("summary");
   let animacion = null;
+  let fundidos = [];
   let cerrando = false;
 
   titulo.addEventListener("click", (evento) => {
@@ -28,13 +29,16 @@ document.querySelectorAll("details").forEach((desplegable) => {
     cerrando = !abrir;
     const altoFinal = abrir ? altoAbierto : altoCerrado;
 
-    // El contenido aparece y desaparece con un fundido
-    desplegable.querySelectorAll(":scope > :not(summary)").forEach((parte) => {
+    // El contenido aparece y desaparece con un fundido.
+    // Al cerrar, se queda invisible hasta el final ("forwards"): si no,
+    // el texto volvía a aparecer un instante antes de terminar de plegarse.
+    fundidos.forEach((f) => f.cancel());
+    fundidos = [...desplegable.querySelectorAll(":scope > :not(summary)")].map((parte) =>
       parte.animate(
         { opacity: abrir ? [0, 1] : [1, 0], transform: abrir ? ["translateY(-4px)", "none"] : ["none", "translateY(-4px)"] },
-        { duration: abrir ? 380 : 220, easing: "ease-out", fill: "none" }
-      );
-    });
+        { duration: abrir ? 380 : 200, easing: "ease-out", fill: "forwards" }
+      )
+    );
 
     desplegable.style.overflow = "hidden";
     animacion = desplegable.animate(
@@ -44,6 +48,8 @@ document.querySelectorAll("details").forEach((desplegable) => {
 
     animacion.onfinish = () => {
       if (!abrir) desplegable.open = false;
+      fundidos.forEach((f) => f.cancel());   // ya cerrado: quitamos el fundido
+      fundidos = [];
       desplegable.style.overflow = "";
       animacion = null;
       cerrando = false;
