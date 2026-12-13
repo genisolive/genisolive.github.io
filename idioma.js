@@ -29,6 +29,8 @@ const textos = {
     contactoTexto: "Escriu-me i et responc el mateix dia. La primera xerrada és gratis i sense compromís.",
     escribeme: "Envia'm un missatge",
     menuComo: "Com treballo",
+    queIncluye: "Què inclou",
+    tempoEtiqueta: "App web",
     menuPrecios: "Preus",
     // --- Per què jo ---
     porqueTitulo: "Per què jo? <span class='gris'>Perquè parles amb mi, no amb una agència.</span>",
@@ -143,6 +145,8 @@ const textos = {
     contactoTexto: "Escríbeme y te respondo el mismo día. La primera charla es gratis y sin compromiso.",
     escribeme: "Enviar un mensaje",
     menuComo: "Cómo trabajo",
+    queIncluye: "Qué incluye",
+    tempoEtiqueta: "App web",
     menuPrecios: "Precios",
     // --- Por qué yo ---
     porqueTitulo: "¿Por qué yo? <span class='gris'>Porque hablas conmigo, no con una agencia.</span>",
@@ -257,6 +261,8 @@ const textos = {
     contactoTexto: "Message me and I'll reply the same day. The first chat is free, no strings attached.",
     escribeme: "Send me a message",
     menuComo: "How I work",
+    queIncluye: "What's included",
+    tempoEtiqueta: "Web app",
     menuPrecios: "Prices",
     // --- Why me ---
     porqueTitulo: "Why me? <span class='gris'>Because you talk to me, not an agency.</span>",

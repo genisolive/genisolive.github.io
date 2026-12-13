@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Precargamos la foto de fondo para que la portada aparezca rápido -->
   <link rel="preload" as="image" href="assets/fondo.jpg">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -19,7 +19,8 @@
   <header class="cabecera">
     <a href="#" class="logo">
       <span class="logo-icono" aria-hidden="true"></span>
-      Genís Olivé Fernández 
+      <!-- En el móvil, el nombre se pone en 3 líneas (ver style.css) -->
+      <span class="logo-nombre"><span>Genís</span> <span>Olivé</span> <span>Fernández</span></span>
     </a>
     <nav class="menu" aria-label="Seccions">
       <a href="#precios" data-i18n="menuPrecios">Preus</a>
@@ -74,22 +75,40 @@
         <p class="entradilla" data-i18n="preciosSub"></p>
         <div class="precios">
           <article class="precio cristal">
-            <p class="precio-etiqueta" data-i18n="p1Etiqueta">Preu de llançament</p>
-            <h3 data-i18n="p1Nombre">Web Bàsica</h3>
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p1Etiqueta">Preu de llançament</p>
+              <h3 data-i18n="p1Nombre">Web Bàsica</h3>
+            </div>
             <p class="precio-cifra">150–200 € <span data-i18n="precioUnico">pagament únic</span></p>
-            <ul class="lista-check" data-i18n="p1Lista"></ul>
+            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
+            <details class="incluye">
+              <summary data-i18n="queIncluye">Què inclou</summary>
+              <ul class="lista-check" data-i18n="p1Lista"></ul>
+            </details>
           </article>
           <article class="precio cristal precio-destacado">
-            <p class="precio-etiqueta" data-i18n="p2Etiqueta">La més completa</p>
-            <h3 data-i18n="p2Nombre">Web Completa</h3>
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p2Etiqueta">La més completa</p>
+              <h3 data-i18n="p2Nombre">Web Completa</h3>
+            </div>
             <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">pagament únic</span></p>
-            <ul class="lista-check" data-i18n="p2Lista"></ul>
+            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
+            <details class="incluye">
+              <summary data-i18n="queIncluye">Què inclou</summary>
+              <ul class="lista-check" data-i18n="p2Lista"></ul>
+            </details>
           </article>
           <article class="precio cristal">
-            <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
-            <h3 data-i18n="p3Nombre">Manteniment</h3>
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
+              <h3 data-i18n="p3Nombre">Manteniment</h3>
+            </div>
             <p class="precio-cifra">10 € <span data-i18n="p3Unidad">al mes</span></p>
-            <ul class="lista-check" data-i18n="p3Lista"></ul>
+            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
+            <details class="incluye">
+              <summary data-i18n="queIncluye">Què inclou</summary>
+              <ul class="lista-check" data-i18n="p3Lista"></ul>
+            </details>
           </article>
         </div>
         <p class="nota" data-i18n="preciosNota"></p>
@@ -131,13 +150,18 @@
             <span class="ver" data-i18n="verWeb">Veure la demo →</span>
           </div>
         </a>
-        <a href="https://tempo-noviembre-genis.oliphelps.chatgpt.site/" class="proyecto-linea" target="_blank" rel="noopener">
-          <div class="miniatura-tempo"></div>
-          <div>
+        <!-- Tempo: captura dentro de un portátil -->
+        <a href="https://tempo-noviembre-genis.oliphelps.chatgpt.site/" class="destacado destacado-tempo" target="_blank" rel="noopener">
+          <div class="portatil" aria-hidden="true">
+            <div class="portatil-pantalla"></div>
+            <div class="portatil-base"></div>
+          </div>
+          <div class="destacado-texto">
+            <span class="etiqueta-muestra" data-i18n="tempoEtiqueta">App web</span>
             <h3>Tempo</h3>
             <p data-i18n="tempoTexto"></p>
+            <span class="ver" data-i18n="verApp">Veure l'app ↗</span>
           </div>
-          <span class="ver" data-i18n="verApp">Veure l'app ↗</span>
         </a>
         <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
         <p class="proximos" data-i18n="proximosTexto"></p>
@@ -262,6 +286,15 @@
   </footer>
 
   <script src="idioma.js"></script>
+  <script>
+    // Precios: en pantallas grandes, la lista de cada plan sale siempre abierta
+    const pantallaGrande = window.matchMedia("(min-width: 761px)");
+    function abrirListas() {
+      document.querySelectorAll(".incluye").forEach((d) => { d.open = pantallaGrande.matches; });
+    }
+    abrirListas();
+    pantallaGrande.addEventListener("change", abrirListas);
+  </script>
   <script src="pastillas.js"></script>
 </body>
 </html>

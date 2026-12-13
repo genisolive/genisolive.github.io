@@ -51,6 +51,12 @@ a { color: inherit; text-decoration: none; }
   border-radius: 999px;
   position: relative;
 }
+/* La nube se mueve muy despacio, como la niebla de la foto */
+@media (prefers-reduced-motion: no-preference) {
+  .logo-icono { animation: nube 6s ease-in-out infinite alternate; }
+}
+@keyframes nube { from { transform: translateX(-2px); } to { transform: translateX(3px); } }
+.logo-icono { flex-shrink: 0; }
 .logo-icono::before {
   content: "";
   position: absolute;
@@ -371,6 +377,13 @@ h2 {
 .lista-check li { position: relative; padding-left: 22px; color: #415047; }
 .lista-check li::before { content: "✓"; position: absolute; left: 0; color: var(--verde); font-weight: 600; }
 
+.incluye summary { font-size: 0.9rem; font-weight: 500; color: var(--verde); justify-content: flex-start; }
+.incluye ul { margin-top: 12px; }
+@media (min-width: 761px) {
+  .incluye summary { display: none; }
+  .incluye ul { margin-top: 0; }
+}
+
 .nota { margin-top: 20px; color: #415047; font-size: 0.95rem; max-width: 70ch; }
 
 /* Oferta: cristal oscuro, como la barra de la portada */
@@ -414,19 +427,34 @@ h2 {
 }
 /* El marco del móvil: dentro va la web real, reducida al 62 % */
 .movil {
-  width: 262px;
-  height: 540px;
-  border-radius: 42px;
-  border: 10px solid #18201b;
+  position: relative;
+  width: 256px;
+  height: 534px;
+  border-radius: 44px;
+  border: 6px solid #18201b;
+  outline: 1px solid #3a433d;   /* el canto metálico del teléfono */
   overflow: hidden;
   background: #3a2a20;
   box-shadow: 0 30px 60px rgba(20,32,25,0.22);
 }
+/* La "Dynamic Island" de los iPhone: una píldora negra arriba */
+.movil::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: 9px;
+  left: 50%;
+  width: 78px;
+  height: 22px;
+  margin-left: -39px;
+  border-radius: 999px;
+  background: #000;
+}
 .movil iframe {
   width: 390px;
-  height: 836px;
+  height: 838px;
   border: 0;
-  transform: scale(0.621);
+  transform: scale(0.626);
   transform-origin: 0 0;
   pointer-events: none;   /* el clic lo recibe el enlace, no la web de dentro */
 }
@@ -444,29 +472,28 @@ h2 {
 }
 .ver { font-weight: 600; font-size: 0.95rem; color: var(--verde); }
 
-.proyecto-linea {
-  margin-top: 14px;
-  display: grid;
-  grid-template-columns: 120px 1fr auto;
-  align-items: center;
-  gap: 24px;
-  padding: 16px 28px 16px 16px;
-  border-radius: var(--radio);
-  background: #fff;
-}
-.miniatura-tempo {
-  height: 80px;
-  border-radius: 14px;
+/* Tempo: la captura dentro de un portátil */
+.destacado-tempo { margin-top: 14px; }
+.portatil { width: 300px; }
+.portatil-pantalla {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px 12px 0 0;
+  border: 6px solid #18201b;
+  border-bottom-width: 10px;
   background: #f3f0ea url("assets/tempo.jpg") left top / cover;
 }
-.proyecto-linea h3 { font-size: 1.15rem; font-weight: 600; }
-.proyecto-linea p { color: var(--suave); font-size: 0.95rem; }
+.portatil-base {
+  height: 10px;
+  margin: 0 -18px;
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(#c9cfc9, #9aa39c);
+}
 .proximos { margin-top: 18px; color: var(--suave); font-size: 0.95rem; }
 
 @media (hover: hover) and (pointer: fine) {
-  .destacado .movil, .proyecto-linea { transition: transform 400ms var(--suave-out); }
+  .destacado .movil, .destacado .portatil { transition: transform 400ms var(--suave-out); }
   .destacado:hover .movil { transform: translateY(-6px) rotate(-1deg); }
-  .proyecto-linea:hover { transform: translateY(-2px); }
+  .destacado:hover .portatil { transform: translateY(-4px); }
 }
 
 /* =========================================================
@@ -525,6 +552,7 @@ details summary::-webkit-details-marker { display: none; }
 details summary::after { content: "+"; font-size: 1.4rem; font-weight: 400; color: var(--verde); transition: transform 200ms ease; }
 details[open] summary::after { transform: rotate(45deg); }
 
+.flujo summary { font-size: 1.15rem; letter-spacing: -0.01em; }
 .flujo { margin-top: 56px; border-top: 1px solid #e3e8e2; border-bottom: 1px solid #e3e8e2; padding: 20px 0; }
 .flujo > p { margin-top: 14px; color: var(--suave); max-width: 75ch; }
 .flujo-tabla { margin-top: 18px; display: grid; }
@@ -599,6 +627,32 @@ details[open] summary::after { transform: rotate(45deg); }
 
 /* ----- Móvil ----- */
 @media (max-width: 760px) {
+  /* Nombre en 3 líneas para que no choque con los idiomas */
+  .logo { gap: 9px; }
+  .logo-nombre span { display: block; }
+  .logo-nombre { font-size: 0.82rem; line-height: 1.12; letter-spacing: -0.005em; }
+  .logo-icono { width: 34px; height: 20px; }
+  .logo-icono::before { width: 18px; height: 18px; top: -9px; left: 7px; }
+
+  /* Que al abrir la web no asome el título de la sección siguiente */
+  #por-que { padding-top: 72px; }
+
+  /* Precios: los 3 planes compactos y a la vista; la lista se abre al tocar */
+  .precios { margin-top: 28px; gap: 10px; }
+  .precio {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    padding: 14px 16px;
+  }
+  /* La frase de debajo del título se esconde: el plan de mantenimiento ya lo explica */
+  #precios .entradilla { display: none; }
+  .precio h3 { font-size: 1.1rem; margin-top: 2px; }
+  .precio-cifra { margin: 0; font-size: 1.45rem; text-align: right; }
+  .precio-cifra span { font-size: 0.75rem; }
+  .incluye { grid-column: 1 / -1; margin-top: 6px; }
+
   .motivos, .garantia ul { grid-template-columns: 1fr; }
 
   /* El camino se vuelve vertical: línea a la izquierda y puntos encima */
@@ -609,9 +663,7 @@ details[open] summary::after { transform: rotate(45deg); }
 
   .flujo-cabecera { display: none; }
   .flujo-fila { grid-template-columns: 1fr; gap: 2px; }
-  .proyecto-linea { grid-template-columns: 80px 1fr; padding-right: 16px; }
-  .proyecto-linea .ver { display: none; }
-  .miniatura-tempo { height: 64px; }
+  .portatil { width: 240px; }
   .sobre-mi { flex-direction: column; align-items: flex-start; }
   .foto { width: 120px; height: 120px; }
   .foto-vacia { font-size: 2.8rem; }
