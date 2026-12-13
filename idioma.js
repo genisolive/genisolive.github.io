@@ -56,7 +56,7 @@ const textos = {
     p3Etiqueta: "Opcional",
     p3Nombre: "Manteniment",
     p3Unidad: "al mes",
-    p3Lista: "<li>Canvis de preus, horaris, carta o fotos quan ho demanis</li><li>Reviso que tot funcioni</li><li>Sense permanència: ho deixes quan vulguis</li><li>Si no el vols, t'ensenyo a canviar els textos tu mateix</li>",
+    p3Lista: "<li>Canvis de preus, horaris, carta o fotos, fins a 30 minuts de feina al mes</li><li>Reviso que tot funcioni</li><li>Sense permanència: ho deixes quan vulguis</li><li>Si no el vols, t'ensenyo a canviar els textos tu mateix</li>",
     preciosNota: "Preus de llançament per als meus primers clients. El preu final depèn del que necessitis i te'l dic tancat abans de començar. Pagues la meitat quan aproves la primera versió i l'altra meitat a l'entrega.",
     noIncluidoTitulo: "Què no hi està inclòs",
     noIncluidoLista: "<li><strong>Domini propi</strong> (elteunegoci.com): es paga a part, uns 10–15 € l'any. Sense domini, la web funciona igual amb una adreça gratuïta.</li><li><strong>Fotos professionals:</strong> faig servir les fotos que em passis (les del mòbil solen servir).</li><li><strong>Botiga en línia amb pagaments:</strong> de moment no l'ofereixo.</li>",
@@ -89,7 +89,7 @@ const textos = {
     garantiaTitulo: "Treballes sense risc",
     g1: "<strong>Primer la veus, després pagues.</strong> T'ensenyo una primera versió de la teva web. Si no et convenç, no pagues res.",
     g2: "<strong>Canvis inclosos.</strong> Ajustem colors, textos i fotos fins que t'agradi (2 rondes a la Bàsica, 3 a la Completa).",
-    g3: "<strong>30 dies d'arranjaments gratis.</strong> Si alguna cosa falla després de l'entrega, l'arreglo sense cost.",
+    g3: "<strong>30 dies d'arranjaments gratis.</strong> Si alguna cosa no funciona com vam acordar, l'arreglo sense cost. Les coses noves (una secció més, un altre disseny) es parlen a part.",
     g4: "<strong>La web és teva.</strong> Et dono accés a tot. No depens de mi.",
     // --- Oferta de llançament ---
     ofertaTitulo: "Oferta per als meus 3 primers clients",
@@ -120,8 +120,21 @@ const textos = {
     q8: "Es veurà bé al mòbil?",
     r8: "Sí. Dissenyo primer per al mòbil, que és des d'on et busquen els teus clients.",
     q9: "Sortiré a Google?",
-    r9: "Preparo la web perquè Google l'entengui. Per sortir al mapa, també t'ajudo amb la teva fitxa de Google Business, que és gratuïta.",
+    r9: "Preparo la web perquè Google la pugui trobar i entendre, però ningú no pot garantir una posició concreta. Per sortir al mapa, també t'ajudo amb la teva fitxa de Google Business, que és gratuïta.",
     whatsapp: "Escriu-me per WhatsApp",
+    q10: "La web funcionarà si deixo el manteniment?",
+    r10: "Sí. La web és teva i continua funcionant igual. Només deixo de fer-te els canvis jo.",
+    q11: "Puc tenir un correu propi (hola@elteunegoci.com)?",
+    r11: "Sí, si tens domini propi. Va a part del preu de la web (sol costar pocs euros al mes) i t'ajudo a configurar-lo.",
+    q12: "Puc afegir més seccions més endavant?",
+    r12: "Sí. Et dic el preu tancat abans de fer-ho, igual que amb la web.",
+    q13: "I si necessito reserves en línia?",
+    r13: "Es pot fer amb un servei extern de reserves, que de vegades té quota pròpia. T'explico les opcions abans i tu tries.",
+    q14: "Quan comencen els 7–10 dies?",
+    r14: "Quan tinc tot el material: textos, fotos, horari i dades. Si alguna cosa triga a arribar, la data es mou els mateixos dies.",
+    menuSobre: "Sobre mi",
+    menuFaq: "Dubtes",
+    saltar: "Salta al contingut",
     pie: "© 2026 Genís Olivé Fernández · Fet a mà (i amb IA)",
     proximosTexto: "Properament: perruqueria, restaurant i botiga local.",
   },
@@ -172,7 +185,7 @@ const textos = {
     p3Etiqueta: "Opcional",
     p3Nombre: "Mantenimiento",
     p3Unidad: "al mes",
-    p3Lista: "<li>Cambio de precios, horarios, carta o fotos cuando lo pidas</li><li>Reviso que todo funcione</li><li>Sin permanencia: lo dejas cuando quieras</li><li>Si no lo quieres, te enseño a cambiar los textos tú mismo</li>",
+    p3Lista: "<li>Cambios de precios, horarios, carta o fotos, hasta 30 minutos de trabajo al mes</li><li>Reviso que todo funcione</li><li>Sin permanencia: lo dejas cuando quieras</li><li>Si no lo quieres, te enseño a cambiar los textos tú mismo</li>",
     preciosNota: "Precios de lanzamiento para mis primeros clientes. El precio final depende de lo que necesites y te lo digo cerrado antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar.",
     noIncluidoTitulo: "Qué no va incluido",
     noIncluidoLista: "<li><strong>Dominio propio</strong> (tunegocio.com): se paga aparte, unos 10–15 € al año. Sin dominio, la web funciona igual con una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las fotos que me pases (las del móvil suelen servir).</li><li><strong>Tienda online con pagos:</strong> de momento no la ofrezco.</li>",
@@ -205,7 +218,7 @@ const textos = {
     garantiaTitulo: "Trabajas sin riesgo",
     g1: "<strong>Primero lo ves, después pagas.</strong> Te enseño una primera versión de tu web. Si no te convence, no pagas nada.",
     g2: "<strong>Cambios incluidos.</strong> Ajustamos colores, textos y fotos hasta que te guste (2 rondas en la Básica, 3 en la Completa).",
-    g3: "<strong>30 días de arreglos gratis.</strong> Si algo falla después de entregarla, lo arreglo sin coste.",
+    g3: "<strong>30 días de arreglos gratis.</strong> Si algo no funciona como acordamos, lo arreglo sin coste. Las cosas nuevas (una sección más, otro diseño) se hablan aparte.",
     g4: "<strong>La web es tuya.</strong> Te doy acceso a todo. No dependes de mí.",
     // --- Oferta de lanzamiento ---
     ofertaTitulo: "Oferta para mis 3 primeros clientes",
@@ -236,8 +249,21 @@ const textos = {
     q8: "¿Se verá bien en el móvil?",
     r8: "Sí. Diseño primero para el móvil, que es desde donde te buscan tus clientes.",
     q9: "¿Saldré en Google?",
-    r9: "Preparo la web para que Google la entienda. Para salir en el mapa, te ayudo también con tu ficha de Google Business, que es gratis.",
+    r9: "Preparo la web para que Google la pueda encontrar y entender, aunque nadie puede garantizar una posición concreta. Para salir en el mapa, te ayudo también con tu ficha de Google Business, que es gratis.",
     whatsapp: "Escríbeme por WhatsApp",
+    q10: "¿La web funcionará si dejo el mantenimiento?",
+    r10: "Sí. La web es tuya y sigue funcionando igual. Solo dejo de hacerte yo los cambios.",
+    q11: "¿Puedo tener un correo propio (hola@tunegocio.com)?",
+    r11: "Sí, si tienes dominio propio. Va aparte del precio de la web (suele costar pocos euros al mes) y te ayudo a configurarlo.",
+    q12: "¿Puedo añadir más secciones más adelante?",
+    r12: "Sí. Te digo el precio cerrado antes de hacerlo, igual que con la web.",
+    q13: "¿Y si necesito reservas online?",
+    r13: "Se puede hacer con un servicio externo de reservas, que a veces tiene cuota propia. Te explico las opciones antes y tú eliges.",
+    q14: "¿Cuándo empiezan los 7–10 días?",
+    r14: "Cuando tengo todo el material: textos, fotos, horario y datos. Si algo tarda en llegar, la fecha se mueve los mismos días.",
+    menuSobre: "Sobre mí",
+    menuFaq: "Dudas",
+    saltar: "Saltar al contenido",
     pie: "© 2026 Genís Olivé Fernández · Hecho a mano (y con IA)",
     proximosTexto: "Próximamente: peluquería, restaurante y tienda local.",
   },
@@ -288,7 +314,7 @@ const textos = {
     p3Etiqueta: "Optional",
     p3Nombre: "Maintenance",
     p3Unidad: "per month",
-    p3Lista: "<li>Changes to prices, hours, menu or photos whenever you ask</li><li>I check that everything works</li><li>No commitment: cancel whenever you like</li><li>If you'd rather not, I'll teach you to change the text yourself</li>",
+    p3Lista: "<li>Changes to prices, hours, menu or photos, up to 30 minutes of work a month</li><li>I check that everything works</li><li>No commitment: cancel whenever you like</li><li>If you'd rather not, I'll teach you to change the text yourself</li>",
     preciosNota: "Launch prices for my first clients. The final price depends on what you need, and I'll give you a fixed quote before starting. You pay half when you approve the first version and the other half on delivery.",
     noIncluidoTitulo: "What's not included",
     noIncluidoLista: "<li><strong>Your own domain</strong> (yourbusiness.com): paid separately, about €10–15 a year. Without one, the website works just the same on a free address.</li><li><strong>Professional photos:</strong> I use the photos you send me (phone photos usually work fine).</li><li><strong>Online shop with payments:</strong> not offered for now.</li>",
@@ -321,7 +347,7 @@ const textos = {
     garantiaTitulo: "Zero risk for you",
     g1: "<strong>See it first, pay later.</strong> I show you a first version of your website. If you're not convinced, you pay nothing.",
     g2: "<strong>Changes included.</strong> We adjust colours, text and photos until you like it (2 rounds for Basic, 3 for Complete).",
-    g3: "<strong>30 days of free fixes.</strong> If anything breaks after delivery, I fix it at no cost.",
+    g3: "<strong>30 days of free fixes.</strong> If something doesn't work as we agreed, I fix it at no cost. New things (an extra section, a different design) are agreed separately.",
     g4: "<strong>The website is yours.</strong> I give you access to everything. You don't depend on me.",
     // --- Launch offer ---
     ofertaTitulo: "Offer for my first 3 clients",
@@ -352,8 +378,21 @@ const textos = {
     q8: "Will it look good on mobile?",
     r8: "Yes. I design for mobile first, since that's where your customers look you up.",
     q9: "Will I show up on Google?",
-    r9: "I build the website so Google understands it. To show up on the map, I'll also help you with your Google Business profile, which is free.",
+    r9: "I build the website so Google can find and understand it, though nobody can guarantee a specific ranking. To show up on the map, I'll also help you with your Google Business profile, which is free.",
     whatsapp: "Message me on WhatsApp",
+    q10: "Will the website keep working if I stop maintenance?",
+    r10: "Yes. The website is yours and keeps working the same. I just stop making the changes for you.",
+    q11: "Can I have my own email (hello@yourbusiness.com)?",
+    r11: "Yes, if you have your own domain. It's separate from the website price (usually a few euros a month) and I'll help you set it up.",
+    q12: "Can I add more sections later?",
+    r12: "Yes. I'll give you a fixed price before doing it, just like the website.",
+    q13: "What if I need online bookings?",
+    r13: "It can be done with an external booking service, which sometimes has its own fee. I'll explain the options first and you choose.",
+    q14: "When do the 7–10 days start?",
+    r14: "Once I have all the material: text, photos, opening hours and details. If something arrives late, the date moves by the same number of days.",
+    menuSobre: "About me",
+    menuFaq: "FAQ",
+    saltar: "Skip to content",
     pie: "© 2026 Genís Olivé Fernández · Handmade (with a little AI)",
     proximosTexto: "Coming soon: hair salon, restaurant and local shop.",
   },
@@ -365,9 +404,18 @@ function cambiarIdioma(idioma) {
   document.title = t.titulo;
   document.querySelector('meta[name="description"]').content = t.descripcion;
 
-  // Cambia cada texto marcado con data-i18n
+  // Cambia cada texto marcado con data-i18n.
+  // Si a un idioma le falta un texto, usamos el catalán (y avisamos en la consola).
   document.querySelectorAll("[data-i18n]").forEach((elemento) => {
-    elemento.innerHTML = t[elemento.dataset.i18n];
+    const clave = elemento.dataset.i18n;
+    let texto = t[clave];
+    if (texto === undefined) {
+      console.warn(`Falta el texto "${clave}" en ${idioma}`);
+      texto = textos.ca[clave] ?? "";
+    }
+    // Solo usamos innerHTML si el texto lleva etiquetas (<br>, <strong>...)
+    if (texto.includes("<")) elemento.innerHTML = texto;
+    else elemento.textContent = texto;
   });
 
   // Marca el botón del idioma activo

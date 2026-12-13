@@ -9,11 +9,56 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-  <!-- Precargamos la foto de fondo para que la portada aparezca rápido -->
-  <link rel="preload" as="image" href="assets/fondo.jpg">
-  <link rel="stylesheet" href="style.css?v=10">
+  <!-- Precargamos la foto de fondo para que la portada aparezca rápido
+       (WebP: pesa mucho menos que el JPG; en el móvil, una versión más pequeña) -->
+  <link rel="preload" as="image" href="assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
+
+  <!-- Dirección principal de la web (para que Google no vea copias) -->
+  <link rel="canonical" href="https://genisolive.github.io/">
+
+  <!-- Icono de la pestaña del navegador (la nube del logo) -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <!-- Cómo se ve la web al compartirla por WhatsApp, Instagram, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Genís Olivé">
+  <meta property="og:title" content="Genís Olivé · Webs per a comerços locals">
+  <meta property="og:description" content="Webs senzilles, ràpides i boniques per a cafeteries, perruqueries, restaurants i botigues.">
+  <meta property="og:url" content="https://genisolive.github.io/">
+  <meta property="og:image" content="https://genisolive.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Genís Olivé · Webs per a comerços locals, sobre una muntanya amb boira">
+  <meta property="og:locale" content="ca_ES">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Datos para Google: quién soy y qué ofrezco (sin inventar nada) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Genís Olivé · Webs per a comerços",
+    "url": "https://genisolive.github.io/",
+    "image": "https://genisolive.github.io/assets/og-image.jpg",
+    "description": "Disseny de webs senzilles i ràpides per a comerços locals: cafeteries, perruqueries, restaurants i botigues.",
+    "founder": { "@type": "Person", "name": "Genís Olivé Fernández" },
+    "areaServed": "Barcelona",
+    "knowsLanguage": ["ca", "es", "en"],
+    "priceRange": "150–350 €"
+  }
+  </script>
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
+
+  <!-- Enlace para quien navega con teclado: salta directo al contenido.
+       Solo se ve al pulsar Tab. -->
+  <a href="#contenido" class="saltar" data-i18n="saltar">Salta al contingut</a>
 
   <!-- ===== CABECERA: logo, menú en "cristal" y botón ===== -->
   <header class="cabecera">
@@ -36,10 +81,23 @@
         <button type="button" data-idioma="en" aria-pressed="false">EN</button>
       </div>
       <a href="#contacto" class="boton-blanco boton-cabecera" data-i18n="pideWeb">Demana la teva web</a>
+      <!-- Botón del menú en el móvil (las tres rayas). Lo hace funcionar menu-movil.js -->
+      <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-movil" aria-label="Menú">
+        <span></span><span></span>
+      </button>
     </div>
+    <!-- Menú del móvil: se despliega debajo de la cabecera, en cristal -->
+    <nav id="menu-movil" class="menu-movil" aria-label="Seccions" hidden>
+      <a href="#precios" data-i18n="menuPrecios">Preus</a>
+      <a href="#proyectos" data-i18n="menuProyectos">Projectes</a>
+      <a href="#como-trabajo" data-i18n="menuComo">Com treballo</a>
+      <a href="#sobre-mi" data-i18n="menuSobre">Sobre mi</a>
+      <a href="#faq" data-i18n="menuFaq">Dubtes</a>
+      <a href="#contacto" class="boton-blanco" data-i18n="pideWeb">Demana la teva web</a>
+    </nav>
   </header>
 
-  <main>
+  <main id="contenido">
     <!-- ===== PORTADA: la foto de la montaña de fondo ===== -->
     <section class="portada">
       <div class="contenido">
@@ -263,6 +321,11 @@
           <details><summary data-i18n="q7"></summary><p data-i18n="r7"></p></details>
           <details><summary data-i18n="q8"></summary><p data-i18n="r8"></p></details>
           <details><summary data-i18n="q9"></summary><p data-i18n="r9"></p></details>
+          <details><summary data-i18n="q10"></summary><p data-i18n="r10"></p></details>
+          <details><summary data-i18n="q11"></summary><p data-i18n="r11"></p></details>
+          <details><summary data-i18n="q12"></summary><p data-i18n="r12"></p></details>
+          <details><summary data-i18n="q13"></summary><p data-i18n="r13"></p></details>
+          <details><summary data-i18n="q14"></summary><p data-i18n="r14"></p></details>
         </div>
       </div>
     </section>
@@ -297,5 +360,6 @@
   </script>
   <script src="pastillas.js"></script>
   <script src="desplegables.js"></script>
+  <script src="menu-movil.js"></script>
 </body>
 </html>

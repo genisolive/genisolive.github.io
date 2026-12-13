@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- La nube del logo, blanca sobre el verde de la web -->
+  <rect width="64" height="64" rx="14" fill="#3d7a2a"/>
+  <rect x="12" y="30" width="40" height="18" rx="9" fill="#fff"/>
+  <circle cx="30" cy="30" r="11" fill="#fff"/>
+</svg>
