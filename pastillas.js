@@ -42,25 +42,33 @@ function seguirRaton(grupo, botones) {
 }
 
 // --- Menú: solo la pastilla que sigue al ratón ---
+// (los "if" comprueban que el elemento existe, por si un día lo quitas del HTML)
 const menu = document.querySelector(".menu");
-seguirRaton(menu, menu.querySelectorAll("a"));
+if (menu) seguirRaton(menu, menu.querySelectorAll("a"));
 
 // --- Idiomas: pastilla del ratón + bola blanca del idioma activo ---
 const idiomas = document.querySelector(".idiomas");
-const botonesIdioma = idiomas.querySelectorAll("button");
-seguirRaton(idiomas, botonesIdioma);
+if (idiomas) {
+  seguirRaton(idiomas, idiomas.querySelectorAll("button"));
 
-const bolaBlanca = crearPastilla(idiomas, "pastilla-activa");
-const botonActivo = () => idiomas.querySelector('[aria-pressed="true"]');
+  const bolaBlanca = crearPastilla(idiomas, "pastilla-activa");
+  const botonActivo = () => idiomas.querySelector('[aria-pressed="true"]');
 
-// Posición inicial, sin animación
-colocar(bolaBlanca, botonActivo(), false);
+  // Posición inicial, sin animación
+  colocar(bolaBlanca, botonActivo(), false);
 
-// Cuando idioma.js cambia el idioma activo, la bola se desliza hasta él
-new MutationObserver(() => colocar(bolaBlanca, botonActivo(), true))
-  .observe(idiomas, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
+  // Cuando idioma.js cambia el idioma activo, la bola se desliza hasta él
+  new MutationObserver(() => colocar(bolaBlanca, botonActivo(), true))
+    .observe(idiomas, { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
 
-// Si cambia el tamaño de la ventana o terminan de cargar las letras, recolocamos
-const recolocar = () => colocar(bolaBlanca, botonActivo(), false);
-window.addEventListener("resize", recolocar);
-if (document.fonts) document.fonts.ready.then(recolocar);
+  // Si cambia el tamaño de la ventana o terminan de cargar las letras, recolocamos.
+  // requestAnimationFrame: como mucho una vez por fotograma, aunque "resize" salte muchas veces.
+  let pendiente = false;
+  const recolocar = () => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => { pendiente = false; colocar(bolaBlanca, botonActivo(), false); });
+  };
+  window.addEventListener("resize", recolocar);
+  if (document.fonts) document.fonts.ready.then(recolocar);
+}

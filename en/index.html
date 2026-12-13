@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<!-- NO EDITES ESTE ARCHIVO: se crea solo con «node generar-idiomas.js».
+     Cambia plantilla.html o idioma.js y vuelve a ejecutarlo. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1c2420">
+  <title>Genís Olivé Fernández · Websites for local businesses</title>
+  <meta name="description" content="I design simple, fast and beautiful websites for neighbourhood businesses: cafés, hair salons, restaurants and shops.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Precargamos la foto de fondo para que la portada aparezca rápido
+       (WebP: pesa mucho menos que el JPG; en el móvil, una versión más pequeña) -->
+  <link rel="preload" as="image" href="/assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
+
+  <!-- Dirección principal de la web (para que Google no vea copias) -->
+  <link rel="canonical" href="https://genisolive.github.io/en/">
+  <!-- Las 3 versiones de la web, para que Google enseñe la de tu idioma -->
+  <link rel="alternate" hreflang="ca" href="https://genisolive.github.io/">
+  <link rel="alternate" hreflang="es" href="https://genisolive.github.io/es/">
+  <link rel="alternate" hreflang="en" href="https://genisolive.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://genisolive.github.io/">
+
+  <!-- Icono de la pestaña del navegador (la nube del logo) -->
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+
+  <!-- Cómo se ve la web al compartirla por WhatsApp, Instagram, etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Genís Olivé">
+  <meta property="og:title" content="Genís Olivé Fernández · Websites for local businesses">
+  <meta property="og:description" content="I design simple, fast and beautiful websites for neighbourhood businesses: cafés, hair salons, restaurants and shops.">
+  <meta property="og:url" content="https://genisolive.github.io/en/">
+  <meta property="og:image" content="https://genisolive.github.io/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Genís Olivé · Webs per a comerços locals, sobre una muntanya amb boira">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Datos para Google: quién soy y qué ofrezco (sin inventar nada) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Genís Olivé · Webs per a comerços",
+    "url": "https://genisolive.github.io/",
+    "image": "https://genisolive.github.io/assets/og-image.jpg",
+    "description": "Disseny de webs senzilles i ràpides per a comerços locals: cafeteries, perruqueries, restaurants i botigues.",
+    "founder": { "@type": "Person", "name": "Genís Olivé Fernández" },
+    "areaServed": "Barcelona",
+    "knowsLanguage": ["ca", "es", "en"],
+    "priceRange": "150–350 €"
+  }
+  </script>
+  <link rel="stylesheet" href="/style.css?v=12">
+</head>
+<body>
+
+  <!-- Enlace para quien navega con teclado: salta directo al contenido.
+       Solo se ve al pulsar Tab. -->
+  <a href="#contenido" class="saltar" data-i18n="saltar">Skip to content</a>
+
+  <!-- ===== CABECERA: logo, menú en "cristal" y botón ===== -->
+  <header class="cabecera">
+    <a href="#" class="logo">
+      <span class="logo-icono" aria-hidden="true"></span>
+      <!-- En el móvil, el nombre se pone en 3 líneas (ver style.css) -->
+      <span class="logo-nombre"><span>Genís</span> <span>Olivé</span> <span>Fernández</span></span>
+    </a>
+    <nav class="menu" aria-label="Seccions">
+      <a href="#precios" data-i18n="menuPrecios">Prices</a>
+      <a href="#proyectos" data-i18n="menuProyectos">Projects</a>
+      <a href="#como-trabajo" data-i18n="menuComo">How I work</a>
+      <a href="#contacto" data-i18n="menuContacto">Contact</a>
+    </nav>
+    <div class="acciones">
+      <!-- Selector de idioma (lo hace funcionar idioma.js) -->
+      <div class="idiomas" role="group" aria-label="Idioma / Language">
+        <button type="button" data-idioma="ca" aria-pressed="false">CA</button>
+        <button type="button" data-idioma="es" aria-pressed="false">ES</button>
+        <button type="button" data-idioma="en" aria-pressed="true">EN</button>
+      </div>
+      <a href="#contacto" class="boton-blanco boton-cabecera" data-i18n="pideWeb">Get your website</a>
+      <!-- Botón del menú en el móvil (las tres rayas). Lo hace funcionar menu-movil.js -->
+      <button type="button" class="boton-menu" aria-expanded="false" aria-controls="menu-movil" aria-label="Menú">
+        <span></span><span></span>
+      </button>
+    </div>
+    <!-- Menú del móvil: se despliega debajo de la cabecera, en cristal -->
+    <nav id="menu-movil" class="menu-movil" aria-label="Seccions" hidden>
+      <a href="#precios" data-i18n="menuPrecios">Prices</a>
+      <a href="#proyectos" data-i18n="menuProyectos">Projects</a>
+      <a href="#como-trabajo" data-i18n="menuComo">How I work</a>
+      <a href="#sobre-mi" data-i18n="menuSobre">About me</a>
+      <a href="#faq" data-i18n="menuFaq">FAQ</a>
+      <a href="#contacto" class="boton-blanco" data-i18n="pideWeb">Get your website</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <!-- ===== PORTADA: la foto de la montaña de fondo ===== -->
+    <section class="portada">
+      <div class="contenido">
+        <p class="insignia" data-i18n="insignia">Web design for businesses</p>
+        <h1 data-i18n="h1">Make your business<br>visible from afar</h1>
+        <p class="subtitulo" data-i18n="subtitulo">Simple, fast and beautiful websites for cafés, hair salons, restaurants and shops. So your customers know where you are, when you're open and how to reach you.</p>
+        <!-- Parece un campo de texto, pero es un enlace: lleva al contacto -->
+        <a href="#contacto" class="barra-cta">
+          <span data-i18n="barra">Have a business? Tell me what you need</span>
+          <span class="boton-blanco" data-i18n="hablemos">Let's talk</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== POR QUÉ YO: una frase grande y 4 líneas, sin tarjetas ===== -->
+    <section id="por-que" class="seccion">
+      <div class="contenedor">
+        <h2 class="titulo-grande" data-i18n="porqueTitulo">Why me? <span class='gris'>Because you talk to me, not an agency.</span></h2>
+        <p class="entradilla" data-i18n="porqueEdad">I'm 17 and I build modern websites for the businesses in my neighbourhood.</p>
+        <dl class="motivos">
+          <div><dt data-i18n="porque1Titulo">Direct contact</dt><dd data-i18n="porque1Texto">You always talk to me, no middlemen or call centres. I reply the same day.</dd></div>
+          <div><dt data-i18n="porque2Titulo">Built for mobile</dt><dd data-i18n="porque2Texto">Your customers look you up on their phone. Your website will have buttons to call, message on WhatsApp and book.</dd></div>
+          <div><dt data-i18n="porque3Titulo">Fixed price</dt><dd data-i18n="porque3Texto">You know what you'll pay from the start. No surprise monthly fees.</dd></div>
+          <div><dt data-i18n="porque4Titulo">Quick and easy</dt><dd data-i18n="porque4Texto">Your website ready in 7–10 days. And I'll teach you to change the text yourself.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== PRECIOS + OFERTA: cristal encima de la foto de la montaña ===== -->
+    <section id="precios" class="seccion banda-montana">
+      <div class="contenedor">
+        <h2 class="titulo-grande" data-i18n="preciosTitulo">Clear prices. <span class='gris'>No surprises.</span></h2>
+        <p class="entradilla" data-i18n="preciosSub">You pay once and the website is yours. No mandatory fees. If you'd like me to handle changes for you, maintenance is €10 a month.</p>
+        <div class="precios">
+          <article class="precio cristal">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p1Etiqueta">Launch price</p>
+              <h3 data-i18n="p1Nombre">Basic Website</h3>
+            </div>
+            <p class="precio-cifra">150–200 € <span data-i18n="precioUnico">one-off payment</span></p>
+            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
+            <details class="incluye">
+              <summary data-i18n="queIncluye">What's included</summary>
+              <ul class="lista-check" data-i18n="p1Lista"><li>One page with everything: who you are, services, opening hours and map</li><li>Call, WhatsApp and “Get directions” buttons</li><li>Perfect on mobile</li><li>Published online</li><li>2 rounds of changes</li></ul>
+            </details>
+          </article>
+          <article class="precio cristal precio-destacado">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p2Etiqueta">Most complete</p>
+              <h3 data-i18n="p2Nombre">Complete Website</h3>
+            </div>
+            <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">one-off payment</span></p>
+            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
+            <details class="incluye">
+              <summary data-i18n="queIncluye">What's included</summary>
+              <ul class="lista-check" data-i18n="p2Lista"><li>Everything in Basic</li><li>Several sections: menu or catalogue, photo gallery, reviews</li><li>Contact or booking form</li><li>Up to 3 languages (Catalan, Spanish, English)</li><li>Ready to show up on Google (local SEO)</li><li>3 rounds of changes</li></ul>
+            </details>
+          </article>
+          <article class="precio cristal">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p3Etiqueta">Optional</p>
+              <h3 data-i18n="p3Nombre">Maintenance</h3>
+            </div>
+            <p class="precio-cifra">10 € <span data-i18n="p3Unidad">per month</span></p>
+            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
+            <details class="incluye">
+              <summary data-i18n="queIncluye">What's included</summary>
+              <ul class="lista-check" data-i18n="p3Lista"><li>Changes to prices, hours, menu or photos, up to 10 changes a month</li><li>I check that everything works</li><li>No commitment: cancel whenever you like</li><li>If you'd rather not, I'll teach you to change the text yourself</li></ul>
+            </details>
+          </article>
+        </div>
+        <p class="nota" data-i18n="preciosNota">Launch prices for my first clients. The final price depends on what you need, and I'll give you a fixed quote before starting. You pay half when you approve the first version and the other half on delivery.</p>
+
+        <!-- OFERTA DE LANZAMIENTO (cristal oscuro, como la barra de la portada).
+             Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
+             Cuando tengas reseñas, borra este bloque y quita "hidden" de la sección de reseñas. -->
+        <div id="oferta" class="oferta">
+          <div>
+            <h3 data-i18n="ofertaTitulo">Offer for my first 3 clients</h3>
+            <p data-i18n="ofertaTexto">Basic Website for <strong>€150</strong> (instead of €200) in exchange for two things: an honest Google review and permission to show your website in my portfolio.</p>
+          </div>
+          <div class="oferta-accion">
+            <p class="plazas" data-i18n="ofertaPlazas"><strong>3</strong> spots left</p>
+            <a href="#contacto" class="boton-blanco" data-i18n="ofertaBoton">I want a spot</a>
+          </div>
+        </div>
+
+        <details class="no-incluido">
+          <summary data-i18n="noIncluidoTitulo">What's not included</summary>
+          <ul data-i18n="noIncluidoLista"><li><strong>Your own domain</strong> (yourbusiness.com): paid separately, about €10–15 a year. Without one, the website works just the same on a free address.</li><li><strong>Professional photos:</strong> I use the photos you send me (phone photos usually work fine).</li><li><strong>Online shop with payments:</strong> not offered for now.</li></ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== PROYECTOS: la cafetería de verdad, dentro de un móvil ===== -->
+    <section id="proyectos" class="seccion">
+      <div class="contenedor">
+        <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projects. <span class='gris'>Websites you can try.</span></h2>
+        <a href="/cafeteria/" class="destacado">
+          <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
+          <div class="movil" aria-hidden="true">
+            <iframe src="/cafeteria/" loading="lazy" tabindex="-1" title="La Tassa Lenta"></iframe>
+          </div>
+          <div class="destacado-texto">
+            <span class="etiqueta-muestra" data-i18n="muestra">Sample project</span>
+            <h3>La Tassa Lenta</h3>
+            <p data-i18n="cafeTexto">Café in Gràcia. A clear menu, opening hours that tell you if it's open now, and buttons to call, message or get directions from your phone.</p>
+            <span class="ver" data-i18n="verWeb">View demo →</span>
+          </div>
+        </a>
+        <!-- Tempo: captura dentro de un portátil -->
+        <a href="https://tempo-noviembre-genis.oliphelps.chatgpt.site/" class="destacado destacado-tempo" target="_blank" rel="noopener">
+          <div class="portatil" aria-hidden="true">
+            <div class="portatil-pantalla"></div>
+            <div class="portatil-base"></div>
+          </div>
+          <div class="destacado-texto">
+            <span class="etiqueta-muestra" data-i18n="tempoEtiqueta">Web app</span>
+            <h3>Tempo</h3>
+            <p data-i18n="tempoTexto">Study-planning web app: calendar, daily agenda, statistics and progress saved in the browser.</p>
+            <span class="ver" data-i18n="verApp">View app ↗</span>
+          </div>
+        </a>
+        <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
+        <p class="proximos" data-i18n="proximosTexto">Coming soon: hair salon, restaurant and local shop.</p>
+      </div>
+    </section>
+
+    <!-- ===== CÓMO TRABAJO: un camino que sube la montaña ===== -->
+    <section id="como-trabajo" class="seccion seccion-clara">
+      <div class="contenedor">
+        <h2 class="titulo-grande" data-i18n="comoTitulo">From the first chat <span class='gris'>to a live website.</span></h2>
+        <div class="camino">
+          <!-- La línea discontinua que une los 4 puntos (solo en pantallas grandes) -->
+          <svg class="camino-linea" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+            <polyline points="50,188 150,128 250,68 350,8" />
+          </svg>
+          <ol class="pasos">
+            <li><span class="punto"></span><h3 data-i18n="paso1Titulo">Free chat</h3><p data-i18n="paso1Texto">We meet at your shop or on WhatsApp. You tell me what you need. No strings attached.</p></li>
+            <li><span class="punto"></span><h3 data-i18n="paso2Titulo">Proposal and price</h3><p data-i18n="paso2Texto">I tell you what your website includes, the fixed price and when it'll be ready.</p></li>
+            <li><span class="punto"></span><h3 data-i18n="paso3Titulo">Design with your changes</h3><p data-i18n="paso3Texto">I show you the first version and we tweak it together until you love it.</p></li>
+            <li><span class="punto punto-cima"></span><h3 data-i18n="paso4Titulo">Website live</h3><p data-i18n="paso4Texto">I put it online and teach you to change the text yourself.</p></li>
+          </ol>
+        </div>
+
+        <!-- Flujo completo: desplegable (se abre al tocarlo) -->
+        <details class="flujo">
+          <summary data-i18n="flujoResumen">See the full process, day by day</summary>
+          <div class="flujo-tabla">
+            <div class="flujo-fila flujo-cabecera" data-i18n="flujoCabecera"><span>When</span><span>What happens</span><span>What you get</span></div>
+            <div class="flujo-fila" data-i18n="f1"><span>Day 0</span><span>Free chat (20–30 min) at your shop or on WhatsApp. You tell me about your business and what you want to achieve.</span><span>Concrete ideas for your website, no strings attached.</span></div>
+            <div class="flujo-fila" data-i18n="f2"><span>Days 1–2</span><span>Written proposal: which sections it'll have, fixed price and delivery date.</span><span>A clear message. No small print.</span></div>
+            <div class="flujo-fila" data-i18n="f3"><span>Days 2–3</span><span>You send me the material: text, photos, opening hours, menu or services. If anything's missing, I'll help.</span><span>A list of what I need.</span></div>
+            <div class="flujo-fila" data-i18n="f4"><span>Days 3–5</span><span>First version: I send you a link to see it on your phone, just as your customers will.</span><span>Your test website. If you don't like it, you pay nothing.</span></div>
+            <div class="flujo-fila" data-i18n="f5"><span>Once approved</span><span>First payment (50%).</span><span>Payment confirmation.</span></div>
+            <div class="flujo-fila" data-i18n="f6"><span>Days 5–8</span><span>Tweaks: we change colours, text and photos (2 rounds for Basic, 3 for Complete).</span><span>Every change, visible on the same link.</span></div>
+            <div class="flujo-fila" data-i18n="f7"><span>Days 8–9</span><span>Final check: I test the website on several phones, every button, and that it loads fast.</span><span>A website with no errors.</span></div>
+            <div class="flujo-fila" data-i18n="f8"><span>Days 9–10</span><span>Launch and second payment (50%). Your website is online.</span><span>Your website live and access to everything.</span></div>
+            <div class="flujo-fila" data-i18n="f9"><span>Delivery</span><span>Mini lesson (15 min): I teach you to change text and prices yourself.</span><span>A short guide so you don't forget.</span></div>
+            <div class="flujo-fila" data-i18n="f10"><span>30 days</span><span>Follow-up: if anything breaks, I fix it for free.</span><span>Peace of mind.</span></div>
+          </div>
+          <p data-i18n="flujoInfo">During the project I message you on WhatsApp whenever there's something new to see. You'll always know how your website is going.</p>
+          <p data-i18n="flujoHerramientas">I use modern tools, including artificial intelligence, to work faster, and I check every detail by hand. Your website is hosted on GitHub Pages: fast, secure and with no hosting costs.</p>
+        </details>
+
+        <!-- Garantía -->
+        <div class="garantia">
+          <h3 data-i18n="garantiaTitulo">Zero risk for you</h3>
+          <ul>
+            <li data-i18n="g1"><strong>See it first, pay later.</strong> I show you a first version of your website. If you're not convinced, you pay nothing.</li>
+            <li data-i18n="g2"><strong>Changes included.</strong> We adjust colours, text and photos until you like it (2 rounds for Basic, 3 for Complete).</li>
+            <li data-i18n="g3"><strong>30 days of free fixes.</strong> If something doesn't work as we agreed, I fix it at no cost. New things (an extra section, a different design) are agreed separately.</li>
+            <li data-i18n="g4"><strong>The website is yours.</strong> I give you access to everything. You don't depend on me.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESEÑAS (OCULTA de momento) =====
+         Para enseñarla: quita la palabra "hidden" de la etiqueta <section>.
+         Usa solo reseñas reales y con permiso del cliente. Copia el <figure> para cada reseña. -->
+    <section id="resenas" class="seccion" hidden>
+      <div class="contenedor">
+        <h2 class="titulo-grande" data-i18n="resenasTitulo">What my clients say</h2>
+        <div class="resenas">
+          <figure class="resena">
+            <blockquote>«Frase corta del cliente»</blockquote>
+            <figcaption>
+              <span class="estrellas" aria-label="5 de 5">★★★★★</span>
+              Nombre · <a href="https://web-del-cliente.example">Negocio</a> · Barrio
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE MÍ ===== -->
+    <section id="sobre-mi" class="seccion seccion-clara">
+      <div class="contenedor sobre-mi">
+        <!-- Cuando tengas tu foto: guárdala como assets/genis.jpg y cambia este div por
+             <img src="/assets/genis.jpg" alt="Genís" class="foto"> -->
+        <div class="foto foto-vacia" aria-hidden="true">G</div>
+        <div>
+          <h2 class="titulo-grande" data-i18n="sobreTitulo">Hi, I'm Genís.</h2>
+          <p class="entradilla" data-i18n="sobreTexto">I'm 17, I live in Barcelona and I build websites for the businesses in my neighbourhood. I look after every website as if it were for a friend. If your business is nearby, I'll drop by to meet you over a coffee.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PREGUNTAS FRECUENTES: título a la izquierda, preguntas a la derecha ===== -->
+    <section id="faq" class="seccion">
+      <div class="contenedor faq-columnas">
+        <h2 class="titulo-grande faq-titulo" data-i18n="faqTitulo">Questions? <span class='gris'>Here are the answers.</span></h2>
+        <div class="faq">
+          <details><summary data-i18n="q1">How long does it take?</summary><p data-i18n="r1">Between 7 and 10 days from when you send me the text and photos.</p></details>
+          <details><summary data-i18n="q2">Do I need to buy a domain?</summary><p data-i18n="r2">It's not required. Your website can work for free on a free address. If you want your own (yourbusiness.com), it costs about €10–15 a year and I'll help you buy it in your name.</p></details>
+          <details><summary data-i18n="q3">Are there monthly fees?</summary><p data-i18n="r3">No. You pay once and the website is yours. Maintenance at €10/month is optional.</p></details>
+          <details><summary data-i18n="q4">Can I change things later?</summary><p data-i18n="r4">Yes. I'll teach you to change text and prices yourself. If you'd rather I do it, with maintenance I'll do it whenever you ask.</p></details>
+          <details><summary data-i18n="q5">What do you need from me?</summary><p data-i18n="r5">Your business name, opening hours, address, phone number, a few photos and your list of services or menu. If you don't have good photos, I'll help you take them with your phone.</p></details>
+          <details><summary data-i18n="q6">How do I pay?</summary><p data-i18n="r6">Half when you approve the first version and the other half on delivery. By Bizum or bank transfer.</p></details>
+          <details><summary data-i18n="q7">What if I don't like it?</summary><p data-i18n="r7">First you see a test version. If you're not convinced, you pay nothing.</p></details>
+          <details><summary data-i18n="q8">Will it look good on mobile?</summary><p data-i18n="r8">Yes. I design for mobile first, since that's where your customers look you up.</p></details>
+          <details><summary data-i18n="q9">Will I show up on Google?</summary><p data-i18n="r9">I build the website so Google can find and understand it, though nobody can guarantee a specific ranking. To show up on the map, I'll also help you with your Google Business profile, which is free.</p></details>
+          <details><summary data-i18n="q10">Will the website keep working if I stop maintenance?</summary><p data-i18n="r10">Yes. The website is yours and keeps working the same. I just stop making the changes for you.</p></details>
+          <details><summary data-i18n="q11">Can I have my own email (hello@yourbusiness.com)?</summary><p data-i18n="r11">Yes, if you have your own domain. It's separate from the website price (usually a few euros a month) and I'll help you set it up.</p></details>
+          <details><summary data-i18n="q12">Can I add more sections later?</summary><p data-i18n="r12">Yes. I'll give you a fixed price before doing it, just like the website.</p></details>
+          <details><summary data-i18n="q13">What if I need online bookings?</summary><p data-i18n="r13">It can be done with an external booking service, which sometimes has its own fee. I'll explain the options first and you choose.</p></details>
+          <details><summary data-i18n="q14">When do the 7–10 days start?</summary><p data-i18n="r14">Once I have all the material: text, photos, opening hours and details. If something arrives late, the date moves by the same number of days.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section id="contacto" class="contacto">
+      <h2 data-i18n="contactoTitulo">Shall we talk?</h2>
+      <p data-i18n="contactoTexto">Message me and I'll reply the same day. The first chat is free, no strings attached.</p>
+      <div class="botones-contacto">
+        <!-- Botón de WhatsApp: cambia las X por tu número (sin espacios) y quita los signos de comentario
+        <a href="https://wa.me/34XXXXXXXXX?text=Hola%20Gen%C3%ADs,%20quiero%20una%20web" class="boton-blanco" target="_blank" rel="noopener"><span data-i18n="whatsapp">Message me on WhatsApp</span></a>
+        -->
+        <!-- Correo provisional: cámbialo por el tuyo cuando lo tengas -->
+        <a href="mailto:genis.webs@example.com" class="boton-blanco"><span data-i18n="escribeme">Send me a message</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p data-i18n="pie">© 2026 Genís Olivé Fernández · Handmade (with a little AI)</p>
+  </footer>
+
+  <script src="/idioma.js"></script>
+  <script>
+    // Precios: en pantallas grandes, la lista de cada plan sale siempre abierta
+    const pantallaGrande = window.matchMedia("(min-width: 761px)");
+    function abrirListas() {
+      document.querySelectorAll(".incluye").forEach((d) => { d.open = pantallaGrande.matches; });
+    }
+    abrirListas();
+    pantallaGrande.addEventListener("change", abrirListas);
+  </script>
+  <script src="/pastillas.js"></script>
+  <script src="/desplegables.js"></script>
+  <script src="/menu-movil.js"></script>
+</body>
+</html>

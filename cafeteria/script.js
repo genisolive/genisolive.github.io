@@ -5,24 +5,37 @@ const horario = {
   4: [8, 19], 5: [8, 19], 6: [9, 20],
 };
 
-const ahora = new Date();
-const dia = ahora.getDay();
-const hora = ahora.getHours() + ahora.getMinutes() / 60;
-const [abre, cierra] = horario[dia];
 const formato = (h) => `${Math.floor(h)}:${h % 1 ? "30" : "00"}`;
-
 const etiqueta = document.getElementById("estado-abierto");
-if (hora >= abre && hora < cierra) {
-  etiqueta.textContent = `Abierto ahora · hasta las ${formato(cierra)}`;
-  etiqueta.classList.add("abierto");
-} else {
-  etiqueta.textContent = hora < abre ? `Cerrado · abrimos a las ${formato(abre)}` : "Cerrado ahora";
-  etiqueta.classList.add("cerrado");
+
+// Calcula si está abierto AHORA y actualiza la etiqueta y el día resaltado
+function actualizarEstado() {
+  const ahora = new Date();
+  const dia = ahora.getDay();
+  const hora = ahora.getHours() + ahora.getMinutes() / 60;
+  const [abre, cierra] = horario[dia];
+
+  etiqueta.classList.remove("abierto", "cerrado");
+  if (hora >= abre && hora < cierra) {
+    etiqueta.textContent = `Abierto ahora · hasta las ${formato(cierra)}`;
+    etiqueta.classList.add("abierto");
+  } else {
+    etiqueta.textContent = hora < abre ? `Cerrado · abrimos a las ${formato(abre)}` : "Cerrado ahora";
+    etiqueta.classList.add("cerrado");
+  }
+
+  // Resalta el día de hoy en la tabla de horario
+  document.querySelectorAll(".horario tr").forEach((fila) => {
+    fila.classList.toggle("hoy", fila.dataset.dias.split(",").includes(String(dia)));
+  });
 }
 
-// Resalta el día de hoy en la tabla de horario
-document.querySelectorAll(".horario tr").forEach((fila) => {
-  if (fila.dataset.dias.split(",").includes(String(dia))) fila.classList.add("hoy");
+actualizarEstado();
+// Si alguien deja la web abierta, se actualiza cada minuto
+// y también al volver a la pestaña
+setInterval(actualizarEstado, 60 * 1000);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) actualizarEstado();
 });
 
 // ===== Botones de demo =====

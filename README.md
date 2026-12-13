@@ -11,3 +11,19 @@ Web publicada en **https://genisolive.github.io**
 | `/tienda` | 5. Tienda local | ⏳ |
 
 Hecho con HTML y CSS, sin frameworks, y alojado gratis en GitHub Pages.
+
+## Idiomas: catalán, castellano e inglés
+
+Cada idioma tiene su propia dirección (así Google los encuentra todos):
+
+| Dirección | Idioma |
+|---|---|
+| `genisolive.github.io/` | Catalán |
+| `genisolive.github.io/es/` | Castellano |
+| `genisolive.github.io/en/` | Inglés |
+
+**Cómo cambiar un texto o algo de la página:**
+
+1. Cambia `plantilla.html` (la estructura) o `idioma.js` (los textos de los 3 idiomas).
+2. En la Terminal, dentro de esta carpeta, ejecuta: `node generar-idiomas.js`
+3. Se crean solos `index.html`, `es/index.html` y `en/index.html`. No los edites a mano.
