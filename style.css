@@ -164,7 +164,17 @@ a { color: inherit; text-decoration: none; }
 @media (max-width: 1100px) {
   .menu a { padding: 8px 14px; }
 }
-@media (max-width: 940px) {
+/* Entre tablet y móvil, el nombre en 3 líneas para dejar sitio al menú */
+@media (max-width: 900px) {
+  .logo-nombre span { display: block; }
+  .logo-nombre { font-size: 0.85rem; line-height: 1.12; }
+}
+
+/* El botón de la cabecera mide siempre lo mismo (lo que ocupa el texto más largo,
+   «Demana la teva web»). Así, al cambiar de idioma, los botones CA/ES/EN no saltan de sitio. */
+.acciones .boton-cabecera { min-width: 182px; justify-content: center; }
+
+@media (max-width: 1220px) {
   .acciones .boton-cabecera { display: none; }  /* ".acciones" delante para ganar a .boton-blanco */
 }
 
