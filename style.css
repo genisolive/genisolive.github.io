@@ -268,7 +268,11 @@ a { color: inherit; text-decoration: none; }
 .portada {
   position: relative;
   overflow: hidden;   /* que el halo blanco no haga scroll de lado en el móvil */
-  min-height: 100svh;
+  /* Alto de la pantalla GRANDE (con las barras del navegador escondidas).
+     Con "svh" (pantalla pequeña), en el iPhone, al recargar con las barras
+     escondidas, asomaba abajo el título «Per què jo?» cortado. */
+  min-height: 100vh;
+  min-height: 100lvh;
   display: flex;
   align-items: center;
   justify-content: center;
