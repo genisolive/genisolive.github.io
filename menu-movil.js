@@ -23,31 +23,33 @@ if (botonMenu && menuMovil) {
       return;
     }
 
-    // Si estaba a medio moverse, partimos del alto que tiene ahora mismo
-    const altoInicio = menuMovil.hidden ? 0 : menuMovil.offsetHeight;
+    // Solo animamos "transform" y "opacity": el móvil los mueve con la tarjeta
+    // gráfica sin recalcular la página, así va fluido incluso en móviles lentos.
     if (animacion) animacion.cancel();
     menuMovil.hidden = false;
-    const altoAbierto = menuMovil.scrollHeight;
 
-    // 1. La caja de cristal crece (o se encoge) hacia abajo
+    // 1. La caja de cristal baja un poquito y crece desde arriba
     animacion = menuMovil.animate(
       {
-        height: [altoInicio + "px", (abrir ? altoAbierto : 0) + "px"],
-        opacity: abrir ? [altoInicio ? 1 : 0.4, 1] : [1, 0],
+        opacity: abrir ? [0, 1] : [1, 0],
+        transform: abrir
+          ? ["translateY(-8px) scale(0.96)", "none"]
+          : ["none", "translateY(-6px) scale(0.98)"],
       },
-      { duration: abrir ? 480 : 280, easing: curva }
+      { duration: abrir ? 340 : 180, easing: abrir ? curva : "ease-in", fill: "forwards" }
     );
     animacion.onfinish = () => {
       if (!abierto) menuMovil.hidden = true;
+      animacion.cancel();   // quitamos el "fill" para que no se quede pegado
       animacion = null;
     };
 
-    // 2. Al abrir, los enlaces aparecen uno detrás de otro, bajando un poquito
+    // 2. Al abrir, los enlaces aparecen uno detrás de otro
     if (abrir) {
       menuMovil.querySelectorAll("a").forEach((enlace, i) => {
         enlace.animate(
-          { opacity: [0, 1], transform: ["translateY(-6px)", "none"] },
-          { duration: 360, delay: 60 + i * 35, easing: curva, fill: "backwards" }
+          { opacity: [0, 1], transform: ["translateY(-4px)", "none"] },
+          { duration: 280, delay: 40 + i * 30, easing: curva, fill: "backwards" }
         );
       });
     }

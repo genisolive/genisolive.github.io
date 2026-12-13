@@ -41,9 +41,10 @@ document.querySelectorAll("details").forEach((desplegable) => {
     );
 
     desplegable.style.overflow = "hidden";
+    desplegable.style.willChange = "height";   // avisa al navegador para que se prepare
     animacion = desplegable.animate(
       { height: [altoInicio + "px", altoFinal + "px"] },
-      { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+      { duration: abrir ? 380 : 260, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
     );
 
     animacion.onfinish = () => {
@@ -51,6 +52,7 @@ document.querySelectorAll("details").forEach((desplegable) => {
       fundidos.forEach((f) => f.cancel());   // ya cerrado: quitamos el fundido
       fundidos = [];
       desplegable.style.overflow = "";
+      desplegable.style.willChange = "";
       animacion = null;
       cerrando = false;
     };

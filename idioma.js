@@ -444,6 +444,23 @@ document.querySelectorAll("[data-idioma]").forEach((boton) => {
 const idiomaPagina = document.documentElement.lang;
 let guardado = null;
 try { guardado = localStorage.getItem("idioma"); } catch (e) {}
+
+// Si es la primera visita a la portada, miramos el idioma del móvil/ordenador.
+// Así a quien lo tiene en castellano no le sale el traductor de Google
+// (que traduce fatal: "Genise", "se debe a las tapas"...).
+// Si el navegador incluye el catalán, o es el robot de Google, se queda en catalán.
+function idiomaDelNavegador() {
+  if (/bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return null;
+  const lista = (navigator.languages || [navigator.language || ""]).map((l) => l.toLowerCase());
+  if (lista.some((l) => l.startsWith("ca"))) return null;
+  const primero = lista[0] || "";
+  if (primero.startsWith("es")) return "es";
+  if (primero.startsWith("en")) return "en";
+  return null;
+}
+
+if (idiomaPagina === "ca" && !textos[guardado]) guardado = idiomaDelNavegador();
+
 if (idiomaPagina === "ca" && textos[guardado] && guardado !== "ca") {
   cambiarIdioma(guardado);
 } else if (textos[idiomaPagina]) {
