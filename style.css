@@ -245,7 +245,7 @@ a { color: inherit; text-decoration: none; }
     margin-top: 12px;
     padding: 8px;
     border-radius: 24px;
-    overflow: hidden;      /* para que el contenido no asome mientras se despliega */
+    transform-origin: top center;
     background: rgba(20,32,25,0.42);
     border: 1px solid rgba(255,255,255,0.35);
     backdrop-filter: blur(20px) saturate(1.3);
@@ -795,4 +795,44 @@ footer {
 
   .contenido { padding: 100px 18px 60px; }
   .barra-cta { flex-direction: column; border-radius: 26px; padding: 14px; text-align: center; }
+}
+
+/* =========================================================
+   7. FLUIDEZ EN EL MÓVIL
+   Al abrir un desplegable, todo lo de debajo se mueve. Si lo de debajo es
+   "cristal" (backdrop-filter), el móvil tiene que volver a desenfocar el fondo
+   en cada fotograma y la animación da tirones. En el móvil cambiamos el cristal
+   de las tarjetas por un fondo casi igual pero sin desenfoque.
+   (El menú, los idiomas y la barra de la portada no se mueven: mantienen el cristal.)
+   ========================================================= */
+@media (max-width: 760px) {
+  .cristal {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(255,255,255,0.86);
+  }
+  .precio-destacado { background: rgba(255,255,255,0.94); }
+  /* La foto de la montaña con un tamaño FIJO: si fuera "cover", al abrir
+     «Què inclou» la sección crece y el móvil tendría que reescalar la foto
+     entera en cada fotograma */
+  .banda-montana { background: #f2f4f0; isolation: isolate; }
+  .banda-montana::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0; left: 0; right: 0;
+    height: 1100px;            /* alto fijo: no cambia aunque la sección crezca */
+    background:
+      linear-gradient(180deg, #f2f4f0 0%, rgba(242,244,240,0.5) 18%, rgba(242,244,240,0.35) 55%, rgba(242,244,240,0.8) 85%, #f2f4f0 100%),
+      url("assets/fondo-movil.webp") center 75% / cover no-repeat;
+    will-change: transform;    /* capa aparte: el móvil la pinta una vez y ya */
+    pointer-events: none;
+  }
+  /* El iPhone con la cafetería, también en su propia capa */
+  .movil { will-change: transform; }
+  .oferta {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(20,32,25,0.82);
+  }
 }

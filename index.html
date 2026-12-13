@@ -57,7 +57,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=12">
+  <link rel="stylesheet" href="/style.css?v=13">
 </head>
 <body>
 
@@ -70,7 +70,7 @@
     <a href="#" class="logo">
       <span class="logo-icono" aria-hidden="true"></span>
       <!-- En el móvil, el nombre se pone en 3 líneas (ver style.css) -->
-      <span class="logo-nombre"><span>Genís</span> <span>Olivé</span> <span>Fernández</span></span>
+      <span class="logo-nombre" translate="no"><span>Genís</span> <span>Olivé</span> <span>Fernández</span></span>
     </a>
     <nav class="menu" aria-label="Seccions">
       <a href="#precios" data-i18n="menuPrecios">Preus</a>
@@ -80,7 +80,7 @@
     </nav>
     <div class="acciones">
       <!-- Selector de idioma (lo hace funcionar idioma.js) -->
-      <div class="idiomas" role="group" aria-label="Idioma / Language">
+      <div class="idiomas" role="group" aria-label="Idioma / Language" translate="no">
         <button type="button" data-idioma="ca" aria-pressed="true">CA</button>
         <button type="button" data-idioma="es" aria-pressed="false">ES</button>
         <button type="button" data-idioma="en" aria-pressed="false">EN</button>
@@ -353,7 +353,7 @@
     <p data-i18n="pie">© 2026 Genís Olivé Fernández · Fet a mà (i amb IA)</p>
   </footer>
 
-  <script src="/idioma.js"></script>
+  <script src="/idioma.js?v=13"></script>
   <script>
     // Precios: en pantallas grandes, la lista de cada plan sale siempre abierta
     const pantallaGrande = window.matchMedia("(min-width: 761px)");
@@ -363,8 +363,8 @@
     abrirListas();
     pantallaGrande.addEventListener("change", abrirListas);
   </script>
-  <script src="/pastillas.js"></script>
-  <script src="/desplegables.js"></script>
-  <script src="/menu-movil.js"></script>
+  <script src="/pastillas.js?v=13"></script>
+  <script src="/desplegables.js?v=13"></script>
+  <script src="/menu-movil.js?v=13"></script>
 </body>
 </html>
