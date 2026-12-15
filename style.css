@@ -784,7 +784,14 @@ details[open] summary::after { transform: rotate(45deg); }
 .contacto h2 { margin: 0 auto; }
 .contacto p { opacity: 0.85; margin: 14px auto 28px; max-width: 46ch; }
 /* Interruptor invisible: solo sirve para que el iPhone haga una vibración (ver copiar.js) */
-.vibrador { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
+.copiar { position: relative; }
+.vibrador {
+  position: absolute;
+  inset: 0;                 /* cubre todo el botón */
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.vibrador input { position: absolute; width: 1px; height: 1px; margin: 0; visibility: hidden; }
 /* El correo escrito debajo del botón, con "Copia" al lado */
 .contacto .correo-visible {
   margin: 18px auto 0;
