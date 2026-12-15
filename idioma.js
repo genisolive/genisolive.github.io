@@ -135,6 +135,9 @@ const textos = {
     menuSobre: "Sobre mi",
     menuFaq: "Dubtes",
     saltar: "Salta al contingut",
+    copiar: "Copia",
+    copiado: "Copiat!",
+    asuntoCorreo: "Vull una web",
     pie: "© 2026 Genís Olivé Fernández · Fet a mà (i amb IA)",
     proximosTexto: "Properament: perruqueria, restaurant i botiga local.",
   },
@@ -264,6 +267,9 @@ const textos = {
     menuSobre: "Sobre mí",
     menuFaq: "Dudas",
     saltar: "Saltar al contenido",
+    copiar: "Copiar",
+    copiado: "¡Copiado!",
+    asuntoCorreo: "Quiero una web",
     pie: "© 2026 Genís Olivé Fernández · Hecho a mano (y con IA)",
     proximosTexto: "Próximamente: peluquería, restaurante y tienda local.",
   },
@@ -393,6 +399,9 @@ const textos = {
     menuSobre: "About me",
     menuFaq: "FAQ",
     saltar: "Skip to content",
+    copiar: "Copy",
+    copiado: "Copied!",
+    asuntoCorreo: "I want a website",
     pie: "© 2026 Genís Olivé Fernández · Handmade (with a little AI)",
     proximosTexto: "Coming soon: hair salon, restaurant and local shop.",
   },
@@ -416,6 +425,11 @@ function cambiarIdioma(idioma) {
     // Solo usamos innerHTML si el texto lleva etiquetas (<br>, <strong>...)
     if (texto.includes("<")) elemento.innerHTML = texto;
     else elemento.textContent = texto;
+  });
+
+  // El asunto del correo, en el idioma elegido
+  document.querySelectorAll("[data-correo]").forEach((enlace) => {
+    enlace.href = `mailto:${enlace.dataset.correo}?subject=${encodeURIComponent(t.asuntoCorreo)}`;
   });
 
   // Marca el botón del idioma activo
