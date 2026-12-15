@@ -3,31 +3,36 @@
 
 // ===== Pequeña vibración al copiar =====
 // - Android: el navegador tiene navigator.vibrate().
-// - iPhone: Safari no lo tiene, pero desde iOS 18 los interruptores
-//   (<input type="checkbox" switch>) hacen una vibración suave al tocarlos.
-//   Creamos uno invisible y lo "tocamos" por código.
-// - Ordenador: no vibra (no tiene motor de vibración), no pasa nada.
-let vibrador = null;
+// - iPhone (iOS 18 o más nuevo): Safari no tiene vibrate(), pero los interruptores
+//   (<input type="checkbox" switch>) vibran cuando TÚ los tocas con el dedo.
+//   Por eso ponemos una etiqueta invisible ENCIMA del botón: al tocar el botón,
+//   en realidad tocas el interruptor (vibra) y el clic sigue llegando al botón (copia).
+//   (Tocarlo "por código" ya no funciona en los iPhone nuevos.)
+// - Ordenador: no vibra (no tiene motor de vibración).
+const esIphone = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+function prepararVibracion(boton) {
+  if (!esIphone) return;
+  const etiqueta = document.createElement("label");
+  etiqueta.className = "vibrador";
+  etiqueta.setAttribute("aria-hidden", "true");
+  const interruptor = document.createElement("input");
+  interruptor.type = "checkbox";
+  interruptor.setAttribute("switch", "");
+  interruptor.tabIndex = -1;
+  // El clic del interruptor no debe contar dos veces
+  interruptor.addEventListener("click", (e) => e.stopPropagation());
+  etiqueta.append(interruptor);
+  boton.append(etiqueta);
+}
+
 function vibrar() {
-  if (navigator.vibrate) {
-    navigator.vibrate(12);
-    return;
-  }
-  if (!vibrador) {
-    vibrador = document.createElement("label");
-    vibrador.className = "vibrador";
-    vibrador.setAttribute("aria-hidden", "true");
-    const interruptor = document.createElement("input");
-    interruptor.type = "checkbox";
-    interruptor.setAttribute("switch", "");
-    interruptor.tabIndex = -1;
-    vibrador.append(interruptor);
-    document.body.append(vibrador);
-  }
-  vibrador.click();
+  if (navigator.vibrate) navigator.vibrate(12);
 }
 
 document.querySelectorAll("[data-copiar]").forEach((boton) => {
+  prepararVibracion(boton);
   boton.addEventListener("click", async () => {
     vibrar();   // primero, mientras dura el toque (si no, el iPhone no deja vibrar)
     const texto = boton.dataset.copiar;
@@ -48,7 +53,7 @@ document.querySelectorAll("[data-copiar]").forEach((boton) => {
     const ponerTexto = (texto) => {
       boton.classList.remove("cambiando");
       void boton.offsetWidth;            // reinicia la animación aunque se pulse seguido
-      boton.textContent = texto;
+      boton.querySelector(".copiar-texto").textContent = texto;
       boton.classList.add("cambiando");
     };
     ponerTexto(textos[idioma]?.copiado ?? "✓");
