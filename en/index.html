@@ -57,7 +57,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=15">
+  <link rel="stylesheet" href="/style.css?v=16">
 </head>
 <body>
 
@@ -302,9 +302,11 @@
     <!-- ===== SOBRE MÍ ===== -->
     <section id="sobre-mi" class="seccion seccion-clara">
       <div class="contenedor sobre-mi">
-        <!-- Cuando tengas tu foto: guárdala como assets/genis.jpg y cambia este div por
-             <img src="/assets/genis.jpg" alt="Genís" class="foto"> -->
-        <div class="foto foto-vacia" aria-hidden="true">G</div>
+        <!-- Tu foto, en redondo. WebP (ligera) y JPG de reserva para navegadores antiguos -->
+        <picture>
+          <source srcset="/assets/genis.webp" type="image/webp">
+          <img src="/assets/genis.jpg" alt="Genís Olivé" class="foto" width="180" height="180" loading="lazy" decoding="async">
+        </picture>
         <div>
           <h2 class="titulo-grande" data-i18n="sobreTitulo">Hi, I'm Genís.</h2>
           <p class="entradilla" data-i18n="sobreTexto">I'm 17, I live in Barcelona and I build websites for the businesses in my neighbourhood. I look after every website as if it were for a friend. If your business is nearby, I'll drop by to meet you over a coffee.</p>
@@ -372,6 +374,6 @@
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
-  <script src="/copiar.js?v=14"></script>
+  <script src="/copiar.js?v=16"></script>
 </body>
 </html>

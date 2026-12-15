@@ -17,10 +17,19 @@ document.querySelectorAll("[data-copiar]").forEach((boton) => {
     }
     // El texto del botón en el idioma actual (lo guarda idioma.js)
     const idioma = document.documentElement.lang;
-    boton.textContent = textos[idioma]?.copiado ?? "✓";
+    // Cambia el texto con un fundido corto (clase "cambiando", ver style.css)
+    const ponerTexto = (texto) => {
+      boton.classList.remove("cambiando");
+      void boton.offsetWidth;            // reinicia la animación aunque se pulse seguido
+      boton.textContent = texto;
+      boton.classList.add("cambiando");
+    };
+    ponerTexto(textos[idioma]?.copiado ?? "✓");
+    boton.classList.add("copiado");
     clearTimeout(boton.temporizador);
     boton.temporizador = setTimeout(() => {
-      boton.textContent = textos[idioma]?.copiar ?? "Copia";
+      boton.classList.remove("copiado");
+      ponerTexto(textos[idioma]?.copiar ?? "Copia");
     }, 2000);
   });
 });
