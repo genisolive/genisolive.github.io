@@ -783,6 +783,8 @@ details[open] summary::after { transform: rotate(45deg); }
 }
 .contacto h2 { margin: 0 auto; }
 .contacto p { opacity: 0.85; margin: 14px auto 28px; max-width: 46ch; }
+/* Interruptor invisible: solo sirve para que el iPhone haga una vibración (ver copiar.js) */
+.vibrador { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; overflow: hidden; }
 /* El correo escrito debajo del botón, con "Copia" al lado */
 .contacto .correo-visible {
   margin: 18px auto 0;
@@ -810,14 +812,9 @@ details[open] summary::after { transform: rotate(45deg); }
 }
 /* Al pulsar: el botón se hunde un poco (como un botón de verdad) */
 .copiar {
-  transition: transform 140ms var(--suave-out), background-color 300ms ease, border-color 300ms ease;
+  transition: transform 140ms var(--suave-out);
 }
 .copiar:active { transform: scale(0.95); }
-/* Ya copiado: se tiñe de verde muy suave durante 2 segundos */
-.copiar.copiado {
-  background: rgba(61,122,42,0.55);
-  border-color: rgba(255,255,255,0.7);
-}
 /* El texto nuevo («Copiat!») entra con un fundido corto */
 @media (prefers-reduced-motion: no-preference) {
   .copiar.cambiando { animation: copiar-texto 260ms var(--suave-out); }
