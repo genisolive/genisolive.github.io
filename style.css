@@ -679,7 +679,15 @@ details[open] summary::after { transform: rotate(45deg); }
 
 /* Sobre mí */
 .sobre-mi { display: flex; align-items: center; gap: clamp(24px, 5vw, 56px); }
-.foto { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.foto {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  /* Un aro blanco fino y una sombra suave, como las tarjetas */
+  box-shadow: 0 0 0 4px #fff, 0 12px 32px rgba(20,32,25,0.16);
+}
 .foto-vacia {
   display: grid;
   place-items: center;
@@ -796,9 +804,25 @@ details[open] summary::after { transform: rotate(45deg); }
   border-radius: 999px;
   padding: 6px 14px;
   min-height: 36px;
+  min-width: 7.2em;      /* mismo ancho con «Copia» y con «¡Copiado!»: nada salta de sitio */
+  text-align: center;
   cursor: pointer;
 }
-.copiar:active { transform: scale(0.97); }
+/* Al pulsar: el botón se hunde un poco (como un botón de verdad) */
+.copiar {
+  transition: transform 140ms var(--suave-out), background-color 300ms ease, border-color 300ms ease;
+}
+.copiar:active { transform: scale(0.95); }
+/* Ya copiado: se tiñe de verde muy suave durante 2 segundos */
+.copiar.copiado {
+  background: rgba(61,122,42,0.55);
+  border-color: rgba(255,255,255,0.7);
+}
+/* El texto nuevo («Copiat!») entra con un fundido corto */
+@media (prefers-reduced-motion: no-preference) {
+  .copiar.cambiando { animation: copiar-texto 260ms var(--suave-out); }
+}
+@keyframes copiar-texto { from { opacity: 0; transform: translateY(3px); } }
 
 footer {
   text-align: center;
