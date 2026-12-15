@@ -775,6 +775,30 @@ details[open] summary::after { transform: rotate(45deg); }
 }
 .contacto h2 { margin: 0 auto; }
 .contacto p { opacity: 0.85; margin: 14px auto 28px; max-width: 46ch; }
+/* El correo escrito debajo del botón, con "Copia" al lado */
+.contacto .correo-visible {
+  margin: 18px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 0.95rem;
+  opacity: 0.92;
+}
+.copiar {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 999px;
+  padding: 6px 14px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.copiar:active { transform: scale(0.97); }
 
 footer {
   text-align: center;
@@ -792,10 +816,10 @@ footer {
   .boton-cabecera { display: none; }
 
   /* En el móvil movemos la foto para que el texto quede sobre la niebla */
-  .portada {
-    background-position: 22% center;
-    background-image: image-set(url("assets/fondo-movil.webp") type("image/webp"), url("assets/fondo.jpg") type("image/jpeg"));
-  }
+  /* En el móvil enseñamos más montaña (antes salía casi todo niebla y se veía muy blanco) */
+  .portada { background-position: 62% center; }
+  /* El halo blanco detrás del texto, más suave para que se vea la foto */
+  .contenido::before { inset: 4% -10%; background: radial-gradient(closest-side, rgba(244,247,242,0.72) 30%, rgba(244,247,242,0)); }
 
   .contenido { padding: 100px 18px 60px; }
   .barra-cta { flex-direction: column; border-radius: 26px; padding: 14px; text-align: center; }
@@ -828,7 +852,7 @@ footer {
     height: 1100px;            /* alto fijo: no cambia aunque la sección crezca */
     background:
       linear-gradient(180deg, #f2f4f0 0%, rgba(242,244,240,0.5) 18%, rgba(242,244,240,0.35) 55%, rgba(242,244,240,0.8) 85%, #f2f4f0 100%),
-      url("assets/fondo-movil.webp") center 75% / cover no-repeat;
+      url("assets/fondo.webp") center 75% / cover no-repeat;
     will-change: transform;    /* capa aparte: el móvil la pinta una vez y ya */
     pointer-events: none;
   }

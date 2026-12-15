@@ -12,9 +12,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- Precargamos la foto de fondo para que la portada aparezca rápido
-       (WebP: pesa mucho menos que el JPG; en el móvil, una versión más pequeña) -->
-  <link rel="preload" as="image" href="/assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
-  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
+       (WebP: pesa menos que el JPG con la misma calidad) -->
+  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp">
 
   <!-- Dirección principal de la web (para que Google no vea copias) -->
   <link rel="canonical" href="https://genisolive.github.io/es/">
@@ -58,7 +57,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=14">
+  <link rel="stylesheet" href="/style.css?v=15">
 </head>
 <body>
 
@@ -345,8 +344,14 @@
         <a href="https://wa.me/34XXXXXXXXX?text=Hola%20Gen%C3%ADs,%20quiero%20una%20web" class="boton-blanco" target="_blank" rel="noopener"><span data-i18n="whatsapp">Escríbeme por WhatsApp</span></a>
         -->
         <!-- Tu correo del negocio. Si un día lo cambias, cámbialo aquí (y en "email" de los datos para Google, arriba) -->
-        <a href="mailto:genisolive.webs@gmail.com?subject=Vull%20una%20web%20%2F%20Quiero%20una%20web" class="boton-blanco"><span data-i18n="escribeme">Enviar un mensaje</span></a>
+        <a href="mailto:genisolive.webs@gmail.com?subject=Quiero%20una%20web" class="boton-blanco" data-correo="genisolive.webs@gmail.com"><span data-i18n="escribeme">Enviar un mensaje</span></a>
       </div>
+      <!-- El correo escrito, con botón para copiarlo. Por si el móvil o el ordenador
+           no tiene una app de correo configurada y el botón de arriba no abre nada. -->
+      <p class="correo-visible">
+        <span translate="no">genisolive.webs@gmail.com</span>
+        <button type="button" class="copiar" data-copiar="genisolive.webs@gmail.com" data-i18n="copiar">Copiar</button>
+      </p>
     </section>
   </main>
 
@@ -354,7 +359,7 @@
     <p data-i18n="pie">© 2026 Genís Olivé Fernández · Hecho a mano (y con IA)</p>
   </footer>
 
-  <script src="/idioma.js?v=13"></script>
+  <script src="/idioma.js?v=14"></script>
   <script>
     // Precios: en pantallas grandes, la lista de cada plan sale siempre abierta
     const pantallaGrande = window.matchMedia("(min-width: 761px)");
@@ -367,5 +372,6 @@
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
+  <script src="/copiar.js?v=14"></script>
 </body>
 </html>
