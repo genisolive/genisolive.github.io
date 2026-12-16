@@ -123,6 +123,16 @@ h1, h2, h3, .monograma, .peu-nom {
   margin: clamp(-48px, -3.5vw, -24px) auto 0;
 }
 .portada-foto img { object-position: center 40%; }
+/* Boira clara a dalt de la foto: el nom (que trepitja la foto) es llegeix bé
+   encara que la foto sigui fosca */
+.portada-foto { position: relative; }
+.portada-foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(248,245,239,0.94) 0%, rgba(248,245,239,0.7) 9%, rgba(248,245,239,0) 24%);
+  pointer-events: none;
+}
 
 .estat {
   position: absolute;
@@ -359,3 +369,11 @@ h1, h2, h3, .monograma, .peu-nom {
 /* Dins del mòbil del portafoli: la capçalera baixa una mica per no quedar sota la "illa" */
 .en-marc .capcalera { padding-top: 44px; }
 .en-marc .barra-mobil { padding-bottom: 18px; }
+
+/* ============ DINS DEL MÒBIL DEL PORTAFOLI ============
+   (la classe "dins-marc" la posa l'script del <head> quan la web és dins d'un iframe)
+   Sense barra de desplaçament i amb l'espai de baix d'un iPhone de veritat,
+   perquè la barra no toqui les cantonades rodones del marc */
+.dins-marc { scrollbar-width: none; }
+.dins-marc::-webkit-scrollbar { display: none; }
+.dins-marc .barra-mobil { left: 18px; right: 18px; bottom: 28px; padding-bottom: 0; border: 1px solid var(--tinta); }

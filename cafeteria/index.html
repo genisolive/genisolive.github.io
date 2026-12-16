@@ -27,6 +27,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="fotos/portada-1800.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada-1800.webp 1800w" imagesizes="100vw">
   <link rel="stylesheet" href="style.css">
+  <!-- Si la web s'obre dins del mòbil dibuixat del portafoli (iframe), ho marquem:
+       així la barra de baix deixa marge com en un iPhone de veritat -->
+  <script>if (window.self !== window.top) document.documentElement.classList.add("dins-marc");</script>
 
   <!-- Dades del negoci per a Google (surten al mapa i als resultats).
        Negoci fictici: en una web real hi aniria l'adreça i el telèfon de veritat. -->
