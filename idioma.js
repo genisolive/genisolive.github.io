@@ -24,7 +24,7 @@ const textos = {
     // --- Portada ---
     insignia: "Disseny web a Barcelona",
     h1: "Webs professionals<br>per al teu negoci",
-    subtitulo: "Fetes per un veí del barri, en català, castellà i anglès. Perquè els teus clients sàpiguen on ets, quan obres i com trucar-te.",
+    subtitulo: "Ràpides, pensades per al mòbil i en català, castellà i anglès. Perquè els teus clients sàpiguen on ets, quan obres i com trucar-te.",
     verProyectos: "Veure projectes",
     hablemos: "Parlem-ne",
     // --- Projectes ---
@@ -148,7 +148,7 @@ const textos = {
     // --- Portada ---
     insignia: "Diseño web en Barcelona",
     h1: "Webs profesionales<br>para tu negocio",
-    subtitulo: "Hechas por un vecino del barrio, en catalán, castellano e inglés. Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.",
+    subtitulo: "Rápidas, pensadas para el móvil y en catalán, castellano e inglés. Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.",
     verProyectos: "Ver proyectos",
     hablemos: "Hablemos",
     // --- Proyectos ---
@@ -272,7 +272,7 @@ const textos = {
     // --- Hero ---
     insignia: "Web design in Barcelona",
     h1: "Professional websites<br>for your business",
-    subtitulo: "Made by a local, in Catalan, Spanish and English. So your customers know where you are, when you're open and how to call you.",
+    subtitulo: "Fast, built for phones and in Catalan, Spanish and English. So your customers know where you are, when you're open and how to call you.",
     verProyectos: "See my work",
     hablemos: "Let's talk",
     // --- Projects ---
