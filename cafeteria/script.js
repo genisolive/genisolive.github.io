@@ -114,7 +114,7 @@ function pintarCarta() {
   document.querySelectorAll(".pestanyes [data-tab]").forEach((b) => {
     b.setAttribute("aria-selected", b.dataset.tab === pestanya);
   });
-  llista.setAttribute("aria-labelledby", "tab-" + pestanya);
+  llista.parentElement.setAttribute("aria-labelledby", "tab-" + pestanya);
 }
 
 // Pestanyes i també el segell "Brunch cada diumenge" de la portada
