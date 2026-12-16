@@ -39,7 +39,7 @@ for (const [idioma, datos] of Object.entries(idiomas)) {
     "<!-- NO EDITES ESTE ARCHIVO: se crea solo con «node generar-idiomas.js».\n     Cambia plantilla.html o idioma.js y vuelve a ejecutarlo. -->\n");
 
   // 2. Huecos de la cabecera: {{idioma}}, {{titulo}}, {{url}}...
-  const huecos = { idioma, titulo: t.titulo, descripcion: t.descripcion, url: datos.url, locale: datos.locale, asunto: encodeURIComponent(t.asuntoCorreo) };
+  const huecos = { idioma, titulo: t.titulo, descripcion: t.descripcion, url: datos.url, locale: datos.locale, asunto: encodeURIComponent(t.asuntoCorreo), asuntoFormulario: t.asuntoFormulario };
   html = html.replace(/\{\{(\w+)\}\}/g, (_, clave) => escapar(huecos[clave]));
 
   // 3. Cada elemento con data-i18n="clave" recibe su texto ya traducido
@@ -61,6 +61,9 @@ for (const [idioma, datos] of Object.entries(idiomas)) {
 
   // 5. Les demos (cafeteria i restaurant: el mòbil i l'enllaç) s'obren en el mateix idioma
   html = html.replace(/(src|href)="\/(cafeteria|restaurante)\/"/g, `$1="/$2/?lang=${idioma}"`);
+
+  // 6. L'avís legal s'obre en el mateix idioma (/avis-legal/#es, #en)
+  if (idioma !== "ca") html = html.replace(/href="\/avis-legal\/"/g, `href="/avis-legal/#${idioma}"`);
 
   const destino = path.join(carpeta, datos.archivo);
   fs.mkdirSync(path.dirname(destino), { recursive: true });

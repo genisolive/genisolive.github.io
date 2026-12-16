@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f7f3ec">
+  <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real -->
+  <meta name="robots" content="noindex">
   <title>Fonda Ermengol · Cuina catalana de mercat a Sant Gervasi, Barcelona</title>
   <meta name="description" content="Cuina catalana de mercat des de 1962 a Sant Gervasi, Barcelona. Menú de migdia, menú degustació de l'àvia Roser i reserves per WhatsApp.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -20,8 +22,11 @@
   <!-- Dues lletres: Cormorant Garamond (títols, clàssica) i Jost (textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="fotos/portada.webp">
+  <!-- Les lletres es carreguen "per darrere" (sense bloquejar): el text surt de seguida
+       amb una lletra del sistema i, en un moment, canvia a la bona -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap"></noscript>
+  <link rel="preload" as="image" href="fotos/taula.webp" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
 
   <!-- Dades del negoci per a Google. Negoci fictici. -->
@@ -52,7 +57,7 @@
 
   <!-- ===== CAPÇALERA ===== -->
   <header class="capcalera">
-    <a href="#" class="monograma" aria-label="Fonda Ermengol, inici">F·E<small>1962</small></a>
+    <a href="#" class="monograma" aria-label="F·E1962, Fonda Ermengol, inici">F·E<small>1962</small></a>
     <nav class="seccions" aria-label="Seccions">
       <a href="#carta" data-i18n="menuCarta">La carta</a>
       <a href="#menus" data-i18n="menuMenus">Menús</a>
@@ -75,7 +80,7 @@
       <p class="sobre" data-i18n="sobre">Cuina catalana de mercat</p>
       <h1>Fonda Ermengol</h1>
       <figure class="portada-foto">
-        <img src="fotos/portada.webp" data-i18n-alt="altPortada" alt="Mató de Montserrat amb maduixes, en gerretes de vidre" fetchpriority="high">
+        <img src="fotos/taula.webp" data-i18n-alt="altPortada" alt="Un plat de peix amb verdures servit a taula, amb pa i copes de vi" fetchpriority="high">
       </figure>
       <p class="estat" aria-live="polite"><b id="estat-titol">&nbsp;</b><span id="estat-hores"></span></p>
       <!-- Segell rodó que gira a poc a poc -->
@@ -135,7 +140,7 @@
         <p data-i18n="bandaText">Dinars de feina, sopars d'aniversari o el diumenge en família. Reserveu i us esperem.</p>
         <a href="#reserva" class="boto" data-i18n="reservarTaula">Reservar taula</a>
       </div>
-      <figure><img loading="lazy" src="fotos/taula.webp" data-i18n-alt="altTaula" alt="Una taula parada amb un plat i copes"></figure>
+      <figure><img loading="lazy" src="fotos/plats.webp" data-i18n-alt="altTaula" alt="Plats de carn i amanida a taula"></figure>
     </section>
 
     <!-- ===== RESSENYES ===== -->
