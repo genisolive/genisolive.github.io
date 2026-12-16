@@ -1,33 +1,34 @@
 /* =====================================================================
-   LA TASSA LENTA · cafeteria moderna per a gent jove
-   Estil propi (diferent del portafoli): crema + negre cafè + un taronja viu,
-   lletra gruixuda i molt gran, fotos grans i un "segell" com un adhesiu.
+   LA TASSA LENTA · cafeteria de barri
+   Marrons càlids (com la primera versió) i detalls del portafoli:
+   foto a pantalla completa que es fon amb el fons, menú de vidre,
+   títols amb degradat i una segona part més suau.
    ===================================================================== */
 
 /* ============ 1. COLORS I LLETRES ============ */
 :root {
-  --crema: #f3ece1;     /* fons de la pàgina */
-  --paper: #fbf6ee;     /* fons dels blocs clars */
-  --tinta: #1c1410;     /* textos i blocs foscos (negre cafè) */
-  --suau: #6f6157;      /* text secundari */
-  --linia: #e0d3c2;
-  --taronja: #e4572e;   /* l'accent: botons, preus, detalls */
-  --taronja-fosc: #c94620;
+  --espresso: #2a1d16;   /* textos */
+  --tostat: #5a3d2b;     /* fons foscos */
+  --canyella: #b5653a;   /* accent, molt puntual */
+  --crema: #f5efe6;      /* fons de la pàgina */
+  --paper: #fbf8f3;
+  --linia: #e4d9ca;
+  --suau: #7a6a5e;       /* text secundari */
+  --gris: #b3a293;       /* segona part dels títols */
 
-  --lletra: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
-  --cursiva: "Instrument Serif", Georgia, serif;
+  --lletra: "Geist", system-ui, -apple-system, sans-serif;
+  --serif: "Instrument Serif", Georgia, serif;
 
-  --radi: 20px;
-  --margen: clamp(12px, 2vw, 20px);
+  --radi: 22px;
+  --margen: clamp(16px, 3vw, 40px);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
 body {
   font-family: var(--lletra);
-  font-optical-sizing: auto;
-  color: var(--tinta);
+  color: var(--espresso);
   background: var(--crema);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -36,127 +37,112 @@ body {
 a { color: inherit; }
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--taronja); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--canyella); outline-offset: 3px; border-radius: 8px; }
 
-/* Títols: gruixuts i ajustats. La paraula en cursiva fa el contrast */
-h1, h2 {
-  font-weight: 750;
-  letter-spacing: -0.035em;
-  line-height: 0.95;
-  text-wrap: balance;
-}
-h2 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); }
-h1 em, h2 em, .logo em, .peu-logo em {
-  font-family: var(--cursiva);
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: -0.01em;
-  font-size: 1.08em;
-}
-h2 em { color: var(--taronja); }
+/* Paraules en cursiva: la lletra serif de la primera versió */
+h1 em, .logo em, .peu-logo em { font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
 
 /* Enllaç per saltar al contingut (només es veu amb el teclat) */
 .saltar {
-  position: absolute; left: 12px; top: -60px; z-index: 100;
-  padding: 10px 16px; border-radius: 10px;
-  background: var(--tinta); color: var(--paper);
+  position: absolute; left: 12px; top: 12px; z-index: 100;
+  padding: 10px 18px; border-radius: 999px;
+  background: #fff; color: var(--espresso); font-weight: 600;
+  transform: translateY(-160%);
 }
-.saltar:focus { top: 12px; }
+.saltar:focus { transform: none; }
 
-/* ============ 2. BOTONS ============ */
+/* ============ 2. VIDRE (com el menú del portafoli) ============ */
+.vidre {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* ============ 3. BOTONS ============ */
 .boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 24px;
+  padding: 11px 22px;
   border: 0;
   border-radius: 999px;
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 500;
+  font-size: 0.95rem;
   text-decoration: none;
   transition: transform 160ms var(--ease-out), background-color 150ms ease;
   user-select: none;
 }
 .boton:active { transform: scale(0.97); }
 .boton svg { width: 18px; height: 18px; }
-.boton-accent { background: var(--taronja); color: #fff; }
-.boton-fosc { background: var(--tinta); color: var(--paper); }
-/* El vidre, només en aquest detall de la portada */
-.boton-vidre {
-  background: rgba(255,255,255,0.16);
-  color: #fff;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
+.boton-blanc { background: #fff; color: var(--espresso); }
+.boton-fosc { background: var(--espresso); color: var(--paper); }
 @media (hover: hover) and (pointer: fine) {
-  .boton-accent:hover { background: var(--taronja-fosc); }
+  .boton-blanc:hover { background: var(--paper); }
   .boton-fosc:hover { background: #000; }
-  .boton-vidre:hover { background: rgba(255,255,255,0.26); }
 }
 
-/* ============ 3. MENÚ ============ */
-.menu {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: flex;
+/* ============ 4. CAPÇALERA (flota damunt la portada) ============ */
+.capcalera {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px var(--margen);
-  background: rgba(243, 236, 225, 0.86);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  padding: 20px var(--margen);
 }
 .logo {
   display: flex;
   align-items: center;
   gap: 8px;
+  color: #fff;
   text-decoration: none;
-  font-weight: 750;
-  font-size: 1.3rem;
-  letter-spacing: -0.03em;
+  font-weight: 600;
+  font-size: 1.15rem;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.3);
 }
-.logo svg { width: 28px; height: 28px; color: var(--taronja); }
-.seccions { display: flex; gap: 28px; }
+.logo em { font-size: 1.2em; }
+.logo svg { width: 26px; height: 26px; filter: drop-shadow(0 1px 6px rgba(0,0,0,0.3)); }
+.seccions { display: flex; gap: 4px; padding: 6px; border-radius: 999px; }
 .seccions a {
+  color: #fff;
   text-decoration: none;
+  font-size: 0.9rem;
   font-weight: 500;
-  background: linear-gradient(var(--taronja), var(--taronja)) left bottom / 0 2px no-repeat;
-  transition: background-size 250ms var(--ease-out);
-  padding-bottom: 2px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  transition: background-color 150ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .seccions a:hover { background-size: 100% 2px; }
+  .seccions a:hover { background: rgba(255,255,255,0.2); }
 }
-.menu-dreta { display: flex; align-items: center; gap: 14px; }
-.idiomes { display: flex; gap: 2px; }
+.menu-dreta { justify-self: end; display: flex; align-items: center; gap: 10px; }
+.idiomes { display: flex; padding: 4px; border-radius: 999px; }
 .idiomes button {
   border: 0;
-  background: none;
-  padding: 6px 7px;
-  font-size: 0.85rem;
+  background: transparent;
+  color: #fff;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: var(--suau);
-  border-radius: 8px;
+  letter-spacing: 0.04em;
+  padding: 6px 10px;
+  border-radius: 999px;
+  transition: background-color 200ms ease, color 200ms ease;
 }
-.idiomes button[aria-pressed="true"] { color: var(--tinta); box-shadow: inset 0 -2px 0 var(--taronja); border-radius: 0; }
-.menu-reserva { padding: 10px 20px; font-size: 0.95rem; }
+.idiomes button[aria-pressed="true"] { background: #fff; color: var(--espresso); }
 
-/* ============ 4. PORTADA ============ */
+/* ============ 5. PORTADA ============ */
 .portada {
   position: relative;
-  margin: 0 var(--margen);
-  height: min(86svh, 780px);
-  min-height: 520px;
-  border-radius: var(--radi);
-  overflow: hidden;
-  color: #fff;
-  background: #3a2a20;    /* es veu si la foto no carrega */
+  min-height: 100vh;
+  min-height: 100lvh;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #cdb9a3;
 }
 .portada-foto {
   position: absolute;
@@ -164,153 +150,165 @@ h2 em { color: var(--taronja); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 60%;
+  object-position: center 55%;
 }
-/* Fosc a baix a l'esquerra, perquè el text es llegeixi */
-.portada::before {
+/* Fosqueja una mica a dalt (per al menú) i a baix es fon amb el crema,
+   com la boira del portafoli */
+.portada::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-  background:
-    linear-gradient(0deg, rgba(20,13,9,0.85) 0%, rgba(20,13,9,0.35) 45%, rgba(20,13,9,0.1) 70%),
-    linear-gradient(90deg, rgba(20,13,9,0.45) 0%, rgba(20,13,9,0) 60%);
+  background: linear-gradient(180deg, rgba(42,29,22,0.4) 0%, rgba(42,29,22,0) 24%, rgba(245,239,230,0) 62%, rgba(245,239,230,0.8) 88%, var(--crema) 100%);
+  pointer-events: none;
 }
 .portada-text {
   position: relative;
-  z-index: 2;
-  padding: clamp(24px, 5vw, 64px);
-  max-width: 820px;
+  z-index: 1;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 120px clamp(20px, 4vw, 60px) 90px;
+}
+/* Halo crema darrere el text perquè es llegeixi sobre la foto */
+.portada-text::before {
+  content: "";
+  position: absolute;
+  inset: -4% -12%;
+  z-index: -1;
+  background: radial-gradient(closest-side, rgba(245,239,230,0.9) 40%, rgba(245,239,230,0));
 }
 .estat {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 4px 14px;
   border-radius: 999px;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  background: rgba(255,255,255,0.16);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  margin-bottom: 20px;
+  color: #fff;
+  background: rgba(42,29,22,0.5);
+  border: 1px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  margin-bottom: 18px;
 }
-.estat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #cfc3b6; }
+.estat::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #cfc3b6; }
 .estat.obert::before { background: #8fdc8a; box-shadow: 0 0 0 3px rgba(143,220,138,0.3); }
 .estat.tancat::before { background: #f0a08a; }
 
-.portada h1 { font-size: clamp(3.2rem, 9.5vw, 8rem); line-height: 0.9; }
-.portada h1 em { color: #ffb99c; }
-.subtitol {
-  margin-top: 20px;
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  max-width: 44ch;
-  opacity: 0.9;
+/* Títol amb degradat, de cafè fosc a torrat (al portafoli va de negre a verd) */
+h1, .titol {
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  background: linear-gradient(180deg, #21160f 30%, #6b4630 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-wrap: balance;
 }
-.portada .botons { margin-top: 28px; display: flex; gap: 10px; flex-wrap: wrap; }
+h1 { font-size: clamp(2.5rem, 6vw, 5rem); max-width: 15ch; }
+h1 em { font-size: 1.08em; }
+.subtitol { margin-top: 18px; max-width: 50ch; font-size: clamp(0.98rem, 1.3vw, 1.1rem); font-weight: 500; color: #3a2a20; }
 
-/* El segell: un cercle taronja inclinat, com un adhesiu */
-.segell {
-  position: absolute;
-  z-index: 2;
-  top: clamp(20px, 4vw, 48px);
-  right: clamp(20px, 4vw, 48px);
-  width: clamp(104px, 11vw, 136px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  border-radius: 50%;
-  background: var(--taronja);
-  color: #fff;
+/* Barra de vidre fosc amb botó, com la del portafoli */
+.barra-cta {
+  margin-top: 30px;
+  width: min(500px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 6px 6px 22px;
+  border-radius: 999px;
+  background: rgba(42,29,22,0.55);
+  border: 1px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: rgba(255,255,255,0.95);
+  font-size: 0.95rem;
+  text-align: left;
   text-decoration: none;
-  font-size: clamp(0.8rem, 1vw, 0.95rem);
-  line-height: 1.1;
-  transform: rotate(-12deg);
-  box-shadow: 0 0 0 6px rgba(228,87,46,0.25);
-  transition: transform 300ms var(--ease-out);
+  transition: background-color 150ms ease;
 }
-.segell b { font-family: var(--cursiva); font-weight: 400; font-style: italic; font-size: 1.45em; display: block; margin-top: 2px; }
 @media (hover: hover) and (pointer: fine) {
-  .segell:hover { transform: rotate(-4deg) scale(1.04); }
+  .barra-cta:hover { background: rgba(42,29,22,0.7); }
 }
+.veure-carta { margin-top: 16px; font-weight: 500; font-size: 0.95rem; color: #3a2a20; text-underline-offset: 4px; }
 
-/* Entrada suau de la portada: un sol cop, en carregar */
 @media (prefers-reduced-motion: no-preference) {
-  .portada-text > * { animation: pujar 700ms var(--ease-out) both; }
-  .portada h1 { animation-delay: 60ms; }
-  .subtitol { animation-delay: 140ms; }
-  .portada .botons { animation-delay: 200ms; }
-  .segell { animation: enganxar 600ms 350ms var(--ease-out) both; }
+  .portada-text > * { animation: pujar 800ms var(--ease-out) both; }
+  .portada-text > :nth-child(2) { animation-delay: 80ms; }
+  .portada-text > :nth-child(3) { animation-delay: 160ms; }
+  .portada-text > :nth-child(4) { animation-delay: 240ms; }
+  .portada-text > :nth-child(5) { animation-delay: 300ms; }
 }
 @keyframes pujar { from { opacity: 0; transform: translateY(12px); } }
-@keyframes enganxar { from { opacity: 0; transform: rotate(-30deg) scale(0.7); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
-/* Fila de dades sota la portada */
+/* Fila de dades just sota la portada */
 .dades {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px 0;
-  padding: 18px var(--margen) 0;
+  padding: 0 var(--margen);
   color: var(--suau);
   font-size: 0.95rem;
 }
-.dades li + li::before { content: "·"; margin: 0 14px; color: var(--taronja); font-weight: 700; }
+.dades li + li::before { content: "·"; margin: 0 14px; color: var(--canyella); font-weight: 700; }
 
-/* ============ 5. SECCIONS ============ */
+/* ============ 6. SECCIONS ============ */
 .seccio {
-  max-width: 1160px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: clamp(64px, 9vw, 120px) var(--margen) 0;
+  padding: clamp(72px, 9vw, 120px) var(--margen) 0;
 }
+/* Títols grans: primera part amb degradat, segona part en marró suau */
+.titol { font-size: clamp(2.1rem, 4.4vw, 3.5rem); max-width: 20ch; }
+.titol .gris { color: var(--gris); -webkit-text-fill-color: var(--gris); }
 
-/* Fotos: si no carreguen, queda un fons de color */
-.foto { background: #d9cbb8; border-radius: var(--radi); overflow: hidden; }
+.foto { background: #e2d5c4; border-radius: var(--radi); overflow: hidden; }
 .foto img { width: 100%; height: 100%; object-fit: cover; }
 .sense-foto { visibility: hidden; }
 
-/* ============ 6. NOSALTRES ============ */
+/* ============ 7. QUI SOM ============ */
 .nosaltres {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr;
   gap: clamp(32px, 6vw, 80px);
   align-items: center;
 }
-.nosaltres-text > p { margin-top: 24px; font-size: 1.1rem; color: var(--suau); max-width: 46ch; }
-.xifres {
-  display: grid;
-  grid-template-columns: repeat(3, auto);
-  justify-content: start;
-  gap: 32px;
-  margin-top: 40px;
-  padding-top: 28px;
-  border-top: 1px solid var(--linia);
-}
-.xifres dt { font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1; }
-.xifres dd { margin-top: 6px; font-size: 0.9rem; color: var(--suau); max-width: 16ch; line-height: 1.35; }
-.nosaltres-fotos { position: relative; padding: 0 0 56px 56px; }
+.nosaltres-text > p { margin-top: 20px; font-size: 1.08rem; color: var(--suau); max-width: 48ch; }
+.xifres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 24px; margin-top: 36px; }
+.xifres > div { padding-top: 18px; border-top: 1px solid var(--linia); }
+.xifres dt { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.xifres dd { margin-top: 6px; font-size: 0.9rem; color: var(--suau); line-height: 1.35; }
+.nosaltres-fotos { position: relative; padding: 0 0 48px 48px; }
 .foto-alta { aspect-ratio: 4 / 5; }
 .foto-baixa {
   position: absolute;
   left: 0; bottom: 0;
-  width: 46%;
+  width: 44%;
   aspect-ratio: 1;
-  border: 8px solid var(--crema);
-  border-radius: calc(var(--radi) + 8px);
+  border: 6px solid var(--crema);
+  border-radius: calc(var(--radi) + 6px);
 }
 
-/* ============ 7. CARTA (bloc fosc) ============ */
-.carta {
-  max-width: none;
-  margin: clamp(64px, 9vw, 120px) var(--margen) 0;
-  padding: clamp(36px, 6vw, 72px) clamp(20px, 6vw, 72px);
-  background: var(--tinta);
-  color: var(--paper);
-  border-radius: var(--radi);
+/* ============ 8. CARTA: vidre damunt la foto difuminada ============ */
+.banda-carta {
+  position: relative;
+  margin-top: clamp(72px, 9vw, 120px);
+  padding-bottom: clamp(72px, 9vw, 110px);
+  /* La mateixa foto de la portada, tapada amb crema a dalt i a baix */
+  background:
+    linear-gradient(180deg, var(--crema) 0%, rgba(245,239,230,0.6) 20%, rgba(245,239,230,0.45) 55%, rgba(245,239,230,0.75) 85%, var(--crema) 100%),
+    url("fotos/portada-1800.webp") center / cover no-repeat;
 }
+.banda-carta .seccio { padding-top: clamp(48px, 6vw, 80px); }
 .carta-cap {
   display: flex;
   align-items: end;
@@ -318,55 +316,69 @@ h2 em { color: var(--taronja); }
   gap: 20px;
   flex-wrap: wrap;
 }
-.pestanyes { display: flex; gap: 6px; flex-wrap: wrap; }
+.pestanyes {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.55);
+  border: 1px solid rgba(255,255,255,0.8);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
 .pestanyes button {
   border: 0;
-  padding: 10px 18px;
+  background: transparent;
+  padding: 8px 18px;
   border-radius: 999px;
-  background: rgba(255,255,255,0.08);
-  color: var(--paper);
-  font-weight: 600;
-  transition: background-color 150ms ease;
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: background-color 200ms ease, color 200ms ease;
 }
-.pestanyes button[aria-selected="true"] { background: var(--taronja); color: #fff; }
-@media (hover: hover) and (pointer: fine) {
-  .pestanyes button[aria-selected="false"]:hover { background: rgba(255,255,255,0.16); }
-}
-.carta-avis { margin-top: 20px; color: rgba(251,246,238,0.65); }
+.pestanyes button[aria-selected="true"] { background: var(--espresso); color: var(--paper); }
+.carta-avis { margin-top: 18px; color: #4d3b2f; font-weight: 500; }
 .plats {
   list-style: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: clamp(32px, 6vw, 80px);
-  margin-top: 28px;
+  gap: 0 clamp(24px, 4vw, 48px);
+  margin-top: 24px;
+  padding: 10px 28px;
+  border-radius: var(--radi);
+  background: rgba(255,255,255,0.62);
+  border: 1px solid rgba(255,255,255,0.85);
+  backdrop-filter: blur(18px) saturate(1.2);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: 0 10px 40px rgba(42,29,22,0.08);
 }
 .plat {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(251,246,238,0.14);
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--linia);
 }
-.plat-nom { font-size: 1.15rem; font-weight: 600; }
-.plat-desc { color: rgba(251,246,238,0.62); font-size: 0.95rem; margin-top: 2px; }
-.alergens { font-size: 0.75rem; font-weight: 500; color: rgba(251,246,238,0.5); letter-spacing: 0.06em; margin-left: 4px; }
-.preu { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: #ffb99c; }
-/* El plat estrella (Brunch Lent) ocupa tota l'amplada */
+.plat-nom { font-size: 1.04rem; font-weight: 500; }
+.plat-desc { color: var(--suau); font-size: 0.9rem; margin-top: 1px; }
+.alergens { font-size: 0.72rem; font-weight: 500; color: var(--gris); letter-spacing: 0.06em; margin-left: 4px; }
+.preu { font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* El plat estrella (Brunch Lent): vidre fosc, com l'oferta del portafoli */
 .plat.destacat {
   grid-column: 1 / -1;
-  padding: 22px 24px;
-  margin-bottom: 8px;
-  border: 0;
-  border-radius: 14px;
-  background: var(--taronja);
+  margin: 12px -14px 8px;
+  padding: 20px 22px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 18px;
+  background: rgba(42,29,22,0.82);
+  color: var(--paper);
 }
-.plat.destacat .plat-nom { font-size: 1.5rem; letter-spacing: -0.02em; }
-.plat.destacat .plat-desc, .plat.destacat .alergens { color: rgba(255,255,255,0.85); }
-.plat.destacat .preu { color: #fff; font-size: 1.5rem; }
-.llegenda { margin-top: 28px; font-size: 0.85rem; color: rgba(251,246,238,0.5); }
+.plat.destacat .plat-nom { font-family: var(--serif); font-weight: 400; font-size: 1.7rem; line-height: 1.1; }
+.plat.destacat .plat-desc, .plat.destacat .alergens { color: rgba(251,248,243,0.75); }
+.plat.destacat .preu { font-family: var(--serif); font-size: 1.8rem; }
+.llegenda { margin-top: 16px; font-size: 0.85rem; color: #5d4a3d; }
 
-/* ============ 8. GALERIA ============ */
+/* ============ 9. EL LOCAL (galeria) ============ */
 .galeria-cap {
   display: flex;
   align-items: end;
@@ -375,136 +387,140 @@ h2 em { color: var(--taronja); }
   flex-wrap: wrap;
   margin-bottom: 32px;
 }
-.enllac { font-weight: 600; color: var(--taronja); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.enllac { font-weight: 500; color: var(--canyella); text-underline-offset: 4px; }
 .galeria {
   display: grid;
   grid-template-columns: 1.3fr 1fr 1fr;
-  grid-template-rows: 260px 260px;
+  grid-template-rows: 250px 250px;
   gap: 12px;
 }
 .g1 { grid-row: 1 / 3; }
-.g1 img { object-position: center 70%; }
 
-/* ============ 9. RESSENYES ============ */
+/* ============ 10. RESSENYES ============ */
 .ressenyes {
   display: grid;
   grid-template-columns: 0.8fr 1fr 1fr;
   grid-template-areas: "nota gran gran" "nota c2 c3";
-  gap: 40px clamp(24px, 4vw, 56px);
+  gap: 36px clamp(24px, 4vw, 56px);
 }
 .nota-google { grid-area: nota; }
-.nota-xifra { font-size: clamp(5rem, 10vw, 8rem); font-weight: 750; letter-spacing: -0.05em; line-height: 0.85; }
-.estrelles { color: var(--taronja); font-size: 1.3rem; letter-spacing: 0.1em; margin: 14px 0 4px; }
+.nota-xifra {
+  font-size: clamp(4.5rem, 9vw, 7rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  background: linear-gradient(180deg, #21160f 30%, #6b4630 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.estrelles { color: var(--canyella); font-size: 1.2rem; letter-spacing: 0.1em; margin: 12px 0 2px; }
 .nota-google p:last-child { color: var(--suau); }
-.cita { padding-top: 20px; border-top: 2px solid var(--tinta); }
+.cita { padding-top: 18px; border-top: 1px solid var(--linia); }
 .cita-gran { grid-area: gran; }
 .cita:nth-of-type(2) { grid-area: c2; }
 .cita:nth-of-type(3) { grid-area: c3; }
-.cita blockquote { font-size: 1.1rem; line-height: 1.45; }
-.cita-gran blockquote { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
-.cita figcaption { margin-top: 12px; color: var(--suau); font-size: 0.95rem; }
+.cita blockquote { font-size: 1.05rem; line-height: 1.5; color: #4d3b2f; }
+.cita-gran blockquote { font-family: var(--serif); font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1.15; color: var(--espresso); }
+.cita figcaption { margin-top: 10px; color: var(--suau); font-size: 0.92rem; }
 
-/* ============ 10. RESERVA (bloc taronja) ============ */
+/* ============ 11. RESERVA: la foto de la terrassa amb un formulari clar ============ */
 .reserva {
   max-width: none;
-  margin: clamp(64px, 9vw, 120px) var(--margen) 0;
+  margin: clamp(72px, 9vw, 120px) var(--margen) 0;
   padding: clamp(32px, 6vw, 72px);
-  background: var(--taronja);
-  color: #fff;
-  border-radius: var(--radi);
+  border-radius: 28px;
   display: grid;
   grid-template-columns: 1fr 1.1fr;
   gap: clamp(28px, 5vw, 72px);
   align-items: center;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(42,29,22,0.82) 0%, rgba(42,29,22,0.55) 60%, rgba(42,29,22,0.35) 100%),
+    url("fotos/terrassa.webp") center / cover no-repeat;
 }
-.reserva h2 em { color: var(--tinta); }
-.reserva-text p { margin-top: 20px; font-size: 1.1rem; max-width: 40ch; opacity: 0.92; }
+.reserva .titol { background: none; color: #fff; -webkit-text-fill-color: #fff; }
+.reserva .titol .gris { color: rgba(255,255,255,0.6); -webkit-text-fill-color: rgba(255,255,255,0.6); }
+.reserva-text p { margin-top: 18px; font-size: 1.05rem; max-width: 40ch; opacity: 0.9; }
 .formulari {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  padding: clamp(20px, 3vw, 32px);
-  background: var(--paper);
-  color: var(--tinta);
-  border-radius: calc(var(--radi) - 4px);
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: var(--radi);
+  color: var(--espresso);
+  background: rgba(251,248,243,0.94);
 }
-.formulari label, .persones { display: grid; gap: 6px; font-weight: 600; font-size: 0.92rem; border: 0; }
+.formulari label, .persones { display: grid; gap: 6px; font-weight: 500; font-size: 0.9rem; border: 0; }
 .persones legend { margin-bottom: 6px; }
 .formulari input, .formulari select {
   width: 100%;
   height: 48px;
   padding: 0 14px;
-  border: 1.5px solid var(--linia);
-  border-radius: 12px;
+  border: 1px solid var(--linia);
+  border-radius: 14px;
   background: #fff;
   font: inherit;
-  font-weight: 400;
   font-size: 1rem;   /* 16px: així l'iPhone no fa zoom en escriure */
-  color: var(--tinta);
+  color: var(--espresso);
 }
-.formulari input:focus, .formulari select:focus { outline: none; border-color: var(--taronja); }
+.formulari input:focus, .formulari select:focus { outline: none; border-color: var(--canyella); }
 .comptador {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 48px;
   padding: 0 4px;
-  border: 1.5px solid var(--linia);
-  border-radius: 12px;
+  border: 1px solid var(--linia);
+  border-radius: 14px;
   background: #fff;
 }
-.comptador button {
-  width: 38px; height: 38px;
-  border: 0;
-  border-radius: 9px;
-  background: var(--crema);
-  font-size: 1.2rem;
-  font-weight: 600;
-}
+.comptador button { width: 38px; height: 38px; border: 0; border-radius: 10px; background: var(--crema); font-size: 1.2rem; }
 .comptador button:active { transform: scale(0.94); }
-.comptador output { font-weight: 500; font-size: 0.98rem; }
+.comptador output { font-size: 0.98rem; }
 .ample { grid-column: 1 / -1; }
-.error { grid-column: 1 / -1; color: var(--taronja-fosc); font-size: 0.92rem; font-weight: 500; }
+.formulari .boton { background: var(--espresso); color: var(--paper); padding: 13px 22px; }
+.error { grid-column: 1 / -1; color: #a4472a; font-size: 0.92rem; font-weight: 500; }
 .error:empty { display: none; }
 
-/* ============ 11. HORARI I ON SOM ============ */
+/* ============ 12. HORARI I ON SOM ============ */
 .info {
   display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: clamp(28px, 5vw, 64px);
+  grid-template-columns: 1fr 1.25fr;
+  gap: 14px;
   align-items: stretch;
 }
-.horari { width: 100%; border-collapse: collapse; margin-top: 28px; font-size: 1.05rem; }
-.horari td { padding: 14px 0; border-bottom: 1px solid var(--linia); }
-.horari td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
-.horari tr.avui td { color: var(--taronja); }
-.horari tr.avui td:first-child::before { content: "● "; font-size: 0.7em; vertical-align: 0.15em; }
-.info h3 { margin-top: 36px; font-size: 1.3rem; letter-spacing: -0.02em; }
-.info-text p { margin: 8px 0 20px; color: var(--suau); }
+.info-text { background: var(--paper); border-radius: var(--radi); padding: clamp(24px, 3vw, 36px); }
+.horari { width: 100%; border-collapse: collapse; margin-top: 24px; }
+.horari td { padding: 12px 0; border-bottom: 1px solid var(--linia); }
+.horari tr:last-child td { border-bottom: 0; }
+.horari td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.horari tr.avui td { color: var(--canyella); }
+.info h3 { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--linia); font-size: 1.05rem; font-weight: 600; }
+.info-text p { margin: 6px 0 18px; color: var(--suau); }
 .mapa {
   width: 100%;
   height: 100%;
-  min-height: 420px;
+  min-height: 400px;
   border: 0;
   border-radius: var(--radi);
-  background: #d9cbb8;
-  filter: grayscale(0.4) sepia(0.15);
+  background: #e2d5c4;
+  filter: grayscale(0.35) sepia(0.15);
 }
 
-/* ============ 12. PEU ============ */
+/* ============ 13. PEU ============ */
 .peu {
-  margin-top: clamp(64px, 9vw, 120px);
-  padding: 40px var(--margen) 48px;
-  border-top: 1px solid var(--linia);
+  margin-top: clamp(72px, 9vw, 120px);
+  padding: 36px var(--margen) 44px;
   text-align: center;
   color: var(--suau);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
-.peu-logo { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 750; letter-spacing: -0.04em; color: var(--tinta); line-height: 1; margin-bottom: 14px; }
-.peu-logo em { color: var(--taronja); }
+.peu-logo { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; color: var(--espresso); margin-bottom: 10px; }
+.peu-logo em { font-size: 1.15em; }
 .peu p + p { margin-top: 4px; }
 
-/* ============ 13. AVÍS DELS BOTONS DE DEMO ============ */
+/* ============ 14. AVÍS DELS BOTONS DE DEMO ============ */
 .avis-demo {
   position: fixed;
   left: 50%;
@@ -513,11 +529,11 @@ h2 em { color: var(--taronja); }
   width: max-content;
   max-width: min(440px, calc(100% - 32px));
   padding: 14px 18px;
-  border-radius: 14px;
-  background: var(--tinta);
+  border-radius: 16px;
+  background: rgba(42,29,22,0.92);
   color: var(--paper);
   font-size: 0.92rem;
-  box-shadow: 0 10px 30px rgba(28,20,16,0.3);
+  box-shadow: 0 10px 30px rgba(42,29,22,0.3);
   opacity: 0;
   transform: translate(-50%, -8px);
   pointer-events: none;
@@ -528,41 +544,45 @@ h2 em { color: var(--taronja); }
   display: block;
   margin-top: 10px;
   padding: 10px 12px;
-  border-radius: 10px 10px 10px 2px;
+  border-radius: 12px 12px 12px 3px;
   background: #1f5c4a;   /* com una bombolla de WhatsApp */
   quotes: none;
 }
 
 /* Dins l'iPhone del portafoli: espai per a la "Dynamic Island" */
-.en-marc .menu { padding-top: 40px; }
+.en-marc .capcalera { padding-top: 44px; }
 
-/* ============ 14. BARRA FIXA AL MÒBIL ============ */
+/* ============ 15. MÒBIL ============ */
 .barra-mobil { display: none; }
 
 @media (max-width: 860px) {
   .seccions { display: none; }
+  .capcalera { grid-template-columns: 1fr auto; }
   .nosaltres, .info, .reserva { grid-template-columns: 1fr; }
   .ressenyes { grid-template-columns: 1fr 1fr; grid-template-areas: "nota nota" "gran gran" "c2 c3"; }
 }
 
 @media (max-width: 640px) {
   .menu-reserva { display: none; }
-  .logo { font-size: 1.15rem; }
-  .portada { height: auto; min-height: min(82svh, 640px); }
-  .portada h1 { font-size: clamp(3rem, 15vw, 4.2rem); }
-  .portada .botons .boton { flex: 1; padding: 13px 16px; }
-  .segell { width: 92px; font-size: 0.74rem; top: 16px; right: 16px; }
+  .logo { font-size: 1.05rem; }
+  .portada { min-height: 92svh; }
+  .portada-text { padding: 110px 20px 70px; }
+  .barra-cta { flex-direction: column; border-radius: 26px; padding: 14px; text-align: center; }
+  .barra-cta .boton { width: 100%; }
   .dades { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; font-size: 0.88rem; }
-  .dades li::before, .dades li + li::before { content: "·"; margin: 0 6px 0 0; color: var(--taronja); font-weight: 700; }
-  .xifres { gap: 20px; }
-  .nosaltres-fotos { padding: 0 0 40px 32px; }
-  .plats { grid-template-columns: 1fr; }
-  .plat.destacat { padding: 18px; }
+  .dades li::before, .dades li + li::before { content: "·"; margin: 0 6px 0 0; color: var(--canyella); font-weight: 700; }
+  .xifres { gap: 0 14px; }
+  .nosaltres-fotos { padding: 0 0 36px 28px; }
+  .pestanyes { width: 100%; }
+  .pestanyes button { flex: 1; padding: 8px 6px; }
+  .plats { grid-template-columns: 1fr; padding: 6px 18px; }
+  .plat.destacat { margin: 12px -8px 8px; padding: 18px; }
   .galeria { grid-template-columns: 1fr 1fr; grid-template-rows: 260px 150px 150px; gap: 8px; }
   .g1 { grid-column: 1 / -1; grid-row: auto; }
-  .ressenyes { grid-template-columns: 1fr; grid-template-areas: "nota" "gran" "c2" "c3"; gap: 32px; }
+  .ressenyes { grid-template-columns: 1fr; grid-template-areas: "nota" "gran" "c2" "c3"; gap: 28px; }
+  .reserva { margin-left: 10px; margin-right: 10px; padding: 28px 16px 16px; }
   .formulari { grid-template-columns: 1fr; }
-  .mapa { min-height: 300px; }
+  .mapa { min-height: 280px; }
 
   .barra-mobil {
     display: flex;
@@ -573,10 +593,11 @@ h2 em { color: var(--taronja); }
     padding: 6px;
     gap: 4px;
     border-radius: 999px;
-    background: rgba(28, 20, 16, 0.94);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 8px 24px rgba(28,20,16,0.25);
+    background: rgba(42,29,22,0.88);
+    border: 1px solid rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 24px rgba(42,29,22,0.25);
   }
   .barra-mobil a {
     flex: 1;
@@ -593,7 +614,10 @@ h2 em { color: var(--taronja); }
     transition: transform 160ms var(--ease-out);
   }
   .barra-mobil a:active { transform: scale(0.95); }
-  .barra-mobil .barra-reserva { background: var(--taronja); color: #fff; }
+  .barra-mobil .barra-reserva { background: #fff; color: var(--espresso); }
   .barra-mobil svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .peu { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+
+  /* Al mòbil, el vidre gran es fa més opac (el desenfocament gasta bateria) */
+  .plats { background: rgba(255,255,255,0.86); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }

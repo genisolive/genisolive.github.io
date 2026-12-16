@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1c1410">
+  <meta name="theme-color" content="#2a1d16">
   <title>La Tassa Lenta · Cafè d'especialitat a Gràcia, Barcelona</title>
   <meta name="description" content="Cafè d'especialitat torrat al barri, dolços fets cada matí i brunch els diumenges a Gràcia, Barcelona. Terrassa, gossos benvinguts i reserves per WhatsApp.">
 
@@ -19,10 +19,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- Fotos: Unsplash (llicència lliure), guardades a la carpeta fotos/ perquè carreguin ràpid -->
 
-  <!-- Dues lletres: Bricolage Grotesque (tot) i Instrument Serif en cursiva (paraules destacades) -->
+  <!-- Dues lletres: Geist (com el portafoli) i Instrument Serif en cursiva (paraules destacades) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="fotos/portada-1800.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada-1800.webp 1800w" imagesizes="100vw">
   <link rel="stylesheet" href="style.css">
 
@@ -58,47 +58,44 @@
 <body>
   <a href="#carta" class="saltar" data-i18n="saltar">Salta a la carta</a>
 
-  <!-- ===== MENÚ ===== -->
-  <header class="menu">
+  <!-- ===== CAPÇALERA: flota damunt la foto, amb menú de vidre (com el portafoli) ===== -->
+  <header class="capcalera">
     <a href="#" class="logo" aria-label="La Tassa Lenta, inici">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 11h17v7a7 7 0 0 1-7 7h-3a7 7 0 0 1-7-7z" fill="currentColor"/><path d="M23 13h1.5a3.5 3.5 0 0 1 0 7H22" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 4c-1 1.4 1 2.6 0 4M16 4c-1 1.4 1 2.6 0 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
       <span>La Tassa <em>Lenta</em></span>
     </a>
-    <nav class="seccions" aria-label="Seccions">
+    <nav class="seccions vidre" aria-label="Seccions">
       <a href="#carta" data-i18n="menuCarta">Carta</a>
       <a href="#nosaltres" data-i18n="menuNosaltres">Nosaltres</a>
       <a href="#horari" data-i18n="menuHorari">Horari</a>
     </nav>
     <div class="menu-dreta">
-      <div class="idiomes" role="group" aria-label="Idioma">
+      <div class="idiomes vidre" role="group" aria-label="Idioma">
         <button type="button" data-idioma="ca" lang="ca">CA</button>
         <button type="button" data-idioma="es" lang="es">ES</button>
         <button type="button" data-idioma="en" lang="en">EN</button>
       </div>
-      <a href="#reserva" class="boton boton-accent menu-reserva" data-i18n="reserva">Reserva</a>
+      <a href="#reserva" class="boton boton-blanc menu-reserva" data-i18n="reserva">Reserva</a>
     </div>
   </header>
 
   <main>
-    <!-- ===== PORTADA: foto gran i títol a baix a l'esquerra ===== -->
+    <!-- ===== PORTADA: foto a pantalla completa que es fon amb el fons crema ===== -->
     <section class="portada">
       <img class="portada-foto" src="fotos/portada-1800.webp" srcset="fotos/portada-900.webp 900w, fotos/portada-1800.webp 1800w" sizes="100vw" alt="" fetchpriority="high">
       <div class="portada-text">
         <p id="estat" class="estat" aria-live="polite">&nbsp;</p>
-        <h1 data-i18n="h1">Cafè lent<br>per a dies <em>ràpids.</em></h1>
+        <h1 data-i18n="h1">Cafè sense presses al cor de <em>Gràcia</em>.</h1>
         <p class="subtitol" data-i18n="subtitol">Cafè d'especialitat torrat a tres carrers d'aquí, dolços del dia i una terrassa a Gràcia on ningú et mira el rellotge.</p>
-        <div class="botons">
-          <a href="#reserva" class="boton boton-accent" data-i18n="reservaTaula">Reserva taula</a>
-          <a href="#carta" class="boton boton-vidre" data-i18n="veureCarta">Veure la carta</a>
-        </div>
+        <a href="#reserva" class="barra-cta">
+          <span data-i18n="barra">Veniu en colla? Us guardem taula</span>
+          <span class="boton boton-blanc" data-i18n="reserva">Reserva</span>
+        </a>
+        <a href="#carta" class="veure-carta" data-i18n="veureCarta">Veure la carta</a>
       </div>
-      <!-- Segell: un detall gràfic, com un adhesiu enganxat a la foto -->
-      <a href="#carta" class="segell" data-tab="brunch">
-        <span data-i18n="segell">Brunch<br><b>cada diumenge</b></span>
-      </a>
     </section>
 
-    <!-- Petita fila de dades, en text normal (sense majúscules) -->
+    <!-- Petita fila de dades, en text normal -->
     <ul class="dades">
       <li data-i18n="dada1">Gràcia, a 3 min del metro Fontana</li>
       <li data-i18n="dada2">Obert cada dia</li>
@@ -109,7 +106,7 @@
     <!-- ===== NOSALTRES ===== -->
     <section id="nosaltres" class="seccio nosaltres">
       <div class="nosaltres-text">
-        <h2 data-i18n="nosTitol">Fem el cafè <em>com ens agrada beure'l.</em></h2>
+        <h2 class="titol" data-i18n="nosTitol">Qui som. <span class="gris">Fem el cafè com ens agrada beure'l.</span></h2>
         <p data-i18n="nosText">La Tassa Lenta va obrir el 2021 en un antic taller de bicis. Torrem el gra en lots petits amb un torrador del barri, fem els dolços cada matí i posem música que es pot escoltar parlant.</p>
         <dl class="xifres">
           <div><dt>3 km</dt><dd data-i18n="xifra1">d'on es torra el nostre cafè</dd></div>
@@ -124,9 +121,10 @@
     </section>
 
     <!-- ===== CARTA: amb pestanyes. Els plats surten de textos.js ===== -->
-    <section id="carta" class="seccio carta">
+    <section id="carta" class="banda-carta">
+     <div class="seccio carta">
       <div class="carta-cap">
-        <h2 data-i18n="cartaTitol">La carta</h2>
+        <h2 class="titol" data-i18n="cartaTitol">La carta. <span class="gris">Feta cada matí.</span></h2>
         <div class="pestanyes" role="tablist" aria-label="Carta">
           <button type="button" role="tab" id="tab-cafes" aria-controls="carta-llista" data-tab="cafes" data-i18n="tabCafes">Cafès</button>
           <button type="button" role="tab" id="tab-menjar" aria-controls="carta-llista" data-tab="menjar" data-i18n="tabMenjar">Dolç i salat</button>
@@ -136,16 +134,17 @@
       <p class="carta-avis" id="carta-avis"></p>
       <ul id="carta-llista" class="plats" role="tabpanel" aria-live="polite"></ul>
       <p class="llegenda" data-i18n="llegenda">G gluten · L lactis · O ou · F fruits secs · V vegà. Llet d'avena o sense lactosa sense cost extra.</p>
+     </div>
     </section>
 
     <!-- ===== GALERIA ===== -->
     <section class="seccio galeria-seccio">
       <div class="galeria-cap">
-        <h2 data-i18n="galTitol">Passa-hi <em>una estona.</em></h2>
+        <h2 class="titol" data-i18n="galTitol">El local. <span class="gris">Passa-hi una estona.</span></h2>
         <a class="enllac" href="#" data-demo="instagram">@latassalenta</a>
       </div>
       <div class="galeria">
-        <figure class="foto g1"><img loading="lazy" src="fotos/lattes.webp" data-i18n-alt="altG1" alt="Dos cafès amb llet entre plantes"></figure>
+        <figure class="foto g1"><img loading="lazy" src="fotos/colla.webp" data-i18n-alt="altG1" alt="Tres amics brindant amb cafè"></figure>
         <figure class="foto g2"><img loading="lazy" src="fotos/barra.webp" data-i18n-alt="altG2" alt="El rètol del local, il·luminat"></figure>
         <figure class="foto g3"><img loading="lazy" src="fotos/croissants.webp" data-i18n-alt="altG3" alt="Croissants acabats de fer"></figure>
         <figure class="foto g4"><img loading="lazy" src="fotos/brunch.webp" data-i18n-alt="altG4" alt="Torrades franceses amb fruita"></figure>
@@ -177,7 +176,7 @@
     <!-- ===== RESERVA PER WHATSAPP ===== -->
     <section id="reserva" class="seccio reserva">
       <div class="reserva-text">
-        <h2 data-i18n="resTitol">Guarda't <em>una taula.</em></h2>
+        <h2 class="titol" data-i18n="resTitol">Reserva taula. <span class="gris">En un minut, per WhatsApp.</span></h2>
         <p data-i18n="resText">Tria el dia, l'hora i quants sereu. S'obrirà WhatsApp amb el missatge ja escrit i et confirmem en menys d'una hora.</p>
       </div>
       <form id="form-reserva" class="formulari" novalidate>
@@ -216,7 +215,7 @@
     <!-- ===== HORARI I ON SOM ===== -->
     <section id="horari" class="seccio info">
       <div class="info-text">
-        <h2 data-i18n="horariTitol">Horari</h2>
+        <h2 class="titol" data-i18n="horariTitol">Horari. <span class="gris">I com arribar-hi.</span></h2>
         <table class="horari">
           <tr data-dies="1,2,3,4,5"><td data-i18n="dlDv">Dilluns a divendres</td><td>8:00 – 19:00</td></tr>
           <tr data-dies="6"><td data-i18n="ds">Dissabte</td><td>9:00 – 20:00</td></tr>
