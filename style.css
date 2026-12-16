@@ -423,6 +423,44 @@ h2 {
 .motivos dt { font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
 .motivos dd { margin-top: 6px; color: var(--suave); max-width: 44ch; }
 
+/* Cifras reales: 4 números grandes en fila, sin cajas (como los motivos) */
+.cifras {
+  list-style: none;
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: clamp(16px, 3vw, 40px);
+}
+.cifras li { padding-top: 16px; border-top: 1px solid #d9e0d8; }
+.cifras strong {
+  display: block;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.cifras span { display: block; margin-top: 4px; color: var(--suave); font-size: 0.95rem; }
+/* La frase de para qué sirve la web: grande y tranquila */
+.frase-clientes {
+  margin-top: 44px;
+  max-width: 40ch;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+/* Enlace verde «Vull una web així →» entre secciones */
+.enlace-cta {
+  display: inline-block;
+  margin-top: 28px;
+  font-weight: 600;
+  color: var(--verde);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+}
+.enlace-cta:hover { opacity: 0.75; }
+
 /* =========================================================
    4c. PRECIOS + OFERTA: cristal sobre la foto de la montaña
    ========================================================= */
@@ -749,6 +787,7 @@ details[open] summary::after { transform: rotate(45deg); }
   .incluye { grid-column: 1 / -1; margin-top: 6px; }
 
   .motivos, .garantia ul { grid-template-columns: 1fr; }
+  .cifras { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
 
   /* El camino se vuelve vertical: línea a la izquierda y puntos encima */
   .camino-linea { display: none; }
@@ -892,3 +931,6 @@ footer {
     background: rgba(20,32,25,0.82);
   }
 }
+
+/* Para que «7–10 dies» no se parta entre dos líneas */
+.sin-corte { white-space: nowrap; }
