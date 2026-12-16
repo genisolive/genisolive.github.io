@@ -9,7 +9,7 @@
   <!-- Prueba para Google Search Console de que la web es de Genís (no es secreta) -->
   <meta name="google-site-verification" content="FbtsOtwoCuVvWGDYqyPLXzWi3mdy3aNZqjP9JnxZ2cI">
   <title>Diseñador web en Barcelona para comercios · Genís Olivé</title>
-  <meta name="description" content="Diseño de páginas web en Barcelona para negocios locales: rápidas, pensadas para el móvil y con precio cerrado desde 150 €. Trato directo conmigo, sin agencia.">
+  <meta name="description" content="Diseño de páginas web en Barcelona para bares, restaurantes y comercios: rápidas, pensadas para el móvil y en 3 idiomas. Precio cerrado y trato directo conmigo, sin agencia.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
@@ -37,7 +37,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Genís Olivé">
   <meta property="og:title" content="Diseñador web en Barcelona para comercios · Genís Olivé">
-  <meta property="og:description" content="Diseño de páginas web en Barcelona para negocios locales: rápidas, pensadas para el móvil y con precio cerrado desde 150 €. Trato directo conmigo, sin agencia.">
+  <meta property="og:description" content="Diseño de páginas web en Barcelona para bares, restaurantes y comercios: rápidas, pensadas para el móvil y en 3 idiomas. Precio cerrado y trato directo conmigo, sin agencia.">
   <meta property="og:url" content="https://genisolive.github.io/es/">
   <meta property="og:image" content="https://genisolive.github.io/assets/og-image.jpg?v=2">
   <meta property="og:image:width" content="1200">
@@ -55,7 +55,7 @@
     "alternateName": ["Genís Olivé Webs", "Genís Olivé Fernández"],
     "url": "https://genisolive.github.io/",
     "image": "https://genisolive.github.io/assets/og-image.jpg?v=2",
-    "description": "Disseny de webs senzilles i ràpides per a comerços locals: cafeteries, perruqueries, restaurants i botigues.",
+    "description": "Disseny de webs senzilles i ràpides per a bars, restaurants i comerços de Barcelona, en català, castellà i anglès.",
     "founder": { "@type": "Person", "name": "Genís Olivé Fernández" },
     "areaServed": { "@type": "City", "name": "Barcelona" },
     "serviceType": ["Disseny web", "Diseño web", "Web design"],
@@ -64,7 +64,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=18">
+  <link rel="stylesheet" href="/style.css?v=19">
 </head>
 <body>
 
@@ -80,9 +80,10 @@
       <span class="logo-nombre" translate="no"><span>Genís</span> <span>Olivé</span> <span>Fernández</span></span>
     </a>
     <nav class="menu" aria-label="Seccions">
-      <a href="#precios" data-i18n="menuPrecios">Precios</a>
       <a href="#proyectos" data-i18n="menuProyectos">Proyectos</a>
-      <a href="#como-trabajo" data-i18n="menuComo">Cómo trabajo</a>
+      <a href="#sobre-mi" data-i18n="menuSobre">Sobre mí</a>
+      <a href="#precios" data-i18n="menuPrecios">Precios</a>
+      <a href="#faq" data-i18n="menuFaq">Dudas</a>
       <a href="#contacto" data-i18n="menuContacto">Contacto</a>
     </nav>
     <div class="acciones">
@@ -100,177 +101,112 @@
     </div>
     <!-- Menú del móvil: se despliega debajo de la cabecera, en cristal -->
     <nav id="menu-movil" class="menu-movil" aria-label="Seccions" hidden>
-      <a href="#precios" data-i18n="menuPrecios">Precios</a>
       <a href="#proyectos" data-i18n="menuProyectos">Proyectos</a>
-      <a href="#como-trabajo" data-i18n="menuComo">Cómo trabajo</a>
       <a href="#sobre-mi" data-i18n="menuSobre">Sobre mí</a>
+      <a href="#como-trabajo" data-i18n="menuComo">Cómo trabajo</a>
+      <a href="#precios" data-i18n="menuPrecios">Precios</a>
       <a href="#faq" data-i18n="menuFaq">Dudas</a>
       <a href="#contacto" class="boton-blanco" data-i18n="pideWeb">Pide tu web</a>
     </nav>
   </header>
 
+  <!-- ORDEN DE LA PÁGINA (lo que más convence, primero):
+       Portada → Proyectos → Sobre mí → Cómo trabajo → Precios → Dudas → Contacto -->
   <main id="contenido">
     <!-- ===== PORTADA: la foto de la montaña de fondo ===== -->
     <section class="portada">
       <div class="contenido">
         <p class="insignia" data-i18n="insignia">Diseño web en Barcelona</p>
-        <h1 data-i18n="h1">Haz que tu negocio<br>se vea desde lejos</h1>
-        <p class="subtitulo" data-i18n="subtitulo">Webs para comercios de Barcelona, listas en <span class="sin-corte">7–10 días</span> y desde 150 €. Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.</p>
-        <!-- Parece un campo de texto, pero es un enlace: lleva al contacto -->
-        <a href="#contacto" class="barra-cta">
-          <span data-i18n="barra">¿Tienes un negocio? Cuéntame qué necesitas</span>
-          <span class="boton-blanco" data-i18n="hablemos">Hablemos</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- ===== POR QUÉ YO: una frase grande y 4 líneas, sin tarjetas ===== -->
-    <section id="por-que" class="seccion">
-      <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="porqueTitulo">¿Por qué yo? <span class='gris'>Porque hablas conmigo, no con una agencia.</span></h2>
-        <p class="entradilla" data-i18n="porqueEdad">Tengo 17 años y hago webs modernas para los negocios de mi barrio.</p>
-        <dl class="motivos">
-          <div><dt data-i18n="porque1Titulo">Hablas con quien hace tu web</dt><dd data-i18n="porque1Texto">Nada de pasar por tres personas hasta que alguien te entiende. Si tienes una duda, me escribes a mí y te respondo el mismo día.</dd></div>
-          <div><dt data-i18n="porque2Titulo">Pensada para el móvil</dt><dd data-i18n="porque2Texto">Tus clientes te buscan desde el móvil. Tu web tendrá botones para llamar, escribir por WhatsApp y reservar.</dd></div>
-          <div><dt data-i18n="porque3Titulo">Precio cerrado</dt><dd data-i18n="porque3Texto">Sabes lo que pagas desde el principio. Sin cuotas mensuales sorpresa.</dd></div>
-          <div><dt data-i18n="porque4Titulo">Te aconsejo</dt><dd data-i18n="porque4Texto">Si no sabes qué poner, te ayudo: qué buscan tus clientes, qué fotos funcionan y qué puedes quitar.</dd></div>
-        </dl>
-        <!-- Cifras reales (nada inventado). Cuando tengas clientes, cambia una por
-             «X negocios ya la tienen» en idioma.js -->
-        <ul class="cifras">
-          <li data-i18n="cifra1"><strong>150 €</strong><span>para empezar</span></li>
-          <li data-i18n="cifra2"><strong>7–10 días</strong><span>hasta que está en internet</span></li>
-          <li data-i18n="cifra3"><strong>0 €</strong><span>de alojamiento</span></li>
-          <li data-i18n="cifra4"><strong>1 persona</strong><span>que te atiende: yo</span></li>
-        </ul>
-        <p class="frase-clientes" data-i18n="fraseClientes">Una web no es para quedar bien. Es para que quien te encuentra en el móvil acabe siendo tu cliente: que te llame, te pida hora o entre por la puerta.</p>
-      </div>
-    </section>
-
-    <!-- ===== PRECIOS + OFERTA: cristal encima de la foto de la montaña ===== -->
-    <section id="precios" class="seccion banda-montana">
-      <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="preciosTitulo">Precios claros. <span class='gris'>Sin sorpresas.</span></h2>
-        <p class="entradilla" data-i18n="preciosSub">Pagas una vez y la web es tuya. Sin cuotas obligatorias. Si quieres que yo me encargue de los cambios, tienes el mantenimiento por 10 € al mes.</p>
-        <div class="precios">
-          <article class="precio cristal">
-            <div class="precio-cabeza">
-              <p class="precio-etiqueta" data-i18n="p1Etiqueta">Precio de lanzamiento</p>
-              <h3 data-i18n="p1Nombre">Web Básica</h3>
-            </div>
-            <p class="precio-cifra">150–200 € <span data-i18n="precioUnico">pago único</span></p>
-            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
-            <details class="incluye">
-              <summary data-i18n="queIncluye">Qué incluye</summary>
-              <ul class="lista-check" data-i18n="p1Lista"><li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar, WhatsApp y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>Publicada en internet</li><li>2 rondas de cambios</li></ul>
-            </details>
-          </article>
-          <article class="precio cristal precio-destacado">
-            <div class="precio-cabeza">
-              <p class="precio-etiqueta" data-i18n="p2Etiqueta">La más completa</p>
-              <h3 data-i18n="p2Nombre">Web Completa</h3>
-            </div>
-            <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">pago único</span></p>
-            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
-            <details class="incluye">
-              <summary data-i18n="queIncluye">Qué incluye</summary>
-              <ul class="lista-check" data-i18n="p2Lista"><li>Todo lo de la Básica</li><li>Varias secciones: carta o catálogo, galería de fotos, reseñas</li><li>Formulario de contacto o de reservas</li><li>Hasta 3 idiomas (catalán, castellano, inglés)</li><li>Preparada para salir en Google (SEO local)</li><li>3 rondas de cambios</li></ul>
-            </details>
-          </article>
-          <article class="precio cristal">
-            <div class="precio-cabeza">
-              <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
-              <h3 data-i18n="p3Nombre">Mantenimiento</h3>
-            </div>
-            <p class="precio-cifra">10 € <span data-i18n="p3Unidad">al mes</span></p>
-            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
-            <details class="incluye">
-              <summary data-i18n="queIncluye">Qué incluye</summary>
-              <ul class="lista-check" data-i18n="p3Lista"><li>Cambios de precios, horarios, carta o fotos, hasta 10 cambios al mes</li><li>Reviso que todo funcione</li><li>Sin permanencia: lo dejas cuando quieras</li><li>Si no lo quieres, te enseño a cambiar los textos tú mismo</li></ul>
-            </details>
-          </article>
+        <h1 data-i18n="h1">Webs para bares, restaurantes<br>y comercios de Barcelona</h1>
+        <p class="subtitulo" data-i18n="subtitulo">Hechas por un vecino del barrio, en catalán, castellano e inglés. Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.</p>
+        <!-- Dos botones de verdad (antes era una barra que parecía un campo para escribir) -->
+        <div class="botones-portada">
+          <a href="#proyectos" class="boton-cristal" data-i18n="verProyectos">Ver proyectos</a>
+          <a href="#contacto" class="boton-blanco" data-i18n="hablemos">Hablemos</a>
         </div>
-        <p class="nota" data-i18n="preciosNota">Precios de lanzamiento para mis primeros clientes. El precio final depende de lo que necesites y te lo digo cerrado antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar.</p>
-
-        <!-- OFERTA DE LANZAMIENTO (cristal oscuro, como la barra de la portada).
-             Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
-             Cuando tengas reseñas, borra este bloque y quita "hidden" de la sección de reseñas. -->
-        <div id="oferta" class="oferta">
-          <div>
-            <h3 data-i18n="ofertaTitulo">Oferta para mis 3 primeros clientes</h3>
-            <p data-i18n="ofertaTexto">Web Básica a <strong>150 €</strong> (en vez de 200 €) a cambio de dos cosas: una reseña sincera en Google y permiso para enseñar tu web en mi portafolio.</p>
-          </div>
-          <div class="oferta-accion">
-            <p class="plazas" data-i18n="ofertaPlazas">Quedan <strong>3</strong> plazas</p>
-            <a href="#contacto" class="boton-blanco" data-i18n="ofertaBoton">Quiero una plaza</a>
-          </div>
-        </div>
-
-        <details class="no-incluido">
-          <summary data-i18n="noIncluidoTitulo">Qué no va incluido</summary>
-          <ul data-i18n="noIncluidoLista"><li><strong>Dominio propio</strong> (tunegocio.com): se paga aparte, unos 10–15 € al año. Sin dominio, la web funciona igual con una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las fotos que me pases (las del móvil suelen servir).</li><li><strong>Tienda online con pagos:</strong> de momento no la ofrezco.</li></ul>
-        </details>
       </div>
     </section>
 
-    <!-- ===== PROYECTOS: la cafetería de verdad, dentro de un móvil ===== -->
+    <!-- ===== PROYECTOS: las demos de verdad, dentro de un móvil ===== -->
     <section id="proyectos" class="seccion">
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="proyectosTitulo">Proyectos. <span class='gris'>Webs que puedes probar.</span></h2>
-        <a href="/cafeteria/?lang=es" class="destacado">
-          <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
-          <div class="movil" aria-hidden="true">
-            <iframe src="/cafeteria/?lang=es" loading="lazy" tabindex="-1" title="La Tassa Lenta"></iframe>
-          </div>
-          <div class="destacado-texto">
-            <span class="etiqueta-muestra" data-i18n="muestra">Proyecto de muestra</span>
-            <h3>La Tassa Lenta</h3>
-            <p data-i18n="cafeTexto">Una cafetería de barrio en Gràcia que quería que la gente supiera, desde el móvil, si estaba abierta y qué había para comer. Solución: carta con pestañas, reserva de mesa por WhatsApp, 3 idiomas y un horario que dice si está abierto ahora. Es un proyecto de muestra: pruébala como si fueras un cliente.</p>
-            <span class="ver" data-i18n="verWeb">Ver demo →</span>
-          </div>
-        </a>
-        <!-- El restaurante: también la web real dentro de un móvil -->
-        <a href="/restaurante/?lang=es" class="destacado destacado-segundo">
-          <div class="movil movil-restaurante" aria-hidden="true">
-            <iframe src="/restaurante/?lang=es" loading="lazy" tabindex="-1" title="Fonda Ermengol"></iframe>
-          </div>
-          <div class="destacado-texto">
-            <span class="etiqueta-muestra" data-i18n="muestra">Proyecto de muestra</span>
-            <h3>Fonda Ermengol</h3>
-            <p data-i18n="restTexto">Restaurante de cocina catalana en Sant Gervasi, desde 1962. Carta y menús, reserva de mesa por WhatsApp, 3 idiomas y un horario que te dice si está abierto ahora.</p>
-            <span class="ver" data-i18n="verWeb">Ver demo →</span>
-          </div>
-        </a>
-        <!-- Tempo: captura dentro de un portátil -->
-        <a href="https://tempo-noviembre-genis.oliphelps.chatgpt.site/" class="destacado destacado-tempo" target="_blank" rel="noopener">
-          <div class="portatil" aria-hidden="true">
-            <div class="portatil-pantalla"></div>
-            <div class="portatil-base"></div>
-          </div>
-          <div class="destacado-texto">
-            <span class="etiqueta-muestra" data-i18n="tempoEtiqueta">App web</span>
-            <h3>Tempo</h3>
-            <p data-i18n="tempoTexto">App web para planificar el estudio: calendario, agenda del día, estadísticas y progreso guardado en el navegador.</p>
-            <span class="ver" data-i18n="verApp">Ver la app ↗</span>
-          </div>
-        </a>
+        <p class="entradilla" data-i18n="proyectosSub">No son capturas: ábrelas y pruébalas en tu móvil. Son negocios inventados, hechos para enseñarte lo que puedo hacer por el tuyo.</p>
+        <!-- En el ordenador, las dos demos van una al lado de la otra -->
+        <div class="proyectos-grid">
+          <a href="/cafeteria/?lang=es" class="destacado">
+            <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
+            <div class="movil" aria-hidden="true">
+              <iframe src="/cafeteria/?lang=es" loading="lazy" tabindex="-1" title="La Tassa Lenta"></iframe>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Proyecto de muestra</span>
+              <h3>La Tassa Lenta</h3>
+              <p data-i18n="cafeTexto">Cafetería de barrio en Gràcia. Carta con pestañas, reserva de mesa, 3 idiomas y un horario que te dice si está abierto ahora.</p>
+              <span class="ver" data-i18n="verWeb">Ver demo →</span>
+            </div>
+          </a>
+          <a href="/restaurante/?lang=es" class="destacado">
+            <div class="movil movil-restaurante" aria-hidden="true">
+              <iframe src="/restaurante/?lang=es" loading="lazy" tabindex="-1" title="Fonda Ermengol"></iframe>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Proyecto de muestra</span>
+              <h3>Fonda Ermengol</h3>
+              <p data-i18n="restTexto">Restaurante de cocina catalana en Sant Gervasi. Carta y menús, reserva de mesa, 3 idiomas y un horario que te dice si está abierto ahora.</p>
+              <span class="ver" data-i18n="verWeb">Ver demo →</span>
+            </div>
+          </a>
+        </div>
         <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
         <p class="proximos" data-i18n="proximosTexto">Próximamente: peluquería y tienda local.</p>
         <a href="#contacto" class="enlace-cta" data-i18n="ctaProyectos">Quiero una web así →</a>
       </div>
     </section>
 
-    <!-- ===== CÓMO TRABAJO: un camino que sube la montaña ===== -->
-    <section id="como-trabajo" class="seccion seccion-clara">
+    <!-- ===== SOBRE MÍ + POR QUÉ YO (juntos: tu foto y tus 4 motivos) ===== -->
+    <section id="sobre-mi" class="seccion seccion-clara">
       <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="comoTitulo">De la primera charla <span class='gris'>a la web publicada.</span></h2>
+        <div class="sobre-mi">
+          <!-- Tu foto, en redondo. WebP (ligera) y JPG de reserva para navegadores antiguos -->
+          <picture>
+            <source srcset="/assets/genis.webp" type="image/webp">
+            <img src="/assets/genis.jpg" alt="Genís Olivé" class="foto" width="180" height="180" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h2 class="titulo-grande" data-i18n="sobreTitulo">Hola, soy Genís.</h2>
+            <p class="entradilla" data-i18n="sobreTexto">Tengo 17 años, vivo en Barcelona y hago webs para los negocios de mi barrio. Si tu local está cerca, me paso a conocerte y te enseño las demos en el móvil, en persona.</p>
+          </div>
+        </div>
+        <dl class="motivos">
+          <div><dt data-i18n="porque1Titulo">Trato directo</dt><dd data-i18n="porque1Texto">Hablas siempre conmigo, sin intermediarios. Te respondo en menos de 24 horas.</dd></div>
+          <div><dt data-i18n="porque2Titulo">Pensada para el móvil</dt><dd data-i18n="porque2Texto">Tus clientes te buscan desde el móvil. Tu web tendrá botones para llamar, reservar y saber cómo llegar.</dd></div>
+          <div><dt data-i18n="porque3Titulo">Precio cerrado</dt><dd data-i18n="porque3Texto">Sabes lo que pagas desde el principio. Sin cuotas sorpresa.</dd></div>
+          <div><dt data-i18n="porque4Titulo">En 3 idiomas</dt><dd data-i18n="porque4Texto">Catalán, castellano e inglés, para que te entiendan los vecinos y los turistas.</dd></div>
+        </dl>
+        <!-- Cifras reales (nada inventado). Cuando tengas clientes, cambia una por
+             «X negocios ya la tienen» en idioma.js -->
+        <ul class="cifras">
+          <li data-i18n="cifra1"><strong>200 €</strong><span>la Web Básica, pago único</span></li>
+          <li data-i18n="cifra2"><strong>7–10 días</strong><span>hasta que está en internet</span></li>
+          <li data-i18n="cifra3"><strong>0 €</strong><span>de alojamiento</span></li>
+          <li data-i18n="cifra4"><strong>1 persona</strong><span>que te atiende: yo</span></li>
+        </ul>
+        <p class="frase-clientes" data-i18n="fraseClientes">Una web no es para quedar bien. Es para que quien te encuentra en el móvil acabe siendo tu cliente: que te llame, te reserve mesa o entre por la puerta.</p>
+      </div>
+    </section>
+
+    <!-- ===== CÓMO TRABAJO: un camino que sube la montaña ===== -->
+    <section id="como-trabajo" class="seccion">
+      <div class="contenedor">
+        <h2 class="titulo-grande" data-i18n="comoTitulo">De la primera charla a la web publicada.</h2>
         <div class="camino">
           <!-- La línea discontinua que une los 4 puntos (solo en pantallas grandes) -->
           <svg class="camino-linea" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
             <polyline points="50,188 150,128 250,68 350,8" />
           </svg>
           <ol class="pasos">
-            <li><span class="punto"></span><h3 data-i18n="paso1Titulo">Charla gratis</h3><p data-i18n="paso1Texto">Nos vemos en tu local o por WhatsApp. Me cuentas qué necesitas. Sin compromiso.</p></li>
+            <li><span class="punto"></span><h3 data-i18n="paso1Titulo">Charla gratis</h3><p data-i18n="paso1Texto">Nos vemos en tu local o hablamos por teléfono. Me cuentas qué necesitas. Sin compromiso.</p></li>
             <li><span class="punto"></span><h3 data-i18n="paso2Titulo">Propuesta y precio</h3><p data-i18n="paso2Texto">Te digo qué incluye tu web, el precio cerrado y cuándo estará lista.</p></li>
             <li><span class="punto"></span><h3 data-i18n="paso3Titulo">Diseño con tus cambios</h3><p data-i18n="paso3Texto">Te enseño la primera versión y la ajustamos juntos hasta que te guste.</p></li>
             <li><span class="punto punto-cima"></span><h3 data-i18n="paso4Titulo">Web publicada</h3><p data-i18n="paso4Texto">La pongo en internet, compruebo que cargue rápido y la dejo preparada para que Google la encuentre. Y te enseño a cambiar los textos tú mismo.</p></li>
@@ -282,18 +218,17 @@
           <summary data-i18n="flujoResumen">Ver el proceso completo, día a día</summary>
           <div class="flujo-tabla">
             <div class="flujo-fila flujo-cabecera" data-i18n="flujoCabecera"><span>Cuándo</span><span>Qué pasa</span><span>Qué recibes tú</span></div>
-            <div class="flujo-fila" data-i18n="f1"><span>Día 0</span><span>Charla gratis (20–30 min) en tu local o por WhatsApp. Me cuentas tu negocio y qué quieres conseguir.</span><span>Ideas concretas para tu web, sin compromiso.</span></div>
+            <div class="flujo-fila" data-i18n="f1"><span>Día 0</span><span>Charla gratis (20–30 min) en tu local o por teléfono. Me cuentas tu negocio y qué quieres conseguir.</span><span>Ideas concretas para tu web, sin compromiso.</span></div>
             <div class="flujo-fila" data-i18n="f2"><span>Día 1–2</span><span>Propuesta por escrito: qué secciones tendrá, precio cerrado y fecha de entrega.</span><span>Un mensaje claro. Sin letra pequeña.</span></div>
             <div class="flujo-fila" data-i18n="f3"><span>Día 2–3</span><span>Me pasas el material: textos, fotos, horario, carta o servicios. Si te falta algo, te ayudo.</span><span>Una lista de lo que necesito.</span></div>
-            <div class="flujo-fila" data-i18n="f4"><span>Día 3–5</span><span>Primera versión: te envío un enlace para verla en tu móvil, como la verán tus clientes.</span><span>Tu web de prueba. Si no te gusta, no pagas nada.</span></div>
+            <div class="flujo-fila" data-i18n="f4"><span>Día 3–5</span><span>Primera versión: te envío un enlace para verla en tu móvil, como la verán tus clientes.</span><span>Tu web de prueba.</span></div>
             <div class="flujo-fila" data-i18n="f5"><span>Al aprobarla</span><span>Primer pago (50 %).</span><span>Confirmación del pago.</span></div>
             <div class="flujo-fila" data-i18n="f6"><span>Día 5–8</span><span>Ajustes: cambiamos colores, textos y fotos (2 rondas en la Básica, 3 en la Completa).</span><span>Cada cambio, visible en el mismo enlace.</span></div>
             <div class="flujo-fila" data-i18n="f7"><span>Día 8–9</span><span>Revisión final: pruebo la web en varios móviles, todos los botones y que cargue rápido.</span><span>Una web sin errores.</span></div>
             <div class="flujo-fila" data-i18n="f8"><span>Día 9–10</span><span>Publicación y segundo pago (50 %). La web ya está en internet.</span><span>Tu web en línea y el acceso a todo.</span></div>
-            <div class="flujo-fila" data-i18n="f9"><span>Entrega</span><span>Mini clase (15 min): te enseño a cambiar textos y precios tú mismo.</span><span>Una guía corta para no olvidarlo.</span></div>
+            <div class="flujo-fila" data-i18n="f9"><span>Entrega</span><span>Mini clase (15 min) para cambiar textos y precios.</span><span>Una guía corta para no olvidarlo.</span></div>
             <div class="flujo-fila" data-i18n="f10"><span>30 días</span><span>Seguimiento: si algo falla, lo arreglo gratis.</span><span>Tranquilidad.</span></div>
           </div>
-          <p data-i18n="flujoInfo">Durante el proyecto te escribo por WhatsApp cada vez que hay algo nuevo que ver. Nunca te quedas sin saber cómo va tu web.</p>
           <p data-i18n="flujoHerramientas">Uso herramientas modernas, incluida la inteligencia artificial, para trabajar más rápido, y reviso cada detalle a mano. Tu web se aloja en GitHub Pages: rápida, segura y sin coste de alojamiento.</p>
         </details>
 
@@ -308,6 +243,62 @@
           </ul>
         </div>
         <a href="#contacto" class="enlace-cta" data-i18n="ctaComo">¿Empezamos? La primera charla es gratis →</a>
+      </div>
+    </section>
+
+    <!-- ===== PRECIOS + OFERTA: cristal encima de la foto de la montaña ===== -->
+    <section id="precios" class="seccion banda-montana">
+      <div class="contenedor">
+        <h2 class="titulo-grande" data-i18n="preciosTitulo">Precios claros. <span class='gris'>Sin sorpresas.</span></h2>
+        <p class="entradilla" data-i18n="preciosSub">Pagas una vez y la web es tuya. Sin cuotas obligatorias. Si quieres que yo me encargue de los cambios, tienes el mantenimiento por 10 € al mes.</p>
+        <!-- La lista de cada plan sale siempre a la vista (también en el móvil):
+             es lo que diferencia un plan de otro -->
+        <div class="precios">
+          <article class="precio cristal">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p1Etiqueta">Para empezar</p>
+              <h3 data-i18n="p1Nombre">Web Básica</h3>
+            </div>
+            <p class="precio-cifra">200 € <span data-i18n="precioUnico">pago único</span></p>
+            <ul class="lista-check incluye" data-i18n="p1Lista"><li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>Publicada en internet</li><li>2 rondas de cambios</li></ul>
+          </article>
+          <article class="precio cristal precio-destacado">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p2Etiqueta">La más completa</p>
+              <h3 data-i18n="p2Nombre">Web Completa</h3>
+            </div>
+            <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">pago único</span></p>
+            <ul class="lista-check incluye" data-i18n="p2Lista"><li>Todo lo de la Básica</li><li>Varias secciones: carta o catálogo, galería de fotos, reseñas</li><li>Formulario de contacto o de reservas</li><li>Hasta 3 idiomas (catalán, castellano, inglés)</li><li>Preparada para salir en Google (SEO local)</li><li>3 rondas de cambios</li></ul>
+          </article>
+          <article class="precio cristal">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
+              <h3 data-i18n="p3Nombre">Mantenimiento</h3>
+            </div>
+            <p class="precio-cifra">10 € <span data-i18n="p3Unidad">al mes</span></p>
+            <ul class="lista-check incluye" data-i18n="p3Lista"><li>Cambios de precios, horarios, carta o fotos, hasta 10 cambios al mes</li><li>Reviso que todo funcione</li><li>Sin permanencia: lo dejas cuando quieras</li></ul>
+          </article>
+        </div>
+        <p class="nota" data-i18n="preciosNota">El precio te lo digo cerrado y por escrito antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar, por Bizum o transferencia.</p>
+
+        <!-- OFERTA DE LANZAMIENTO (cristal oscuro).
+             Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
+             Cuando tengas reseñas, borra este bloque y quita "hidden" de la sección de reseñas. -->
+        <div id="oferta" class="oferta">
+          <div>
+            <h3 data-i18n="ofertaTitulo">Oferta para mis 3 primeros clientes</h3>
+            <p data-i18n="ofertaTexto">Web Básica a <strong>150 €</strong> (en vez de 200 €) a cambio de dos cosas: una reseña sincera en Google y permiso para enseñar tu web aquí.</p>
+          </div>
+          <div class="oferta-accion">
+            <p class="plazas" data-i18n="ofertaPlazas">Quedan <strong>3</strong> plazas</p>
+            <a href="#contacto" class="boton-blanco" data-i18n="ofertaBoton">Quiero una plaza</a>
+          </div>
+        </div>
+
+        <details class="no-incluido">
+          <summary data-i18n="noIncluidoTitulo">Qué no va incluido</summary>
+          <ul data-i18n="noIncluidoLista"><li><strong>Dominio propio</strong> (tunegocio.com): se paga aparte, unos 10–15 € al año. Sin dominio, la web funciona igual con una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las fotos que me pases (las del móvil suelen servir).</li><li><strong>Tienda online con pagos:</strong> de momento no la ofrezco.</li></ul>
+        </details>
       </div>
     </section>
 
@@ -329,84 +320,83 @@
       </div>
     </section>
 
-    <!-- ===== SOBRE MÍ ===== -->
-    <section id="sobre-mi" class="seccion seccion-clara">
-      <div class="contenedor sobre-mi">
-        <!-- Tu foto, en redondo. WebP (ligera) y JPG de reserva para navegadores antiguos -->
-        <picture>
-          <source srcset="/assets/genis.webp" type="image/webp">
-          <img src="/assets/genis.jpg" alt="Genís Olivé" class="foto" width="180" height="180" loading="lazy" decoding="async">
-        </picture>
-        <div>
-          <h2 class="titulo-grande" data-i18n="sobreTitulo">Hola, soy Genís.</h2>
-          <p class="entradilla" data-i18n="sobreTexto">Tengo 17 años, vivo en Barcelona y hago webs para los negocios de mi barrio. Cuido cada web como si fuera para un amigo. Si tienes un negocio cerca, me paso a conocerte y a tomar un café.</p>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== PREGUNTAS FRECUENTES: título a la izquierda, preguntas a la derecha ===== -->
-    <section id="faq" class="seccion">
+    <section id="faq" class="seccion seccion-clara">
       <div class="contenedor faq-columnas">
-        <h2 class="titulo-grande faq-titulo" data-i18n="faqTitulo">¿Dudas? <span class='gris'>Aquí tienes las respuestas.</span></h2>
+        <h2 class="titulo-grande faq-titulo" data-i18n="faqTitulo">¿Dudas?</h2>
         <div class="faq">
-          <!-- Orden: primero las dudas que hacen decidir (precio, tiempo, riesgo), al final las técnicas -->
-          <details><summary data-i18n="q15">¿Para qué necesito una web si ya tengo Instagram?</summary><p data-i18n="r15">Instagram es genial para enseñar el día a día, pero no sale bien en Google y no todo el mundo lo tiene. La web es el sitio donde alguien te encuentra cuando te busca: horario, dirección, carta o servicios y un botón para llamarte. Y es tuya: no depende de ninguna aplicación.</p></details>
-          <details><summary data-i18n="q7">¿Y si no me gusta?</summary><p data-i18n="r7">Primero ves una versión de prueba. Si no te convence, no pagas nada.</p></details>
-          <details><summary data-i18n="q3">¿Hay cuotas mensuales?</summary><p data-i18n="r3">No. Pagas una vez y la web es tuya. El mantenimiento de 10 €/mes es opcional.</p></details>
-          <details><summary data-i18n="q1">¿Cuánto tarda en estar lista?</summary><p data-i18n="r1">Entre 7 y 10 días desde que me pasas los textos y las fotos.</p></details>
-          <details><summary data-i18n="q14">¿Cuándo empiezan los 7–10 días?</summary><p data-i18n="r14">Cuando tengo todo el material: textos, fotos, horario y datos. Si algo tarda en llegar, la fecha se mueve los mismos días.</p></details>
-          <details><summary data-i18n="q6">¿Cómo se paga?</summary><p data-i18n="r6">La mitad cuando apruebas la primera versión y la otra mitad al entregar. Por Bizum o transferencia.</p></details>
-          <details><summary data-i18n="q16">¿Por qué contigo y no con una agencia?</summary><p data-i18n="r16">Porque hablas siempre con la persona que hace tu web, tienes un precio cerrado y pequeño, y la tienes en 10 días. Tengo 17 años y lo hago con muchas ganas: cada web que hago es mi carta de presentación.</p></details>
-          <details><summary data-i18n="q8">¿Se verá bien en el móvil?</summary><p data-i18n="r8">Sí. Diseño primero para el móvil, que es desde donde te buscan tus clientes.</p></details>
-          <details><summary data-i18n="q9">¿Saldré en Google?</summary><p data-i18n="r9">Preparo la web para que Google la pueda encontrar y entender, aunque nadie puede garantizar una posición concreta. Para salir en el mapa, te ayudo también con tu ficha de Google Business, que es gratis.</p></details>
-          <details><summary data-i18n="q5">¿Qué necesitas de mí?</summary><p data-i18n="r5">El nombre del negocio, horario, dirección, teléfono, algunas fotos y la lista de servicios o la carta. Si no tienes fotos buenas, te ayudo a hacerlas con el móvil.</p></details>
-          <details><summary data-i18n="q4">¿Podré cambiar cosas después?</summary><p data-i18n="r4">Sí. Te enseño a cambiar textos y precios tú mismo. Si prefieres que lo haga yo, con el mantenimiento lo hago cuando me lo pidas.</p></details>
-          <details><summary data-i18n="q10">¿La web funcionará si dejo el mantenimiento?</summary><p data-i18n="r10">Sí. La web es tuya y sigue funcionando igual. Solo dejo de hacerte yo los cambios.</p></details>
-          <details><summary data-i18n="q12">¿Puedo añadir más secciones más adelante?</summary><p data-i18n="r12">Sí. Te digo el precio cerrado antes de hacerlo, igual que con la web.</p></details>
-          <details><summary data-i18n="q2">¿Necesito comprar un dominio?</summary><p data-i18n="r2">No es obligatorio. Tu web puede funcionar gratis con una dirección gratuita. Si quieres una propia (tunegocio.com), cuesta unos 10–15 € al año y te ayudo a comprarla a tu nombre.</p></details>
-          <details><summary data-i18n="q11">¿Puedo tener un correo propio (hola@tunegocio.com)?</summary><p data-i18n="r11">Sí, si tienes dominio propio. Va aparte del precio de la web (suele costar pocos euros al mes) y te ayudo a configurarlo.</p></details>
-          <details><summary data-i18n="q13">¿Y si necesito reservas online?</summary><p data-i18n="r13">Se puede hacer con un servicio externo de reservas, que a veces tiene cuota propia. Te explico las opciones antes y tú eliges.</p></details>
+          <details><summary data-i18n="q1">¿Cuánto tarda en estar lista?</summary><p data-i18n="r1">Entre 7 y 10 días desde que tengo todo el material: textos, fotos, horario y datos. Si algo tarda en llegar, la fecha se mueve los mismos días.</p></details>
+          <details><summary data-i18n="q2">¿Necesito comprar un dominio?</summary><p data-i18n="r2">No es obligatorio: la web funciona igual con una dirección gratuita. Si quieres una propia (tunegocio.com), cuesta unos 10–15 € al año y te ayudo a comprarla a tu nombre. Con dominio propio también puedes tener un correo como hola@tunegocio.com.</p></details>
+          <details><summary data-i18n="q3">¿Qué necesitas de mí?</summary><p data-i18n="r3">El nombre del negocio, horario, dirección, teléfono, algunas fotos y la lista de servicios o la carta. Si no tienes fotos buenas, te ayudo a hacerlas con el móvil.</p></details>
+          <details><summary data-i18n="q4">¿Saldré en Google?</summary><p data-i18n="r4">Preparo la web para que Google la pueda encontrar y entender, aunque nadie puede garantizar una posición concreta. Para salir en el mapa, te ayudo también con tu ficha de Google Business, que es gratis.</p></details>
+          <details><summary data-i18n="q5">¿La web funcionará si dejo el mantenimiento?</summary><p data-i18n="r5">Sí. La web es tuya y sigue funcionando igual. Solo dejo de hacerte yo los cambios.</p></details>
+          <details><summary data-i18n="q6">¿Puedo añadir más cosas más adelante?</summary><p data-i18n="r6">Sí: más secciones, reservas online o lo que necesites. Te digo el precio cerrado antes de hacerlo. Para las reservas a veces hace falta un servicio externo con cuota propia: te explico las opciones y tú eliges.</p></details>
         </div>
       </div>
     </section>
 
-    <!-- ===== CONTACTO ===== -->
+    <!-- ===== CONTACTO: formulario corto + correo ===== -->
     <section id="contacto" class="contacto">
       <h2 data-i18n="contactoTitulo">¿Hablamos?</h2>
-      <p data-i18n="contactoTexto">Escríbeme y te respondo el mismo día. Solo dime el nombre de tu negocio y qué te gustaría tener. La primera charla es gratis y sin compromiso.</p>
-      <div class="botones-contacto">
-        <!-- Botón de WhatsApp: cambia las X por tu número (sin espacios) y quita los signos de comentario
-        <a href="https://wa.me/34XXXXXXXXX?text=Hola%20Gen%C3%ADs,%20quiero%20una%20web" class="boton-blanco" target="_blank" rel="noopener"><span data-i18n="whatsapp">Escríbeme por WhatsApp</span></a>
-        -->
-        <!-- Tu correo del negocio. Si un día lo cambias, cámbialo aquí (y en "email" de los datos para Google, arriba) -->
-        <a href="mailto:genisolive.webs@gmail.com?subject=Quiero%20una%20web" class="boton-blanco" data-correo="genisolive.webs@gmail.com"><span data-i18n="escribeme">Enviar un mensaje</span></a>
-      </div>
-      <!-- El correo escrito, con botón para copiarlo. Por si el móvil o el ordenador
-           no tiene una app de correo configurada y el botón de arriba no abre nada. -->
+      <p data-i18n="contactoTexto">Déjame tu nombre y un teléfono o correo, y te contesto en menos de 24 horas. La primera charla es gratis y sin compromiso.</p>
+
+      <!-- FORMULARIO. Lo envía FormSubmit (gratis, sin cuenta) a tu correo.
+           La PRIMERA vez que alguien lo use, te llegará un correo de FormSubmit
+           para «activar» el formulario: ábrelo y pulsa el botón. Solo una vez.
+           Si cambias de correo, cámbialo en "action" (y abajo, en el correo visible). -->
+      <form class="formulario" action="https://formsubmit.co/genisolive.webs@gmail.com" method="POST" data-ajax="https://formsubmit.co/ajax/genisolive.webs@gmail.com">
+        <div class="campo">
+          <label for="f-nombre" data-i18n="formNombre">Tu nombre</label>
+          <input id="f-nombre" name="nom" type="text" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="campo">
+          <label for="f-negocio" data-i18n="formNegocio">Nombre del negocio (opcional)</label>
+          <input id="f-negocio" name="negoci" type="text" autocomplete="organization" maxlength="100">
+        </div>
+        <div class="campo">
+          <label for="f-contacto" data-i18n="formContacto">Teléfono o correo</label>
+          <input id="f-contacto" name="contacte" type="text" autocomplete="tel" required maxlength="100">
+        </div>
+        <div class="campo">
+          <label for="f-mensaje" data-i18n="formMensaje">¿Qué necesitas? (opcional)</label>
+          <textarea id="f-mensaje" name="missatge" rows="3" maxlength="1500"></textarea>
+        </div>
+        <label class="acepto">
+          <input type="checkbox" name="privacitat" value="acceptada" required>
+          <span data-i18n="formPrivacidad">He leído la <a href='/avis-legal/#es-privacidad'>política de privacidad</a> y acepto que uses estos datos para responderme.</span>
+        </label>
+        <!-- Trampa para robots: las personas no lo ven (si se rellena, FormSubmit no lo envía) -->
+        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="Nuevo mensaje desde la web">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://genisolive.github.io/es/?enviat=1#contacto">
+        <button type="submit" class="boton-blanco boton-enviar"><span data-i18n="formEnviar">Enviar</span></button>
+        <p class="formulario-estado" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- El correo escrito, con botón para copiarlo (por si alguien prefiere el correo) -->
       <p class="correo-visible">
-        <span translate="no">genisolive.webs@gmail.com</span>
+        <span data-i18n="oEscribe">También puedes escribirme a:</span>
+        <a href="mailto:genisolive.webs@gmail.com?subject=Quiero%20una%20web" data-correo="genisolive.webs@gmail.com" translate="no">genisolive.webs@gmail.com</a>
         <button type="button" class="copiar" data-copiar="genisolive.webs@gmail.com"><span class="copiar-texto" data-i18n="copiar">Copiar</span></button>
       </p>
     </section>
   </main>
 
+  <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js) -->
+  <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Hablemos</a>
+
   <footer>
     <p data-i18n="pie">© 2026 Genís Olivé Fernández · Hecho a mano (y con IA)</p>
+    <p><a href="/avis-legal/#es" class="enlace-legal" data-i18n="avisLegal">Aviso legal y privacidad</a></p>
   </footer>
 
-  <script src="/idioma.js?v=19"></script>
-  <script>
-    // Precios: en pantallas grandes, la lista de cada plan sale siempre abierta
-    const pantallaGrande = window.matchMedia("(min-width: 761px)");
-    function abrirListas() {
-      document.querySelectorAll(".incluye").forEach((d) => { d.open = pantallaGrande.matches; });
-    }
-    abrirListas();
-    pantallaGrande.addEventListener("change", abrirListas);
-  </script>
+  <script src="/idioma.js?v=20"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
+  <script src="/contacto.js?v=1"></script>
 </body>
 </html>

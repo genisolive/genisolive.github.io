@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#2a1d16">
+  <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real -->
+  <meta name="robots" content="noindex">
   <title>La Tassa Lenta · Cafè d'especialitat a Gràcia, Barcelona</title>
   <meta name="description" content="Cafè d'especialitat torrat al barri, dolços fets cada matí i brunch els diumenges a Gràcia, Barcelona. Terrassa, gossos benvinguts i reserves per WhatsApp.">
 
@@ -126,13 +128,14 @@
       <div class="carta-cap">
         <h2 class="titol" data-i18n="cartaTitol">La carta. <span class="gris">Feta cada matí.</span></h2>
         <div class="pestanyes" role="tablist" aria-label="Carta">
-          <button type="button" role="tab" id="tab-cafes" aria-controls="carta-llista" data-tab="cafes" data-i18n="tabCafes">Cafès</button>
-          <button type="button" role="tab" id="tab-menjar" aria-controls="carta-llista" data-tab="menjar" data-i18n="tabMenjar">Dolç i salat</button>
-          <button type="button" role="tab" id="tab-brunch" aria-controls="carta-llista" data-tab="brunch" data-i18n="tabBrunch">Brunch</button>
+          <button type="button" role="tab" id="tab-cafes" aria-controls="carta-panell" data-tab="cafes" data-i18n="tabCafes">Cafès</button>
+          <button type="button" role="tab" id="tab-menjar" aria-controls="carta-panell" data-tab="menjar" data-i18n="tabMenjar">Dolç i salat</button>
+          <button type="button" role="tab" id="tab-brunch" aria-controls="carta-panell" data-tab="brunch" data-i18n="tabBrunch">Brunch</button>
         </div>
       </div>
       <p class="carta-avis" id="carta-avis"></p>
-      <ul id="carta-llista" class="plats" role="tabpanel" aria-live="polite"></ul>
+      <!-- El tabpanel és la caixa; dins, la llista de plats (així els lectors de pantalla la llegeixen com a llista) -->
+      <div id="carta-panell" role="tabpanel" aria-live="polite"><ul id="carta-llista" class="plats"></ul></div>
       <p class="llegenda" data-i18n="llegenda">G gluten · L lactis · O ou · F fruits secs · V vegà. Llet d'avena o sense lactosa sense cost extra.</p>
      </div>
     </section>

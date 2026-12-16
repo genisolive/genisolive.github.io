@@ -58,7 +58,7 @@
     "alternateName": ["Genís Olivé Webs", "Genís Olivé Fernández"],
     "url": "https://genisolive.github.io/",
     "image": "https://genisolive.github.io/assets/og-image.jpg?v=2",
-    "description": "Disseny de webs senzilles i ràpides per a comerços locals: cafeteries, perruqueries, restaurants i botigues.",
+    "description": "Disseny de webs senzilles i ràpides per a bars, restaurants i comerços de Barcelona, en català, castellà i anglès.",
     "founder": { "@type": "Person", "name": "Genís Olivé Fernández" },
     "areaServed": { "@type": "City", "name": "Barcelona" },
     "serviceType": ["Disseny web", "Diseño web", "Web design"],
@@ -67,7 +67,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=18">
+  <link rel="stylesheet" href="/style.css?v=19">
 </head>
 <body>
 
@@ -83,9 +83,10 @@
       <span class="logo-nombre" translate="no"><span>Genís</span> <span>Olivé</span> <span>Fernández</span></span>
     </a>
     <nav class="menu" aria-label="Seccions">
-      <a href="#precios" data-i18n="menuPrecios">Preus</a>
       <a href="#proyectos" data-i18n="menuProyectos">Projectes</a>
-      <a href="#como-trabajo" data-i18n="menuComo">Com treballo</a>
+      <a href="#sobre-mi" data-i18n="menuSobre">Sobre mi</a>
+      <a href="#precios" data-i18n="menuPrecios">Preus</a>
+      <a href="#faq" data-i18n="menuFaq">Dubtes</a>
       <a href="#contacto" data-i18n="menuContacto">Contacte</a>
     </nav>
     <div class="acciones">
@@ -103,35 +104,83 @@
     </div>
     <!-- Menú del móvil: se despliega debajo de la cabecera, en cristal -->
     <nav id="menu-movil" class="menu-movil" aria-label="Seccions" hidden>
-      <a href="#precios" data-i18n="menuPrecios">Preus</a>
       <a href="#proyectos" data-i18n="menuProyectos">Projectes</a>
-      <a href="#como-trabajo" data-i18n="menuComo">Com treballo</a>
       <a href="#sobre-mi" data-i18n="menuSobre">Sobre mi</a>
+      <a href="#como-trabajo" data-i18n="menuComo">Com treballo</a>
+      <a href="#precios" data-i18n="menuPrecios">Preus</a>
       <a href="#faq" data-i18n="menuFaq">Dubtes</a>
       <a href="#contacto" class="boton-blanco" data-i18n="pideWeb">Demana la teva web</a>
     </nav>
   </header>
 
+  <!-- ORDEN DE LA PÁGINA (lo que más convence, primero):
+       Portada → Proyectos → Sobre mí → Cómo trabajo → Precios → Dudas → Contacto -->
   <main id="contenido">
     <!-- ===== PORTADA: la foto de la montaña de fondo ===== -->
     <section class="portada">
       <div class="contenido">
-        <p class="insignia" data-i18n="insignia">Disseny web per a comerços</p>
-        <h1 data-i18n="h1">Fes que el teu negoci<br>es vegi de lluny</h1>
-        <p class="subtitulo" data-i18n="subtitulo">Webs senzilles, ràpides i boniques per a cafeteries, perruqueries, restaurants i botigues. Que els teus clients sàpiguen on ets, quan obres i com contactar-te.</p>
-        <!-- Parece un campo de texto, pero es un enlace: lleva al contacto -->
-        <a href="#contacto" class="barra-cta">
-          <span data-i18n="barra">Tens un negoci? Explica'm què necessites</span>
-          <span class="boton-blanco" data-i18n="hablemos">Parlem-ne</span>
-        </a>
+        <p class="insignia" data-i18n="insignia">Disseny web a Barcelona</p>
+        <h1 data-i18n="h1">Webs per a bars, restaurants<br>i comerços de Barcelona</h1>
+        <p class="subtitulo" data-i18n="subtitulo"></p>
+        <!-- Dos botones de verdad (antes era una barra que parecía un campo para escribir) -->
+        <div class="botones-portada">
+          <a href="#proyectos" class="boton-cristal" data-i18n="verProyectos">Veure projectes</a>
+          <a href="#contacto" class="boton-blanco" data-i18n="hablemos">Parlem-ne</a>
+        </div>
       </div>
     </section>
 
-    <!-- ===== POR QUÉ YO: una frase grande y 4 líneas, sin tarjetas ===== -->
-    <section id="por-que" class="seccion">
+    <!-- ===== PROYECTOS: las demos de verdad, dentro de un móvil ===== -->
+    <section id="proyectos" class="seccion">
       <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="porqueTitulo">Per què jo?</h2>
-        <p class="entradilla" data-i18n="porqueEdad"></p>
+        <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projectes.</h2>
+        <p class="entradilla" data-i18n="proyectosSub"></p>
+        <!-- En el ordenador, las dos demos van una al lado de la otra -->
+        <div class="proyectos-grid">
+          <a href="/cafeteria/" class="destacado">
+            <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
+            <div class="movil" aria-hidden="true">
+              <iframe src="/cafeteria/" loading="lazy" tabindex="-1" title="La Tassa Lenta"></iframe>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
+              <h3>La Tassa Lenta</h3>
+              <p data-i18n="cafeTexto"></p>
+              <span class="ver" data-i18n="verWeb">Veure la demo →</span>
+            </div>
+          </a>
+          <a href="/restaurante/" class="destacado">
+            <div class="movil movil-restaurante" aria-hidden="true">
+              <iframe src="/restaurante/" loading="lazy" tabindex="-1" title="Fonda Ermengol"></iframe>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
+              <h3>Fonda Ermengol</h3>
+              <p data-i18n="restTexto"></p>
+              <span class="ver" data-i18n="verWeb">Veure la demo →</span>
+            </div>
+          </a>
+        </div>
+        <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
+        <p class="proximos" data-i18n="proximosTexto"></p>
+        <a href="#contacto" class="enlace-cta" data-i18n="ctaProyectos">Vull una web així →</a>
+      </div>
+    </section>
+
+    <!-- ===== SOBRE MÍ + POR QUÉ YO (juntos: tu foto y tus 4 motivos) ===== -->
+    <section id="sobre-mi" class="seccion seccion-clara">
+      <div class="contenedor">
+        <div class="sobre-mi">
+          <!-- Tu foto, en redondo. WebP (ligera) y JPG de reserva para navegadores antiguos -->
+          <picture>
+            <source srcset="/assets/genis.webp" type="image/webp">
+            <img src="/assets/genis.jpg" alt="Genís Olivé" class="foto" width="180" height="180" loading="lazy" decoding="async">
+          </picture>
+          <div>
+            <h2 class="titulo-grande" data-i18n="sobreTitulo">Hola, soc el Genís.</h2>
+            <p class="entradilla" data-i18n="sobreTexto"></p>
+          </div>
+        </div>
         <dl class="motivos">
           <div><dt data-i18n="porque1Titulo"></dt><dd data-i18n="porque1Texto"></dd></div>
           <div><dt data-i18n="porque2Titulo"></dt><dd data-i18n="porque2Texto"></dd></div>
@@ -150,121 +199,8 @@
       </div>
     </section>
 
-    <!-- ===== PRECIOS + OFERTA: cristal encima de la foto de la montaña ===== -->
-    <section id="precios" class="seccion banda-montana">
-      <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="preciosTitulo">Preus clars.</h2>
-        <p class="entradilla" data-i18n="preciosSub"></p>
-        <div class="precios">
-          <article class="precio cristal">
-            <div class="precio-cabeza">
-              <p class="precio-etiqueta" data-i18n="p1Etiqueta">Preu de llançament</p>
-              <h3 data-i18n="p1Nombre">Web Bàsica</h3>
-            </div>
-            <p class="precio-cifra">150–200 € <span data-i18n="precioUnico">pagament únic</span></p>
-            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
-            <details class="incluye">
-              <summary data-i18n="queIncluye">Què inclou</summary>
-              <ul class="lista-check" data-i18n="p1Lista"></ul>
-            </details>
-          </article>
-          <article class="precio cristal precio-destacado">
-            <div class="precio-cabeza">
-              <p class="precio-etiqueta" data-i18n="p2Etiqueta">La més completa</p>
-              <h3 data-i18n="p2Nombre">Web Completa</h3>
-            </div>
-            <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">pagament únic</span></p>
-            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
-            <details class="incluye">
-              <summary data-i18n="queIncluye">Què inclou</summary>
-              <ul class="lista-check" data-i18n="p2Lista"></ul>
-            </details>
-          </article>
-          <article class="precio cristal">
-            <div class="precio-cabeza">
-              <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
-              <h3 data-i18n="p3Nombre">Manteniment</h3>
-            </div>
-            <p class="precio-cifra">10 € <span data-i18n="p3Unidad">al mes</span></p>
-            <!-- En el ordenador sale siempre abierto; en el móvil se abre al tocarlo -->
-            <details class="incluye">
-              <summary data-i18n="queIncluye">Què inclou</summary>
-              <ul class="lista-check" data-i18n="p3Lista"></ul>
-            </details>
-          </article>
-        </div>
-        <p class="nota" data-i18n="preciosNota"></p>
-
-        <!-- OFERTA DE LANZAMIENTO (cristal oscuro, como la barra de la portada).
-             Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
-             Cuando tengas reseñas, borra este bloque y quita "hidden" de la sección de reseñas. -->
-        <div id="oferta" class="oferta">
-          <div>
-            <h3 data-i18n="ofertaTitulo">Oferta per als meus 3 primers clients</h3>
-            <p data-i18n="ofertaTexto"></p>
-          </div>
-          <div class="oferta-accion">
-            <p class="plazas" data-i18n="ofertaPlazas"></p>
-            <a href="#contacto" class="boton-blanco" data-i18n="ofertaBoton">Vull una plaça</a>
-          </div>
-        </div>
-
-        <details class="no-incluido">
-          <summary data-i18n="noIncluidoTitulo">Què no hi està inclòs</summary>
-          <ul data-i18n="noIncluidoLista"></ul>
-        </details>
-      </div>
-    </section>
-
-    <!-- ===== PROYECTOS: la cafetería de verdad, dentro de un móvil ===== -->
-    <section id="proyectos" class="seccion">
-      <div class="contenedor">
-        <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projectes.</h2>
-        <a href="/cafeteria/" class="destacado">
-          <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
-          <div class="movil" aria-hidden="true">
-            <iframe src="/cafeteria/" loading="lazy" tabindex="-1" title="La Tassa Lenta"></iframe>
-          </div>
-          <div class="destacado-texto">
-            <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
-            <h3>La Tassa Lenta</h3>
-            <p data-i18n="cafeTexto"></p>
-            <span class="ver" data-i18n="verWeb">Veure la demo →</span>
-          </div>
-        </a>
-        <!-- El restaurante: también la web real dentro de un móvil -->
-        <a href="/restaurante/" class="destacado destacado-segundo">
-          <div class="movil movil-restaurante" aria-hidden="true">
-            <iframe src="/restaurante/" loading="lazy" tabindex="-1" title="Fonda Ermengol"></iframe>
-          </div>
-          <div class="destacado-texto">
-            <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
-            <h3>Fonda Ermengol</h3>
-            <p data-i18n="restTexto"></p>
-            <span class="ver" data-i18n="verWeb">Veure la demo →</span>
-          </div>
-        </a>
-        <!-- Tempo: captura dentro de un portátil -->
-        <a href="https://tempo-noviembre-genis.oliphelps.chatgpt.site/" class="destacado destacado-tempo" target="_blank" rel="noopener">
-          <div class="portatil" aria-hidden="true">
-            <div class="portatil-pantalla"></div>
-            <div class="portatil-base"></div>
-          </div>
-          <div class="destacado-texto">
-            <span class="etiqueta-muestra" data-i18n="tempoEtiqueta">App web</span>
-            <h3>Tempo</h3>
-            <p data-i18n="tempoTexto"></p>
-            <span class="ver" data-i18n="verApp">Veure l'app ↗</span>
-          </div>
-        </a>
-        <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
-        <p class="proximos" data-i18n="proximosTexto"></p>
-        <a href="#contacto" class="enlace-cta" data-i18n="ctaProyectos">Vull una web així →</a>
-      </div>
-    </section>
-
     <!-- ===== CÓMO TRABAJO: un camino que sube la montaña ===== -->
-    <section id="como-trabajo" class="seccion seccion-clara">
+    <section id="como-trabajo" class="seccion">
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="comoTitulo">De la primera xerrada a la web publicada.</h2>
         <div class="camino">
@@ -296,7 +232,6 @@
             <div class="flujo-fila" data-i18n="f9"></div>
             <div class="flujo-fila" data-i18n="f10"></div>
           </div>
-          <p data-i18n="flujoInfo"></p>
           <p data-i18n="flujoHerramientas"></p>
         </details>
 
@@ -311,6 +246,62 @@
           </ul>
         </div>
         <a href="#contacto" class="enlace-cta" data-i18n="ctaComo">Comencem? La primera xerrada és gratis →</a>
+      </div>
+    </section>
+
+    <!-- ===== PRECIOS + OFERTA: cristal encima de la foto de la montaña ===== -->
+    <section id="precios" class="seccion banda-montana">
+      <div class="contenedor">
+        <h2 class="titulo-grande" data-i18n="preciosTitulo">Preus clars.</h2>
+        <p class="entradilla" data-i18n="preciosSub"></p>
+        <!-- La lista de cada plan sale siempre a la vista (también en el móvil):
+             es lo que diferencia un plan de otro -->
+        <div class="precios">
+          <article class="precio cristal">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p1Etiqueta">Per començar</p>
+              <h3 data-i18n="p1Nombre">Web Bàsica</h3>
+            </div>
+            <p class="precio-cifra">200 € <span data-i18n="precioUnico">pagament únic</span></p>
+            <ul class="lista-check incluye" data-i18n="p1Lista"></ul>
+          </article>
+          <article class="precio cristal precio-destacado">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p2Etiqueta">La més completa</p>
+              <h3 data-i18n="p2Nombre">Web Completa</h3>
+            </div>
+            <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">pagament únic</span></p>
+            <ul class="lista-check incluye" data-i18n="p2Lista"></ul>
+          </article>
+          <article class="precio cristal">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
+              <h3 data-i18n="p3Nombre">Manteniment</h3>
+            </div>
+            <p class="precio-cifra">10 € <span data-i18n="p3Unidad">al mes</span></p>
+            <ul class="lista-check incluye" data-i18n="p3Lista"></ul>
+          </article>
+        </div>
+        <p class="nota" data-i18n="preciosNota"></p>
+
+        <!-- OFERTA DE LANZAMIENTO (cristal oscuro).
+             Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
+             Cuando tengas reseñas, borra este bloque y quita "hidden" de la sección de reseñas. -->
+        <div id="oferta" class="oferta">
+          <div>
+            <h3 data-i18n="ofertaTitulo">Oferta per als meus 3 primers clients</h3>
+            <p data-i18n="ofertaTexto"></p>
+          </div>
+          <div class="oferta-accion">
+            <p class="plazas" data-i18n="ofertaPlazas"></p>
+            <a href="#contacto" class="boton-blanco" data-i18n="ofertaBoton">Vull una plaça</a>
+          </div>
+        </div>
+
+        <details class="no-incluido">
+          <summary data-i18n="noIncluidoTitulo">Què no hi està inclòs</summary>
+          <ul data-i18n="noIncluidoLista"></ul>
+        </details>
       </div>
     </section>
 
@@ -332,84 +323,83 @@
       </div>
     </section>
 
-    <!-- ===== SOBRE MÍ ===== -->
-    <section id="sobre-mi" class="seccion seccion-clara">
-      <div class="contenedor sobre-mi">
-        <!-- Tu foto, en redondo. WebP (ligera) y JPG de reserva para navegadores antiguos -->
-        <picture>
-          <source srcset="/assets/genis.webp" type="image/webp">
-          <img src="/assets/genis.jpg" alt="Genís Olivé" class="foto" width="180" height="180" loading="lazy" decoding="async">
-        </picture>
-        <div>
-          <h2 class="titulo-grande" data-i18n="sobreTitulo">Hola, soc el Genís.</h2>
-          <p class="entradilla" data-i18n="sobreTexto"></p>
-        </div>
-      </div>
-    </section>
-
     <!-- ===== PREGUNTAS FRECUENTES: título a la izquierda, preguntas a la derecha ===== -->
-    <section id="faq" class="seccion">
+    <section id="faq" class="seccion seccion-clara">
       <div class="contenedor faq-columnas">
         <h2 class="titulo-grande faq-titulo" data-i18n="faqTitulo">Dubtes?</h2>
         <div class="faq">
-          <!-- Orden: primero las dudas que hacen decidir (precio, tiempo, riesgo), al final las técnicas -->
-          <details><summary data-i18n="q15"></summary><p data-i18n="r15"></p></details>
-          <details><summary data-i18n="q7"></summary><p data-i18n="r7"></p></details>
-          <details><summary data-i18n="q3"></summary><p data-i18n="r3"></p></details>
           <details><summary data-i18n="q1"></summary><p data-i18n="r1"></p></details>
-          <details><summary data-i18n="q14"></summary><p data-i18n="r14"></p></details>
-          <details><summary data-i18n="q6"></summary><p data-i18n="r6"></p></details>
-          <details><summary data-i18n="q16"></summary><p data-i18n="r16"></p></details>
-          <details><summary data-i18n="q8"></summary><p data-i18n="r8"></p></details>
-          <details><summary data-i18n="q9"></summary><p data-i18n="r9"></p></details>
-          <details><summary data-i18n="q5"></summary><p data-i18n="r5"></p></details>
-          <details><summary data-i18n="q4"></summary><p data-i18n="r4"></p></details>
-          <details><summary data-i18n="q10"></summary><p data-i18n="r10"></p></details>
-          <details><summary data-i18n="q12"></summary><p data-i18n="r12"></p></details>
           <details><summary data-i18n="q2"></summary><p data-i18n="r2"></p></details>
-          <details><summary data-i18n="q11"></summary><p data-i18n="r11"></p></details>
-          <details><summary data-i18n="q13"></summary><p data-i18n="r13"></p></details>
+          <details><summary data-i18n="q3"></summary><p data-i18n="r3"></p></details>
+          <details><summary data-i18n="q4"></summary><p data-i18n="r4"></p></details>
+          <details><summary data-i18n="q5"></summary><p data-i18n="r5"></p></details>
+          <details><summary data-i18n="q6"></summary><p data-i18n="r6"></p></details>
         </div>
       </div>
     </section>
 
-    <!-- ===== CONTACTO ===== -->
+    <!-- ===== CONTACTO: formulario corto + correo ===== -->
     <section id="contacto" class="contacto">
       <h2 data-i18n="contactoTitulo">Parlem?</h2>
-      <p data-i18n="contactoTexto">Escriu-me i et responc el mateix dia. La primera xerrada és gratis i sense compromís.</p>
-      <div class="botones-contacto">
-        <!-- Botón de WhatsApp: cambia las X por tu número (sin espacios) y quita los signos de comentario
-        <a href="https://wa.me/34XXXXXXXXX?text=Hola%20Gen%C3%ADs,%20quiero%20una%20web" class="boton-blanco" target="_blank" rel="noopener"><span data-i18n="whatsapp">Escriu-me per WhatsApp</span></a>
-        -->
-        <!-- Tu correo del negocio. Si un día lo cambias, cámbialo aquí (y en "email" de los datos para Google, arriba) -->
-        <a href="mailto:genisolive.webs@gmail.com?subject={{asunto}}" class="boton-blanco" data-correo="genisolive.webs@gmail.com"><span data-i18n="escribeme">Envia'm un missatge</span></a>
-      </div>
-      <!-- El correo escrito, con botón para copiarlo. Por si el móvil o el ordenador
-           no tiene una app de correo configurada y el botón de arriba no abre nada. -->
+      <p data-i18n="contactoTexto"></p>
+
+      <!-- FORMULARIO. Lo envía FormSubmit (gratis, sin cuenta) a tu correo.
+           La PRIMERA vez que alguien lo use, te llegará un correo de FormSubmit
+           para «activar» el formulario: ábrelo y pulsa el botón. Solo una vez.
+           Si cambias de correo, cámbialo en "action" (y abajo, en el correo visible). -->
+      <form class="formulario" action="https://formsubmit.co/genisolive.webs@gmail.com" method="POST" data-ajax="https://formsubmit.co/ajax/genisolive.webs@gmail.com">
+        <div class="campo">
+          <label for="f-nombre" data-i18n="formNombre">El teu nom</label>
+          <input id="f-nombre" name="nom" type="text" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="campo">
+          <label for="f-negocio" data-i18n="formNegocio">Nom del negoci</label>
+          <input id="f-negocio" name="negoci" type="text" autocomplete="organization" maxlength="100">
+        </div>
+        <div class="campo">
+          <label for="f-contacto" data-i18n="formContacto">Telèfon o correu</label>
+          <input id="f-contacto" name="contacte" type="text" autocomplete="tel" required maxlength="100">
+        </div>
+        <div class="campo">
+          <label for="f-mensaje" data-i18n="formMensaje">Què necessites?</label>
+          <textarea id="f-mensaje" name="missatge" rows="3" maxlength="1500"></textarea>
+        </div>
+        <label class="acepto">
+          <input type="checkbox" name="privacitat" value="acceptada" required>
+          <span data-i18n="formPrivacidad"></span>
+        </label>
+        <!-- Trampa para robots: las personas no lo ven (si se rellena, FormSubmit no lo envía) -->
+        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <input type="hidden" name="_subject" value="{{asuntoFormulario}}">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="{{url}}?enviat=1#contacto">
+        <button type="submit" class="boton-blanco boton-enviar"><span data-i18n="formEnviar">Envia</span></button>
+        <p class="formulario-estado" role="status" aria-live="polite"></p>
+      </form>
+
+      <!-- El correo escrito, con botón para copiarlo (por si alguien prefiere el correo) -->
       <p class="correo-visible">
-        <span translate="no">genisolive.webs@gmail.com</span>
+        <span data-i18n="oEscribe">També em pots escriure a:</span>
+        <a href="mailto:genisolive.webs@gmail.com?subject={{asunto}}" data-correo="genisolive.webs@gmail.com" translate="no">genisolive.webs@gmail.com</a>
         <button type="button" class="copiar" data-copiar="genisolive.webs@gmail.com"><span class="copiar-texto" data-i18n="copiar">Copia</span></button>
       </p>
     </section>
   </main>
 
+  <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js) -->
+  <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Parlem</a>
+
   <footer>
     <p data-i18n="pie">© 2026 Genís Olivé Fernández · Fet a mà (i amb IA)</p>
+    <p><a href="/avis-legal/" class="enlace-legal" data-i18n="avisLegal">Avís legal i privacitat</a></p>
   </footer>
 
-  <script src="/idioma.js?v=19"></script>
-  <script>
-    // Precios: en pantallas grandes, la lista de cada plan sale siempre abierta
-    const pantallaGrande = window.matchMedia("(min-width: 761px)");
-    function abrirListas() {
-      document.querySelectorAll(".incluye").forEach((d) => { d.open = pantallaGrande.matches; });
-    }
-    abrirListas();
-    pantallaGrande.addEventListener("change", abrirListas);
-  </script>
+  <script src="/idioma.js?v=20"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
+  <script src="/contacto.js?v=1"></script>
 </body>
 </html>

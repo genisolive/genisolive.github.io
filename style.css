@@ -296,7 +296,7 @@ a { color: inherit; text-decoration: none; }
 .contenido {
   position: relative;
   z-index: 1;
-  max-width: 900px;
+  max-width: 1040px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -327,9 +327,10 @@ a { color: inherit; text-decoration: none; }
 }
 
 h1 {
-  font-size: clamp(2.2rem, 5.2vw, 4.6rem);
+  font-size: clamp(2.1rem, 5vw, 4.3rem);
   font-weight: 500;
-  line-height: 1.02;
+  line-height: 1.04;
+  padding-bottom: 0.1em;   /* que no se corte la cola de la «ç» (el degradado solo pinta dentro de la caja) */
   letter-spacing: -0.035em;
   /* Degradado en el texto: de casi negro a verde oscuro */
   background: linear-gradient(180deg, #121a15 30%, #2f4a35 100%);
@@ -346,27 +347,32 @@ h1 {
   font-weight: 500;
 }
 
-/* Barra tipo "campo de email" con botón a la derecha */
-.barra-cta {
+/* Dos botones en la portada: «Veure projectes» (cristal) y «Parlem-ne» (blanco) */
+.botones-portada {
   margin-top: 30px;
-  width: min(520px, 100%);
   display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.botones-portada a { padding: 13px 24px; font-size: 0.95rem; }
+.boton-cristal {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 6px 6px 6px 20px;
   border-radius: 999px;
-  background: rgba(20,32,25,0.45);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  background: rgba(20,32,25,0.55);
   border: 1px solid rgba(255,255,255,0.4);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  color: rgba(255,255,255,0.92);
-  font-size: 0.92rem;
-  text-align: left;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, transform 160ms var(--suave-out);
 }
+.boton-cristal:active { transform: scale(0.97); }
 @media (hover: hover) and (pointer: fine) {
-  .barra-cta:hover { background: rgba(20,32,25,0.58); }
+  .boton-cristal:hover { background: rgba(20,32,25,0.7); }
 }
 
 /* Entrada suave del texto al cargar la página */
@@ -406,13 +412,14 @@ h2 {
   background-clip: text;
   color: transparent;
 }
-.titulo-grande .gris { color: #97a39a; -webkit-text-fill-color: #97a39a; }
+/* Gris prou fosc per llegir-se bé (contrast > 3:1 sobre blanc i sobre la boira) */
+.titulo-grande .gris { color: #6f7c72; -webkit-text-fill-color: #6f7c72; }
 .entradilla { margin-top: 18px; max-width: 56ch; color: var(--suave); font-size: 1.08rem; }
 
 /* =========================================================
    4b. POR QUÉ YO: 4 líneas sin cajas
    ========================================================= */
-#por-que { padding-top: clamp(24px, 4vw, 48px); padding-bottom: 24px; }   /* pegada a la niebla de la portada */
+#proyectos { padding-top: clamp(24px, 4vw, 48px); }   /* pegada a la niebla de la portada */
 .motivos {
   margin-top: 48px;
   display: grid;
@@ -502,12 +509,6 @@ h2 {
 .lista-check li { position: relative; padding-left: 22px; color: #415047; }
 .lista-check li::before { content: "✓"; position: absolute; left: 0; color: var(--verde); font-weight: 600; }
 
-.incluye summary { font-size: 0.9rem; font-weight: 500; color: var(--verde); justify-content: flex-start; }
-.incluye ul { margin-top: 12px; }
-@media (min-width: 761px) {
-  .incluye summary { display: none; }
-  .incluye ul { margin-top: 0; }
-}
 
 .nota { margin-top: 20px; color: #415047; font-size: 0.95rem; max-width: 70ch; }
 
@@ -540,13 +541,22 @@ h2 {
 /* =========================================================
    4d. PROYECTOS: la cafetería dentro de un móvil
    ========================================================= */
-.destacado {
+/* En el ordenador, las dos demos una al lado de la otra (antes cada tarjeta
+   ocupaba todo el ancho y la mitad derecha quedaba vacía) */
+.proyectos-grid {
   margin-top: 44px;
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: clamp(28px, 6vw, 80px);
-  padding: clamp(28px, 4vw, 48px);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.destacado {
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  gap: 32px;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 3vw, 40px);
   border-radius: 32px;
   background: #fff;
 }
@@ -584,12 +594,12 @@ h2 {
   pointer-events: none;   /* el clic lo recibe el enlace, no la web de dentro */
 }
 .destacado h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -0.02em; }
-.destacado p { margin: 10px 0 22px; color: var(--suave); max-width: 42ch; font-size: 1.05rem; }
+.destacado p { margin: 10px auto 22px; color: var(--suave); max-width: 42ch; font-size: 1.05rem; }
 .etiqueta-muestra {
   display: inline-block;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--verde);
+  color: #336823;            /* un poco más oscuro que --verde: se lee mejor sobre el verde claro */
   background: #e4efe0;
   padding: 3px 10px;
   border-radius: 999px;
@@ -597,29 +607,12 @@ h2 {
 }
 .ver { font-weight: 600; font-size: 0.95rem; color: var(--verde); }
 
-/* Tempo: la captura dentro de un portátil */
-.destacado-tempo, .destacado-segundo { margin-top: 14px; }
 .movil-restaurante { background: #f7f3ec; }
-.portatil { width: 300px; }
-.portatil-pantalla {
-  aspect-ratio: 16 / 10;
-  border-radius: 12px 12px 0 0;
-  border: 6px solid #18201b;
-  border-bottom-width: 10px;
-  background: #f3f0ea url("assets/tempo.jpg") left top / cover;
-}
-.portatil-base {
-  height: 10px;
-  margin: 0 -18px;
-  border-radius: 0 0 12px 12px;
-  background: linear-gradient(#c9cfc9, #9aa39c);
-}
 .proximos { margin-top: 18px; color: var(--suave); font-size: 0.95rem; }
 
 @media (hover: hover) and (pointer: fine) {
-  .destacado .movil, .destacado .portatil { transition: transform 400ms var(--suave-out); }
+  .destacado .movil { transition: transform 400ms var(--suave-out); }
   .destacado:hover .movil { transform: translateY(-6px) rotate(-1deg); }
-  .destacado:hover .portatil { transform: translateY(-4px); }
 }
 
 /* =========================================================
@@ -718,6 +711,7 @@ details[open] summary::after { transform: rotate(45deg); }
 
 /* Sobre mí */
 .sobre-mi { display: flex; align-items: center; gap: clamp(24px, 5vw, 56px); }
+#sobre-mi .motivos { margin-top: 40px; }
 .foto {
   width: 180px; height: 180px;
   border-radius: 50%;
@@ -753,8 +747,7 @@ details[open] summary::after { transform: rotate(45deg); }
 
 /* ----- Tablet ----- */
 @media (max-width: 900px) {
-  .destacado { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-  .destacado p { margin-left: auto; margin-right: auto; }
+  .proyectos-grid { grid-template-columns: 1fr; }
   .faq-columnas { grid-template-columns: 1fr; }
   .faq-titulo { position: static; }
 }
@@ -769,9 +762,9 @@ details[open] summary::after { transform: rotate(45deg); }
   .logo-icono::before { width: 18px; height: 18px; top: -9px; left: 7px; }
 
   /* Que al abrir la web no asome el título de la sección siguiente */
-  #por-que { padding-top: 72px; }
+  #proyectos { padding-top: 72px; }
 
-  /* Precios: los 3 planes compactos y a la vista; la lista se abre al tocar */
+  /* Precios: los 3 planes compactos; la lista de cada uno, siempre a la vista */
   .precios { margin-top: 28px; gap: 10px; }
   .precio {
     display: grid;
@@ -785,7 +778,7 @@ details[open] summary::after { transform: rotate(45deg); }
   .precio h3 { font-size: 1.1rem; margin-top: 2px; }
   .precio-cifra { margin: 0; font-size: 1.45rem; text-align: right; }
   .precio-cifra span { font-size: 0.75rem; }
-  .incluye { grid-column: 1 / -1; margin-top: 6px; }
+  .incluye { grid-column: 1 / -1; margin-top: 12px; gap: 6px; font-size: 0.95rem; }
 
   .motivos, .garantia ul { grid-template-columns: 1fr; }
   .cifras { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
@@ -798,7 +791,6 @@ details[open] summary::after { transform: rotate(45deg); }
 
   .flujo-cabecera { display: none; }
   .flujo-fila { grid-template-columns: 1fr; gap: 2px; }
-  .portatil { width: 240px; }
   .sobre-mi { flex-direction: column; align-items: flex-start; }
   .foto { width: 120px; height: 120px; }
   .foto-vacia { font-size: 2.8rem; }
@@ -868,12 +860,90 @@ details[open] summary::after { transform: rotate(45deg); }
 }
 @keyframes copiar-texto { from { opacity: 0; transform: translateY(3px); } }
 
+/* ===== Formulario de contacto (sobre la foto oscura) ===== */
+.formulario {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+.campo { display: grid; gap: 6px; }
+.campo label { font-size: 0.88rem; font-weight: 500; }
+.formulario input[type="text"], .formulario textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 1rem;           /* 16 px: así el iPhone no hace zoom al tocar el campo */
+  color: #fff;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.formulario textarea { resize: vertical; min-height: 90px; }
+.formulario input:focus-visible, .formulario textarea:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+  background: rgba(255,255,255,0.16);
+}
+.acepto {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.acepto input { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; accent-color: #fff; }
+.acepto a, .correo-visible a { text-decoration: underline; text-underline-offset: 3px; }
+/* Campo trampa para robots: fuera de la pantalla */
+.trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.boton-enviar {
+  justify-self: start;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  padding: 13px 30px;
+  cursor: pointer;
+}
+.boton-enviar:disabled { opacity: 0.7; cursor: wait; }
+.contacto .formulario-estado { margin: 0; max-width: none; font-weight: 500; opacity: 1; }
+.formulario-estado:empty { display: none; }
+.formulario-estado[data-tipo="ok"] { color: #c8f0b8; }
+.formulario-estado[data-tipo="error"] { color: #ffd2c2; }
+.contacto .correo-visible { margin-top: 32px; }
+
+/* ===== Botón fijo «Parlem» (solo en el móvil) ===== */
+.boton-fijo { display: none; }
+@media (max-width: 760px) {
+  .boton-fijo {
+    display: block;
+    position: fixed;
+    z-index: 20;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom));
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: #1c2420;
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(20,32,25,0.3);
+    /* Escondido hasta que contacto.js le pone la clase "visible" */
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 300ms var(--suave-out);
+  }
+  .boton-fijo.visible { opacity: 1; transform: none; pointer-events: auto; }
+}
+
 footer {
   text-align: center;
   padding: 32px 24px 40px;
   font-size: 0.85rem;
   color: var(--suave);
 }
+footer p + p { margin-top: 6px; }
+.enlace-legal { text-decoration: underline; text-underline-offset: 3px; }
 
 /* =========================================================
    6. MÓVIL
@@ -890,7 +960,6 @@ footer {
   .contenido::before { inset: 4% -10%; background: radial-gradient(closest-side, rgba(244,247,242,0.72) 30%, rgba(244,247,242,0)); }
 
   .contenido { padding: 100px 18px 60px; }
-  .barra-cta { flex-direction: column; border-radius: 26px; padding: 14px; text-align: center; }
 }
 
 /* =========================================================
@@ -899,7 +968,7 @@ footer {
    "cristal" (backdrop-filter), el móvil tiene que volver a desenfocar el fondo
    en cada fotograma y la animación da tirones. En el móvil cambiamos el cristal
    de las tarjetas por un fondo casi igual pero sin desenfoque.
-   (El menú, los idiomas y la barra de la portada no se mueven: mantienen el cristal.)
+   (El menú, los idiomas y los botones de la portada no se mueven: mantienen el cristal.)
    ========================================================= */
 @media (max-width: 760px) {
   .cristal {
@@ -932,6 +1001,3 @@ footer {
     background: rgba(20,32,25,0.82);
   }
 }
-
-/* Para que «7–10 dies» no se parta entre dos líneas */
-.sin-corte { white-space: nowrap; }
