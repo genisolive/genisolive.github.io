@@ -264,6 +264,7 @@ h1, h2, h3, .monograma, .peu-nom {
 .horari td:first-child { font-family: var(--titols); font-size: 1.2rem; }
 .horari td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .horari tr.avui td { color: var(--vi); }
+.franja { white-space: nowrap; }
 .mapa { width: 100%; height: 460px; border: 0; background: #e8dfd2; filter: grayscale(0.6) sepia(0.2); }
 
 /* ============ 11. PEU ============ */
@@ -297,13 +298,23 @@ h1, h2, h3, .monograma, .peu-nom {
 
 @media (max-width: 640px) {
   .enllac-reserva { display: none; }
-  .portada-foto { height: 440px; margin-top: -14px; }
-  .estat { top: auto; bottom: 22px; left: 14px; padding: 8px 14px; background: rgba(255,253,249,0.9); }
-  .estat b { font-size: 1.35rem; }
-  .segell { width: 88px; height: 88px; top: auto; bottom: 20px; right: 12px; }
-  .segell { border-radius: 50%; background: rgba(44,38,32,0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-  .segell text { fill: #fff; }
-  .segell::after { background: #fff; }
+  /* Portada del mòbil: tot cap a la primera pantalla, sense res tapat.
+     Sota la foto, "Avui obert" a l'esquerra i el segell a la dreta. */
+  .portada {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    min-height: calc(100svh - 52px - env(safe-area-inset-bottom));
+    padding-bottom: 20px;
+    align-content: start;
+  }
+  .portada .sobre, .portada h1, .portada-foto { grid-column: 1 / -1; }
+  .portada h1 { font-size: clamp(2.6rem, 14.5vw, 4.4rem); letter-spacing: 0.02em; }
+  .portada-foto { width: 82%; height: clamp(190px, 40svh, 400px); margin-top: -12px; }
+  .estat { position: static; margin-top: 18px; }
+  .estat b { font-size: 1.4rem; }
+  .segell { position: relative; top: auto; right: auto; width: 84px; height: 84px; margin-top: 14px; }
+  .idiomes button { padding: 10px 6px; }
   .parell { grid-template-columns: 1fr; }
   .targeta-foto { height: 270px; }
   .menus { grid-template-columns: 1fr; }
@@ -330,11 +341,17 @@ h1, h2, h3, .monograma, .peu-nom {
     text-decoration: none;
     font-family: var(--titols);
     font-weight: 600;
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
+    font-size: clamp(0.62rem, 2.8vw, 0.72rem);
+    letter-spacing: clamp(0.04em, 1vw, 0.16em);
     text-transform: uppercase;
   }
   .barra-mobil a + a { border-left: 1px solid var(--linia); }
   .barra-mobil .barra-reserva { background: var(--tinta); color: var(--marfil); }
   .peu { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+}
+
+/* Mòbils baixets (iPhone SE): foto i segell més petits perquè tot hi càpiga */
+@media (max-width: 640px) and (max-height: 620px) {
+  .portada-foto { height: 32svh; }
+  .segell { width: 72px; height: 72px; }
 }

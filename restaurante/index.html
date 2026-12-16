@@ -80,7 +80,7 @@
       <p class="estat" aria-live="polite"><b id="estat-titol">&nbsp;</b><span id="estat-hores"></span></p>
       <!-- Segell rodó que gira a poc a poc -->
       <div class="segell" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><defs><path id="cercle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cercle">SANT GERVASI · BARCELONA · DES DE 1962 ·</textPath></text></svg>
+        <svg viewBox="0 0 100 100"><defs><path id="cercle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cercle" textLength="236" lengthAdjust="spacing">SANT GERVASI · BARCELONA · DES DE 1962 ·</textPath></text></svg>
       </div>
     </section>
 
@@ -159,7 +159,7 @@
         <label><span data-i18n="fHora">Hora</span><select id="r-hora" required></select></label>
         <label><span data-i18n="fPersones">Persones</span><select id="r-persones"></select></label>
         <label><span data-i18n="fNom">Nom</span><input type="text" id="r-nom" autocomplete="name" required></label>
-        <label class="ample"><span data-i18n="fNota">Alguna cosa més? (opcional)</span><input type="text" id="r-nota" data-i18n-placeholder="fNotaEx" placeholder="Al·lèrgies, una celebració, una cadira per a nadó..."></label>
+        <label class="ample"><span data-i18n="fNota">Alguna cosa més? (opcional)</span><input type="text" id="r-nota" data-i18n-placeholder="fNotaEx" placeholder="Al·lèrgies, una celebració..."></label>
         <p class="error" id="r-error" role="alert"></p>
         <button type="submit" class="boto boto-ple ample" data-i18n="fEnviar">Enviar per WhatsApp</button>
       </form>
@@ -173,7 +173,7 @@
         <p data-i18n="adreca">A quatre minuts del Mercat de Galvany<br>i de l'estació de FGC Muntaner.</p>
         <table class="horari">
           <tr data-dies="1"><td data-i18n="dl">Dilluns</td><td data-i18n="tancat">Tancat</td></tr>
-          <tr data-dies="2,3,4,5,6"><td data-i18n="dtDs">Dimarts a dissabte</td><td>13–16 h · 20–23 h</td></tr>
+          <tr data-dies="2,3,4,5,6"><td data-i18n="dtDs">Dimarts a dissabte</td><td><span class="franja">13–16 h</span> · <span class="franja">20–23 h</span></td></tr>
           <tr data-dies="0"><td data-i18n="dg">Diumenge</td><td>13–16 h</td></tr>
         </table>
         <a class="boto" href="https://www.google.com/maps/search/?api=1&query=Sant+Gervasi%2C+Barcelona" target="_blank" rel="noopener" data-i18n="obrirMaps">Com arribar-hi</a>
