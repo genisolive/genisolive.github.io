@@ -64,7 +64,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=21">
+  <link rel="stylesheet" href="/style.css?v=22">
 </head>
 <body class="en-portada">
 
@@ -342,10 +342,19 @@
           <label for="f-negocio" data-i18n="formNegocio">Nom del negoci (opcional)</label>
           <input id="f-negocio" name="negoci" type="text" autocomplete="organization" maxlength="100">
         </div>
-        <div class="campo">
-          <label for="f-contacto" data-i18n="formContacto">Telèfon o correu</label>
-          <input id="f-contacto" name="contacte" type="text" autocomplete="tel" required maxlength="100">
+        <!-- Telèfon i correu separats: amb el correu, en prémer «Respondre» al teu Gmail
+             la resposta li arriba a la persona. Cal omplir com a mínim un dels dos (ho mira contacto.js). -->
+        <div class="campos-dobles">
+          <div class="campo">
+            <label for="f-telefono" data-i18n="formTelefono">Telèfon</label>
+            <input id="f-telefono" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
+          </div>
+          <div class="campo">
+            <label for="f-correo" data-i18n="formCorreo">Correu</label>
+            <input id="f-correo" name="email" type="email" autocomplete="email" maxlength="100">
+          </div>
         </div>
+        <p class="ayuda-campos" data-i18n="formUnoDeLos">Deixa'm almenys un telèfon o un correu per poder respondre't.</p>
         <div class="campo">
           <label for="f-mensaje" data-i18n="formMensaje">Què necessites? (opcional)</label>
           <textarea id="f-mensaje" name="missatge" rows="3" maxlength="1500"></textarea>
@@ -381,11 +390,11 @@
     <p><a href="/avis-legal/" class="enlace-legal" data-i18n="avisLegal">Avís legal i privacitat</a></p>
   </footer>
 
-  <script src="/idioma.js?v=22"></script>
+  <script src="/idioma.js?v=23"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
-  <script src="/contacto.js?v=2"></script>
+  <script src="/contacto.js?v=3"></script>
 </body>
 </html>

@@ -558,6 +558,10 @@ h2 {
   border: 0;
   transform: scale(0.626);
   transform-origin: 0 0;
+  /* Retall arrodonit a la mateixa forma que la pantalla del mòbil (38 px ÷ 0,626).
+     Al Chrome d'Android, l'iframe escalat no respectava el border-radius del marc
+     i les cantonades de baix sortien fora. */
+  clip-path: inset(0 round 61px);
   pointer-events: none;   /* el clic lo recibe el enlace, no la web de dentro */
 }
 .destacado h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -0.02em; }
@@ -835,6 +839,16 @@ details[open] summary::after { transform: rotate(45deg); }
   text-align: left;
 }
 .campo { display: grid; gap: 6px; }
+.campos-dobles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 420px) { .campos-dobles { grid-template-columns: 1fr; } }
+.formulario input[type="tel"], .formulario input[type="email"] {
+  width: 100%; font: inherit; font-size: 1rem; color: #fff;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.contacto .ayuda-campos { margin: -6px 0 0; max-width: none; font-size: 0.82rem; opacity: 0.8; }
 .campo label { font-size: 0.88rem; font-weight: 500; }
 .formulario input[type="text"], .formulario textarea {
   width: 100%;
