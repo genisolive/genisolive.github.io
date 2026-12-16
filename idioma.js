@@ -23,7 +23,7 @@ const textos = {
     pideWeb: "Demana la teva web",
     // --- Portada ---
     insignia: "Disseny web a Barcelona",
-    h1: "Webs per a bars, restaurants<br>i comerços de Barcelona",
+    h1: "Webs professionals<br>per al teu negoci",
     subtitulo: "Fetes per un veí del barri, en català, castellà i anglès. Perquè els teus clients sàpiguen on ets, quan obres i com trucar-te.",
     verProyectos: "Veure projectes",
     hablemos: "Parlem-ne",
@@ -147,7 +147,7 @@ const textos = {
     pideWeb: "Pide tu web",
     // --- Portada ---
     insignia: "Diseño web en Barcelona",
-    h1: "Webs para bares, restaurantes<br>y comercios de Barcelona",
+    h1: "Webs profesionales<br>para tu negocio",
     subtitulo: "Hechas por un vecino del barrio, en catalán, castellano e inglés. Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.",
     verProyectos: "Ver proyectos",
     hablemos: "Hablemos",
@@ -271,7 +271,7 @@ const textos = {
     pideWeb: "Get your website",
     // --- Hero ---
     insignia: "Web design in Barcelona",
-    h1: "Websites for Barcelona's<br>bars, restaurants and shops",
+    h1: "Professional websites<br>for your business",
     subtitulo: "Made by a local, in Catalan, Spanish and English. So your customers know where you are, when you're open and how to call you.",
     verProyectos: "See my work",
     hablemos: "Let's talk",
