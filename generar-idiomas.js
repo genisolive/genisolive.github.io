@@ -59,8 +59,8 @@ for (const [idioma, datos] of Object.entries(idiomas)) {
   html = html.replace(/data-idioma="(\w+)" aria-pressed="(true|false)"/g,
     (_, boton) => `data-idioma="${boton}" aria-pressed="${boton === idioma}"`);
 
-  // 5. La demo de la cafeteria (el mòbil i l'enllaç) s'obre en el mateix idioma
-  html = html.replace(/(src|href)="\/cafeteria\/"/g, `$1="/cafeteria/?lang=${idioma}"`);
+  // 5. Les demos (cafeteria i restaurant: el mòbil i l'enllaç) s'obren en el mateix idioma
+  html = html.replace(/(src|href)="\/(cafeteria|restaurante)\/"/g, `$1="/$2/?lang=${idioma}"`);
 
   const destino = path.join(carpeta, datos.archivo);
   fs.mkdirSync(path.dirname(destino), { recursive: true });
