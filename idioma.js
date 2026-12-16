@@ -22,6 +22,7 @@ const textos = {
     hablemos: "Parlem-ne",
     proyectosTitulo: "Projectes. <span class='gris'>Webs que pots provar.</span>",
     cafeTexto: "Cafeteria de barri a Gràcia. Carta amb pestanyes, reserva de taula per WhatsApp, 3 idiomes i un horari que et diu si és obert ara.",
+    restTexto: "Restaurant de cuina catalana a Sant Gervasi, des de 1962. Carta i menús, reserva de taula per WhatsApp, 3 idiomes i un horari que et diu si és obert ara.",
     verWeb: "Veure la demo →",
     tempoTexto: "App web per planificar l'estudi: calendari, agenda del dia, estadístiques i progrés desat al navegador.",
     verApp: "Veure l'app ↗",
@@ -139,7 +140,7 @@ const textos = {
     copiado: "Copiat!",
     asuntoCorreo: "Vull una web",
     pie: "© 2026 Genís Olivé Fernández · Fet a mà (i amb IA)",
-    proximosTexto: "Properament: perruqueria, restaurant i botiga local.",
+    proximosTexto: "Properament: perruqueria i botiga local.",
   },
   es: {
     titulo: "Diseñador web en Barcelona para comercios · Genís Olivé",
@@ -154,6 +155,7 @@ const textos = {
     hablemos: "Hablemos",
     proyectosTitulo: "Proyectos. <span class='gris'>Webs que puedes probar.</span>",
     cafeTexto: "Cafetería de barrio en Gràcia. Carta con pestañas, reserva de mesa por WhatsApp, 3 idiomas y un horario que te dice si está abierto ahora.",
+    restTexto: "Restaurante de cocina catalana en Sant Gervasi, desde 1962. Carta y menús, reserva de mesa por WhatsApp, 3 idiomas y un horario que te dice si está abierto ahora.",
     verWeb: "Ver demo →",
     tempoTexto: "App web para planificar el estudio: calendario, agenda del día, estadísticas y progreso guardado en el navegador.",
     verApp: "Ver la app ↗",
@@ -271,7 +273,7 @@ const textos = {
     copiado: "¡Copiado!",
     asuntoCorreo: "Quiero una web",
     pie: "© 2026 Genís Olivé Fernández · Hecho a mano (y con IA)",
-    proximosTexto: "Próximamente: peluquería, restaurante y tienda local.",
+    proximosTexto: "Próximamente: peluquería y tienda local.",
   },
   en: {
     titulo: "Web designer in Barcelona for local businesses · Genís Olivé",
@@ -286,6 +288,7 @@ const textos = {
     hablemos: "Let's talk",
     proyectosTitulo: "Projects. <span class='gris'>Websites you can try.</span>",
     cafeTexto: "Neighbourhood café in Gràcia. Tabbed menu, table booking via WhatsApp, 3 languages and opening hours that tell you if it's open now.",
+    restTexto: "Catalan restaurant in Sant Gervasi, since 1962. Menu and set menus, table booking via WhatsApp, 3 languages and opening hours that tell you if it\'s open now.",
     verWeb: "View demo →",
     tempoTexto: "Study-planning web app: calendar, daily agenda, statistics and progress saved in the browser.",
     verApp: "View app ↗",
@@ -403,7 +406,7 @@ const textos = {
     copiado: "Copied!",
     asuntoCorreo: "I want a website",
     pie: "© 2026 Genís Olivé Fernández · Handmade (with a little AI)",
-    proximosTexto: "Coming soon: hair salon, restaurant and local shop.",
+    proximosTexto: "Coming soon: hair salon and local shop.",
   },
 };
 

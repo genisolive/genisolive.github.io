@@ -560,7 +560,8 @@ h2 {
 .ver { font-weight: 600; font-size: 0.95rem; color: var(--verde); }
 
 /* Tempo: la captura dentro de un portátil */
-.destacado-tempo { margin-top: 14px; }
+.destacado-tempo, .destacado-segundo { margin-top: 14px; }
+.movil-restaurante { background: #f7f3ec; }
 .portatil { width: 300px; }
 .portatil-pantalla {
   aspect-ratio: 16 / 10;
