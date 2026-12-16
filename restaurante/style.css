@@ -355,3 +355,7 @@ h1, h2, h3, .monograma, .peu-nom {
   .portada-foto { height: 32svh; }
   .segell { width: 72px; height: 72px; }
 }
+
+/* Dins del mòbil del portafoli: la capçalera baixa una mica per no quedar sota la "illa" */
+.en-marc .capcalera { padding-top: 44px; }
+.en-marc .barra-mobil { padding-bottom: 18px; }

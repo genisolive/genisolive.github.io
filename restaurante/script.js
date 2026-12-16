@@ -189,5 +189,8 @@ document.querySelectorAll("[data-demo]").forEach((enllac) => {
   });
 });
 
+// Dins del mòbil del portafoli (iframe): deixem lloc per a la "illa" de l'iPhone
+if (window.self !== window.top) document.documentElement.classList.add("en-marc");
+
 // ===== Comencem =====
 posarIdioma(idioma);
