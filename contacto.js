@@ -1,10 +1,12 @@
 // ===== Contacto: formulario y botón fijo «Parlem» del móvil =====
 
 // --- 1. El formulario ---
-// Se envía con FormSubmit (gratis). Con JavaScript lo enviamos "por detrás"
-// y la persona se queda en la página viendo «Gràcies!».
-// Sin JavaScript, el formulario se envía normal y FormSubmit la devuelve
-// a la web con ?enviat=1 (ver el campo oculto "_next" en plantilla.html).
+// Servicio que nos manda los mensajes al correo:
+//  · Si CLAU_WEB3FORMS está vacía, usamos FormSubmit (no necesita cuenta).
+//  · Si pones aquí la clave de Web3Forms (web3forms.com → escribes tu correo → te la
+//    envían), usamos Web3Forms, que es más rápido y fiable. La clave no es secreta.
+const CLAU_WEB3FORMS = "";
+
 const formulario = document.querySelector(".formulario");
 
 function textoContacto(clave) {
@@ -15,44 +17,115 @@ function textoContacto(clave) {
 if (formulario) {
   const estado = formulario.querySelector(".formulario-estado");
   const boton = formulario.querySelector(".boton-enviar");
+  const telefono = formulario.querySelector("#f-telefono");
+  const correo = formulario.querySelector("#f-correo");
 
   function ponerEstado(clave, tipo) {
     estado.textContent = textoContacto(clave);
     estado.dataset.tipo = tipo;   // "ok" o "error" (cambia el color, ver style.css)
   }
 
+  // Hace falta al menos un teléfono o un correo (si no, no le puedo responder)
+  function revisarContacto() {
+    const falta = !telefono.value.trim() && !correo.value.trim();
+    telefono.setCustomValidity(falta ? textoContacto("formUnoDeLos") : "");
+  }
+  telefono.addEventListener("input", revisarContacto);
+  correo.addEventListener("input", revisarContacto);
+
+  // Con Web3Forms, el envío "clásico" (sin JavaScript o si falla) también va allí
+  if (CLAU_WEB3FORMS) {
+    formulario.action = "https://api.web3forms.com/submit";
+    const clave = document.createElement("input");
+    clave.type = "hidden"; clave.name = "access_key"; clave.value = CLAU_WEB3FORMS;
+    formulario.prepend(clave);
+    const vuelta = formulario.querySelector('[name="_next"]');
+    if (vuelta) vuelta.name = "redirect";
+  }
+
+  // El botón «Envia»: vibra (como «Copia», ver copiar.js), se hunde y envía.
+  // Es type="button" porque en el iPhone, para vibrar, encima del botón hay un
+  // interruptor invisible; así el envío lo hacemos nosotros con requestSubmit()
+  // (que también comprueba que los campos obligatorios estén llenos).
+  if (typeof prepararVibracion === "function") prepararVibracion(boton);
+  boton.addEventListener("click", () => {
+    if (typeof vibrar === "function") vibrar();
+    boton.classList.remove("pulsat");
+    void boton.offsetWidth;            // reinicia la animación
+    boton.classList.add("pulsat");
+    revisarContacto();
+    formulario.requestSubmit();
+  });
+
+  // Los datos tal como los espera cada servicio
+  function prepararDatos() {
+    const d = Object.fromEntries(new FormData(formulario));
+    const asunto = d._subject;
+    if (CLAU_WEB3FORMS) {
+      return {
+        url: "https://api.web3forms.com/submit",
+        cuerpo: {
+          access_key: CLAU_WEB3FORMS,
+          subject: asunto,
+          from_name: d.nom ? `${d.nom} (web)` : "Web",
+          nom: d.nom, negoci: d.negoci, telefon: d.telefon, email: d.email,
+          missatge: d.missatge, privacitat: d.privacitat,
+          botcheck: "",
+        },
+      };
+    }
+    // FormSubmit: "_replyto" hace que, al pulsar «Responder», el correo vaya a la persona
+    if (d.email) d._replyto = d.email;
+    return { url: formulario.dataset.ajax, cuerpo: d };
+  }
+
   formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
-    const datos = Object.fromEntries(new FormData(formulario));
-    if (datos._honey) return;   // lo ha rellenado un robot
+    if (boton.disabled) return;
+    if (formulario.querySelector('[name="_honey"]').value) return;   // lo ha rellenado un robot
 
     boton.disabled = true;
     boton.querySelector("span").textContent = textoContacto("formEnviando");
     estado.textContent = "";
 
+    // Si el servicio no contesta en 10 segundos, no dejamos a la persona esperando:
+    // enviamos el formulario "a la manera clásica" (se abre la página del servicio
+    // y después vuelve sola a la web con ?enviat=1)
+    const control = new AbortController();
+    const temporizador = setTimeout(() => control.abort(), 10000);
+    const { url, cuerpo } = prepararDatos();
+
     try {
-      const respuesta = await fetch(formulario.dataset.ajax, {
+      const respuesta = await fetch(url, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(datos),
+        body: JSON.stringify(cuerpo),
+        signal: control.signal,
       });
       const resultado = await respuesta.json();
-      if (!respuesta.ok || String(resultado.success) !== "true") throw new Error(resultado.message);
-      formulario.reset();
-      ponerEstado("formOk", "ok");
+      if (!respuesta.ok || String(resultado.success) !== "true") {
+        console.warn("Formulario:", resultado.message);
+        ponerEstado("formError", "error");
+      } else {
+        formulario.reset();
+        ponerEstado("formOk", "ok");
+      }
     } catch (error) {
-      console.warn("Formulario no enviado:", error);
-      ponerEstado("formError", "error");
+      console.warn("El servicio no contesta, envío clásico:", error);
+      HTMLFormElement.prototype.submit.call(formulario);
+      return;
     } finally {
+      clearTimeout(temporizador);
       boton.disabled = false;
       boton.querySelector("span").textContent = textoContacto("formEnviar");
     }
   });
 
-  // Si vuelve de FormSubmit (sin JavaScript al enviar), le damos las gracias
+  // Si vuelve del servicio (envío clásico), le damos las gracias y bajamos al contacto
   if (new URLSearchParams(location.search).has("enviat")) {
     ponerEstado("formOk", "ok");
-    history.replaceState(null, "", location.pathname + "#contacto");
+    history.replaceState(null, "", location.pathname);
+    requestAnimationFrame(() => document.getElementById("contacto").scrollIntoView());
   }
 }
 
@@ -70,3 +143,29 @@ if (botonFijo && "IntersectionObserver" in window) {
   }, { threshold: 0.15 });
   zonasSinBoton.forEach((zona) => zona && observador.observe(zona));
 }
+
+// --- 3. Color de la barra de la hora/batería del iPhone ---
+// Safari pinta esa barra del color de fondo del <body>. Arriba del todo lo ponemos
+// del color de la foto (gris verdoso) para que la portada parezca llegar hasta arriba;
+// al bajar, vuelve al color claro de la página.
+const portadaTinte = document.querySelector(".portada");
+if (portadaTinte && "IntersectionObserver" in window) {
+  new IntersectionObserver(([entrada]) => {
+    document.body.classList.toggle("en-portada", entrada.isIntersecting);
+  }, { rootMargin: "0px 0px -85% 0px" }).observe(portadaTinte);
+}
+
+// En el iPhone, :active (el botón que se hunde) solo funciona si hay algún "touchstart"
+document.addEventListener("touchstart", () => {}, { passive: true });
+
+// --- 4. Al recargar, la página empieza arriba ---
+// Antes, al tocar un enlace del menú (o «Parlem»), la dirección se quedaba con
+// #contacto, #precios... y al recargar, el navegador saltaba allí directamente.
+// Ahora: el enlace baja a la sección pero la dirección queda limpia, y al recargar
+// siempre empezamos arriba del todo.
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+document.addEventListener("click", (evento) => {
+  const enlace = evento.target.closest('a[href^="#"]');
+  if (!enlace) return;
+  setTimeout(() => history.replaceState(null, "", location.pathname + location.search), 0);
+});

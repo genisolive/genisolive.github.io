@@ -5,7 +5,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#1c2420">
+  <meta name="theme-color" content="#98a29e">
   <!-- Prueba para Google Search Console de que la web es de Genís (no es secreta) -->
   <meta name="google-site-verification" content="FbtsOtwoCuVvWGDYqyPLXzWi3mdy3aNZqjP9JnxZ2cI">
   <title>Web designer in Barcelona for local businesses · Genís Olivé</title>
@@ -64,9 +64,9 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=19">
+  <link rel="stylesheet" href="/style.css?v=22">
 </head>
-<body>
+<body class="en-portada">
 
   <!-- Enlace para quien navega con teclado: salta directo al contenido.
        Solo se ve al pulsar Tab. -->
@@ -117,8 +117,8 @@
     <section class="portada">
       <div class="contenido">
         <p class="insignia" data-i18n="insignia">Web design in Barcelona</p>
-        <h1 data-i18n="h1">Websites for Barcelona's<br>bars, restaurants and shops</h1>
-        <p class="subtitulo" data-i18n="subtitulo">Made by a local, in Catalan, Spanish and English. So your customers know where you are, when you're open and how to call you.</p>
+        <h1 data-i18n="h1">Professional websites<br>for your business</h1>
+        <p class="subtitulo" data-i18n="subtitulo">Fast, built for phones and in Catalan, Spanish and English. So your customers know where you are, when you're open and how to call you.</p>
         <!-- Dos botones de verdad (antes era una barra que parecía un campo para escribir) -->
         <div class="botones-portada">
           <a href="#proyectos" class="boton-cristal" data-i18n="verProyectos">See my work</a>
@@ -137,7 +137,7 @@
           <a href="/cafeteria/?lang=en" class="destacado">
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
             <div class="movil" aria-hidden="true">
-              <iframe src="/cafeteria/?lang=en" loading="lazy" tabindex="-1" title="La Tassa Lenta"></iframe>
+              <iframe src="/cafeteria/?lang=en" loading="lazy" scrolling="no" tabindex="-1" title="La Tassa Lenta"></iframe>
             </div>
             <div class="destacado-texto">
               <span class="etiqueta-muestra" data-i18n="muestra">Sample project</span>
@@ -148,7 +148,7 @@
           </a>
           <a href="/restaurante/?lang=en" class="destacado">
             <div class="movil movil-restaurante" aria-hidden="true">
-              <iframe src="/restaurante/?lang=en" loading="lazy" tabindex="-1" title="Fonda Ermengol"></iframe>
+              <iframe src="/restaurante/?lang=en" loading="lazy" scrolling="no" tabindex="-1" title="Fonda Ermengol"></iframe>
             </div>
             <div class="destacado-texto">
               <span class="etiqueta-muestra" data-i18n="muestra">Sample project</span>
@@ -353,10 +353,19 @@
           <label for="f-negocio" data-i18n="formNegocio">Business name (optional)</label>
           <input id="f-negocio" name="negoci" type="text" autocomplete="organization" maxlength="100">
         </div>
-        <div class="campo">
-          <label for="f-contacto" data-i18n="formContacto">Phone or email</label>
-          <input id="f-contacto" name="contacte" type="text" autocomplete="tel" required maxlength="100">
+        <!-- Telèfon i correu separats: amb el correu, en prémer «Respondre» al teu Gmail
+             la resposta li arriba a la persona. Cal omplir com a mínim un dels dos (ho mira contacto.js). -->
+        <div class="campos-dobles">
+          <div class="campo">
+            <label for="f-telefono" data-i18n="formTelefono">Phone</label>
+            <input id="f-telefono" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
+          </div>
+          <div class="campo">
+            <label for="f-correo" data-i18n="formCorreo">Email</label>
+            <input id="f-correo" name="email" type="email" autocomplete="email" maxlength="100">
+          </div>
         </div>
+        <p class="ayuda-campos" data-i18n="formUnoDeLos">Leave at least a phone number or an email so I can reply.</p>
         <div class="campo">
           <label for="f-mensaje" data-i18n="formMensaje">What do you need? (optional)</label>
           <textarea id="f-mensaje" name="missatge" rows="3" maxlength="1500"></textarea>
@@ -371,7 +380,7 @@
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_captcha" value="false">
         <input type="hidden" name="_next" value="https://genisolive.github.io/en/?enviat=1#contacto">
-        <button type="submit" class="boton-blanco boton-enviar"><span data-i18n="formEnviar">Send</span></button>
+        <button type="button" class="boton-blanco boton-enviar"><span data-i18n="formEnviar">Send</span></button>
         <p class="formulario-estado" role="status" aria-live="polite"></p>
       </form>
 
@@ -392,11 +401,11 @@
     <p><a href="/avis-legal/#en" class="enlace-legal" data-i18n="avisLegal">Legal notice and privacy</a></p>
   </footer>
 
-  <script src="/idioma.js?v=20"></script>
+  <script src="/idioma.js?v=23"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
-  <script src="/contacto.js?v=1"></script>
+  <script src="/contacto.js?v=3"></script>
 </body>
 </html>

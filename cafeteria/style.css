@@ -621,3 +621,11 @@ h1 em { font-size: 1.08em; }
   /* Al mòbil, el vidre gran es fa més opac (el desenfocament gasta bateria) */
   .plats { background: rgba(255,255,255,0.86); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* ============ DINS DEL MÒBIL DEL PORTAFOLI ============
+   (la classe "dins-marc" la posa l'script del <head> quan la web és dins d'un iframe)
+   Sense barra de desplaçament (al Windows i al Mac amb ratolí la feia descentrada)
+   i la barra de baix separada de les cantonades rodones, com en un iPhone */
+.dins-marc { scrollbar-width: none; }
+.dins-marc::-webkit-scrollbar { display: none; }
+.dins-marc .barra-mobil { left: 22px; right: 22px; bottom: 30px; }

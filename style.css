@@ -19,7 +19,12 @@ body {
   background: var(--niebla);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 300ms ease;
 }
+/* Arriba del todo, el fondo del body (que Safari usa para pintar la barra de la hora)
+   es del color de la foto. El contenido tiene su propio fondo claro, así no cambia nada más. */
+body.en-portada { background: #98a29e; }
+main, footer { background: var(--niebla); }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; border-radius: 8px; }
 
@@ -591,6 +596,10 @@ h2 {
   border: 0;
   transform: scale(0.626);
   transform-origin: 0 0;
+  /* Retall arrodonit a la mateixa forma que la pantalla del mòbil (38 px ÷ 0,626).
+     Al Chrome d'Android, l'iframe escalat no respectava el border-radius del marc
+     i les cantonades de baix sortien fora. */
+  clip-path: inset(0 round 61px);
   pointer-events: none;   /* el clic lo recibe el enlace, no la web de dentro */
 }
 .destacado h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -0.02em; }
@@ -869,6 +878,16 @@ details[open] summary::after { transform: rotate(45deg); }
   text-align: left;
 }
 .campo { display: grid; gap: 6px; }
+.campos-dobles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 420px) { .campos-dobles { grid-template-columns: 1fr; } }
+.formulario input[type="tel"], .formulario input[type="email"] {
+  width: 100%; font: inherit; font-size: 1rem; color: #fff;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.45);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.contacto .ayuda-campos { margin: -6px 0 0; max-width: none; font-size: 0.82rem; opacity: 0.8; }
 .campo label { font-size: 0.88rem; font-weight: 500; }
 .formulario input[type="text"], .formulario textarea {
   width: 100%;
@@ -906,6 +925,20 @@ details[open] summary::after { transform: rotate(45deg); }
   cursor: pointer;
 }
 .boton-enviar:disabled { opacity: 0.7; cursor: wait; }
+/* Mientras no se acepta la privacidad, el botón sale apagado (oscuro);
+   al marcar la casilla se enciende en blanco */
+.formulario:has(.acepto input:not(:checked)) .boton-enviar {
+  background: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.75);
+  box-shadow: none;
+}
+.boton-enviar { transition: background-color 250ms ease, color 250ms ease, transform 160ms var(--suave-out); }
+/* Al tocarlo, se hunde (como un botón de verdad) */
+.boton-enviar:active { transform: scale(0.93) translateY(1px); }
+@media (prefers-reduced-motion: no-preference) {
+  .boton-enviar.pulsat { animation: hundir 320ms var(--suave-out); }
+}
+@keyframes hundir { 40% { transform: scale(0.92) translateY(2px); } }
 .contacto .formulario-estado { margin: 0; max-width: none; font-weight: 500; opacity: 1; }
 .formulario-estado:empty { display: none; }
 .formulario-estado[data-tipo="ok"] { color: #c8f0b8; }
@@ -974,9 +1007,15 @@ footer p + p { margin-top: 6px; }
   .cristal {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    background: rgba(255,255,255,0.86);
+    background: rgba(255,255,255,0.7);
   }
-  .precio-destacado { background: rgba(255,255,255,0.94); }
+  /* El pla recomanat (Web Completa) destaca més: blanc del tot, una vora verda
+     fina i més ombra; els altres dos, més translúcids (com a l'ordinador) */
+  .precio-destacado {
+    background: #fff;
+    border-color: rgba(61,122,42,0.35);
+    box-shadow: 0 16px 40px rgba(20,32,25,0.18);
+  }
   /* La foto de la montaña con un tamaño FIJO: si fuera "cover", al abrir
      «Què inclou» la sección crece y el móvil tendría que reescalar la foto
      entera en cada fotograma */
