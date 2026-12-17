@@ -941,6 +941,8 @@ details[open] summary::after { transform: rotate(45deg); }
 @keyframes hundir { 40% { transform: scale(0.92) translateY(2px); } }
 .contacto .formulario-estado { margin: 0; max-width: none; font-weight: 500; opacity: 1; }
 .formulario-estado:empty { display: none; }
+/* El campo que falta o está mal, con el borde de color (solo después de pulsar «Envia») */
+.formulario [aria-invalid="true"] { border-color: #ffb59c !important; box-shadow: 0 0 0 1px #ffb59c; }
 .formulario-estado[data-tipo="ok"] { color: #c8f0b8; }
 .formulario-estado[data-tipo="error"] { color: #ffd2c2; }
 .contacto .correo-visible { margin-top: 32px; }

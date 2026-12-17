@@ -43,8 +43,28 @@ if (formulario) {
     boton.classList.remove("pulsat");
     void boton.offsetWidth;            // reinicia la animación
     boton.classList.add("pulsat");
-    formulario.requestSubmit();
+    if (revisarCampos()) formulario.requestSubmit();
   });
+
+  // Revisamos los campos SOLO al pulsar «Envia» (el formulario lleva "novalidate":
+  // así el navegador no se queja mientras escribes). Si falta algo, lo decimos
+  // debajo del botón y ponemos el cursor en ese campo.
+  function revisarCampos() {
+    const nombre = formulario.querySelector("#f-nombre");
+    const correo = formulario.querySelector("#f-correo");
+    const acepto = formulario.querySelector(".acepto input");
+    const correoBien = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo.value.trim());
+    let fallo = null;
+    if (!nombre.value.trim()) fallo = ["formFaltaNombre", nombre];
+    else if (!correoBien) fallo = [correo.value.trim() ? "formCorreoMal" : "formFaltaCorreo", correo];
+    else if (!acepto.checked) fallo = ["formFaltaPrivacidad", acepto];
+    formulario.querySelectorAll("[aria-invalid]").forEach((c) => c.removeAttribute("aria-invalid"));
+    if (!fallo) return true;
+    ponerEstado(fallo[0], "error");
+    fallo[1].setAttribute("aria-invalid", "true");
+    fallo[1].focus({ preventScroll: true });
+    return false;
+  }
 
   // Los datos tal como los espera cada servicio
   function prepararDatos() {
@@ -77,11 +97,11 @@ if (formulario) {
     boton.querySelector("span").textContent = textoContacto("formEnviando");
     estado.textContent = "";
 
-    // Si el servicio no contesta en 10 segundos, no dejamos a la persona esperando:
-    // enviamos el formulario "a la manera clásica" (se abre la página del servicio
-    // y después vuelve sola a la web con ?enviat=1)
+    // Si el servicio no contesta en 20 segundos, paramos y avisamos.
+    // (Antes lo enviábamos "a la manera clásica", pero eso sacaba a la persona
+    // de la web y a veces le enseñaba la página de error 500 del servicio.)
     const control = new AbortController();
-    const temporizador = setTimeout(() => control.abort(), 10000);
+    const temporizador = setTimeout(() => control.abort(), 20000);
     const { url, cuerpo } = prepararDatos();
 
     try {
@@ -100,9 +120,8 @@ if (formulario) {
         ponerEstado("formOk", "ok");
       }
     } catch (error) {
-      console.warn("El servicio no contesta, envío clásico:", error);
-      HTMLFormElement.prototype.submit.call(formulario);
-      return;
+      console.warn("El servicio no contesta:", error);
+      ponerEstado("formError", "error");
     } finally {
       clearTimeout(temporizador);
       boton.disabled = false;
