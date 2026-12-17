@@ -240,3 +240,35 @@ if (window.self !== window.top) document.documentElement.classList.add("en-marc"
 
 // ===== Comencem =====
 posarIdioma(idioma);
+
+// ===== BOLA QUE LLISCA (idiomes i pestanyes de la carta) =====
+// Com al portafoli: en triar un idioma o una pestanya, la bola de color
+// es desplaça suaument fins al botó triat, en lloc de canviar de cop.
+function bolaQueLlisca(grup, atribut) {
+  if (!grup) return;
+  const bola = document.createElement("span");
+  bola.className = "bola";
+  bola.setAttribute("aria-hidden", "true");
+  grup.prepend(bola);
+  const colocar = (animar) => {
+    const actiu = grup.querySelector(`[${atribut}="true"]`);
+    if (!actiu) return;
+    if (!animar) bola.style.transition = "none";
+    bola.style.width = actiu.offsetWidth + "px";
+    bola.style.height = actiu.offsetHeight + "px";
+    bola.style.transform = `translate(${actiu.offsetLeft}px, ${actiu.offsetTop}px)`;
+    if (!animar) { bola.offsetWidth; bola.style.transition = ""; }
+  };
+  colocar(false);
+  new MutationObserver(() => colocar(true)).observe(grup, { attributes: true, subtree: true, attributeFilter: [atribut] });
+  let pendent = false;
+  const recolocar = () => {
+    if (pendent) return;
+    pendent = true;
+    requestAnimationFrame(() => { pendent = false; colocar(false); });
+  };
+  window.addEventListener("resize", recolocar);
+  if (document.fonts) document.fonts.ready.then(recolocar);
+}
+bolaQueLlisca(document.querySelector(".idiomes"), "aria-pressed");
+bolaQueLlisca(document.querySelector(".pestanyes"), "aria-selected");
