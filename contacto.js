@@ -5,7 +5,7 @@
 //  · Si CLAU_WEB3FORMS está vacía, usamos FormSubmit (no necesita cuenta).
 //  · Si pones aquí la clave de Web3Forms (web3forms.com → escribes tu correo → te la
 //    envían), usamos Web3Forms, que es más rápido y fiable. La clave no es secreta.
-const CLAU_WEB3FORMS = "";
+const CLAU_WEB3FORMS = "c5dde11b-28cc-469c-b314-47e160a99f7c";   // formulari «websgenis»
 
 const formulario = document.querySelector(".formulario");
 
