@@ -24,9 +24,11 @@
   <!-- Dues lletres: Geist (com el portafoli) i Instrument Serif en cursiva (paraules destacades) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <!-- Les lletres es carreguen "per darrere" (sense bloquejar): el text surt de seguida -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
   <link rel="preload" as="image" href="fotos/portada-1800.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada-1800.webp 1800w" imagesizes="100vw">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <!-- Si la web s'obre dins del mòbil dibuixat del portafoli (iframe), ho marquem:
        així la barra de baix deixa marge com en un iPhone de veritat -->
   <script>if (window.self !== window.top) document.documentElement.classList.add("dins-marc");</script>
@@ -120,7 +122,7 @@
         </dl>
       </div>
       <div class="nosaltres-fotos">
-        <figure class="foto foto-alta"><img loading="lazy" src="fotos/local.webp" data-i18n-alt="altLocal" alt="L'interior del local, amb taules de fusta i llum natural"></figure>
+        <figure class="foto foto-alta"><img loading="lazy" src="fotos/local.webp" srcset="fotos/local-700.webp 700w, fotos/local.webp 900w" sizes="(max-width: 860px) 90vw, 500px" data-i18n-alt="altLocal" alt="L'interior del local, amb taules de fusta i llum natural"></figure>
         <figure class="foto foto-baixa"><img loading="lazy" src="fotos/filtre.webp" data-i18n-alt="altLatte" alt="Fent un cafè de filtre a mà"></figure>
       </div>
     </section>
@@ -150,11 +152,11 @@
         <a class="enllac" href="#" data-demo="instagram">@latassalenta</a>
       </div>
       <div class="galeria">
-        <figure class="foto g1"><img loading="lazy" src="fotos/colla.webp" data-i18n-alt="altG1" alt="Tres amics brindant amb cafè"></figure>
+        <figure class="foto g1"><img loading="lazy" src="fotos/colla.webp" srcset="fotos/colla-700.webp 700w, fotos/colla.webp 900w" sizes="(max-width: 640px) 100vw, 480px" data-i18n-alt="altG1" alt="Tres amics brindant amb cafè"></figure>
         <figure class="foto g2"><img loading="lazy" src="fotos/barra.webp" data-i18n-alt="altG2" alt="El rètol del local, il·luminat"></figure>
         <figure class="foto g3"><img loading="lazy" src="fotos/croissants.webp" data-i18n-alt="altG3" alt="Croissants acabats de fer"></figure>
         <figure class="foto g4"><img loading="lazy" src="fotos/brunch.webp" data-i18n-alt="altG4" alt="Torrades franceses amb fruita"></figure>
-        <figure class="foto g5"><img loading="lazy" src="fotos/terrassa.webp" data-i18n-alt="altG5" alt="La terrassa al carrer"></figure>
+        <figure class="foto g5"><img loading="lazy" src="fotos/terrassa.webp" srcset="fotos/terrassa-700.webp 700w, fotos/terrassa.webp 900w" sizes="(max-width: 640px) 50vw, 380px" data-i18n-alt="altG5" alt="La terrassa al carrer"></figure>
       </div>
     </section>
 
@@ -260,6 +262,6 @@
   </nav>
 
   <script src="textos.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

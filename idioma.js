@@ -36,7 +36,7 @@ const textos = {
     verWeb: "Veure la demo →",
     proximosTexto: "Properament: perruqueria i botiga local.",
     // --- Sobre mi + per què jo ---
-    sobreTitulo: "Hola, soc el Genís.",
+    sobreTitulo: "Hola, soc en Genís.",
     sobreTexto: "Tinc 17 anys, visc a Barcelona i faig webs per als negocis del meu barri. Si el teu local és a prop, passo a conèixer-te i t'ensenyo les demos al mòbil, en persona.",
     porque1Titulo: "Tracte directe",
     porque1Texto: "Parles sempre amb mi, sense intermediaris. Et responc en menys de 24 hores.",
