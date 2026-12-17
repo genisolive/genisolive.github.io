@@ -338,7 +338,7 @@
     <!-- ===== CONTACTO: formulario corto + correo ===== -->
     <section id="contacto" class="contacto">
       <h2 data-i18n="contactoTitulo">Parlem?</h2>
-      <p data-i18n="contactoTexto">Deixa'm el teu nom i un telèfon o correu, i et contesto en menys de 24 hores. La primera xerrada és gratis i sense compromís.</p>
+      <p data-i18n="contactoTexto">Deixa'm el teu nom i el teu correu, i et contesto en menys de 24 hores. La primera xerrada és gratis i sense compromís.</p>
 
       <!-- FORMULARIO. Lo envía FormSubmit (gratis, sin cuenta) a tu correo.
            La PRIMERA vez que alguien lo use, te llegará un correo de FormSubmit
@@ -353,19 +353,18 @@
           <label for="f-negocio" data-i18n="formNegocio">Nom del negoci (opcional)</label>
           <input id="f-negocio" name="negoci" type="text" autocomplete="organization" maxlength="100">
         </div>
-        <!-- Telèfon i correu separats: amb el correu, en prémer «Respondre» al teu Gmail
-             la resposta li arriba a la persona. Cal omplir com a mínim un dels dos (ho mira contacto.js). -->
+        <!-- El CORREU és obligatori: així, en prémer «Respondre» al teu Gmail, la resposta
+             li arriba a la persona. El telèfon és opcional (per si prefereix una trucada). -->
         <div class="campos-dobles">
           <div class="campo">
-            <label for="f-telefono" data-i18n="formTelefono">Telèfon</label>
-            <input id="f-telefono" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
+            <label for="f-correo" data-i18n="formCorreo">Correu</label>
+            <input id="f-correo" name="email" type="email" autocomplete="email" required maxlength="100">
           </div>
           <div class="campo">
-            <label for="f-correo" data-i18n="formCorreo">Correu</label>
-            <input id="f-correo" name="email" type="email" autocomplete="email" maxlength="100">
+            <label for="f-telefono" data-i18n="formTelefono">Telèfon (opcional)</label>
+            <input id="f-telefono" name="telefon" type="tel" autocomplete="tel" inputmode="tel" maxlength="30">
           </div>
         </div>
-        <p class="ayuda-campos" data-i18n="formUnoDeLos">Deixa'm almenys un telèfon o un correu per poder respondre't.</p>
         <div class="campo">
           <label for="f-mensaje" data-i18n="formMensaje">Què necessites? (opcional)</label>
           <textarea id="f-mensaje" name="missatge" rows="3" maxlength="1500"></textarea>
@@ -401,11 +400,11 @@
     <p><a href="/avis-legal/" class="enlace-legal" data-i18n="avisLegal">Avís legal i privacitat</a></p>
   </footer>
 
-  <script src="/idioma.js?v=23"></script>
+  <script src="/idioma.js?v=24"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
-  <script src="/contacto.js?v=3"></script>
+  <script src="/contacto.js?v=4"></script>
 </body>
 </html>

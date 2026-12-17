@@ -17,21 +17,11 @@ function textoContacto(clave) {
 if (formulario) {
   const estado = formulario.querySelector(".formulario-estado");
   const boton = formulario.querySelector(".boton-enviar");
-  const telefono = formulario.querySelector("#f-telefono");
-  const correo = formulario.querySelector("#f-correo");
 
   function ponerEstado(clave, tipo) {
     estado.textContent = textoContacto(clave);
     estado.dataset.tipo = tipo;   // "ok" o "error" (cambia el color, ver style.css)
   }
-
-  // Hace falta al menos un teléfono o un correo (si no, no le puedo responder)
-  function revisarContacto() {
-    const falta = !telefono.value.trim() && !correo.value.trim();
-    telefono.setCustomValidity(falta ? textoContacto("formUnoDeLos") : "");
-  }
-  telefono.addEventListener("input", revisarContacto);
-  correo.addEventListener("input", revisarContacto);
 
   // Con Web3Forms, el envío "clásico" (sin JavaScript o si falla) también va allí
   if (CLAU_WEB3FORMS) {
@@ -53,7 +43,6 @@ if (formulario) {
     boton.classList.remove("pulsat");
     void boton.offsetWidth;            // reinicia la animación
     boton.classList.add("pulsat");
-    revisarContacto();
     formulario.requestSubmit();
   });
 
