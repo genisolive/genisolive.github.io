@@ -64,7 +64,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=25">
+  <link rel="stylesheet" href="/style.css?v=26">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -135,7 +135,7 @@
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projectes. <span class='gris'>Webs que pots provar.</span></h2>
         <p class="entradilla" data-i18n="proyectosSub">No són captures: obre-les i prova-les al teu mòbil. Són negocis inventats, fets per ensenyar-te què puc fer per al teu.</p>
-        <!-- En el ordenador, las tres demos van una al lado de la otra -->
+        <!-- En el ordenador, las cuatro demos van de dos en dos -->
         <div class="proyectos-grid">
           <a href="/cafeteria/?lang=ca" class="destacado">
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
@@ -177,6 +177,20 @@
               <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
               <h3>Arrel</h3>
               <p data-i18n="perruTexto">Perruqueria i barberia a Granollers. Serveis i preus, l'equip, cita per WhatsApp i un horari que et diu si és obert ara.</p>
+              <span class="ver" data-i18n="verWeb">Veure la demo →</span>
+            </div>
+          </a>
+          <a href="/hamburgueseria/" class="destacado">
+            <div class="movil movil-hamburgueseria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe src="/hamburgueseria/" loading="lazy" scrolling="no" tabindex="-1" title="La Mossegada"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
+              <h3>La Mossegada</h3>
+              <p data-i18n="burgerTexto">Hamburgueseria de barri a Llefià, Badalona. Carta amb filtre sense gluten i al·lèrgens, reserva per WhatsApp, per emportar i un horari que et diu si és obert ara.</p>
               <span class="ver" data-i18n="verWeb">Veure la demo →</span>
             </div>
           </a>
@@ -424,7 +438,7 @@
     <p><a href="/avis-legal/" class="enlace-legal" data-i18n="avisLegal">Avís legal i privacitat</a></p>
   </footer>
 
-  <script src="/idioma.js?v=25"></script>
+  <script src="/idioma.js?v=26"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>

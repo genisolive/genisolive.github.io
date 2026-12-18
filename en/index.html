@@ -64,7 +64,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=25">
+  <link rel="stylesheet" href="/style.css?v=26">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -135,7 +135,7 @@
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projects. <span class='gris'>Try them yourself.</span></h2>
         <p class="entradilla" data-i18n="proyectosSub">These aren't screenshots: open them and try them on your phone. The businesses are made up, to show you what I can do for yours.</p>
-        <!-- En el ordenador, las tres demos van una al lado de la otra -->
+        <!-- En el ordenador, las cuatro demos van de dos en dos -->
         <div class="proyectos-grid">
           <a href="/cafeteria/?lang=en" class="destacado">
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
@@ -177,6 +177,20 @@
               <span class="etiqueta-muestra" data-i18n="muestra">Sample project</span>
               <h3>Arrel</h3>
               <p data-i18n="perruTexto">Hair salon and barber in Granollers. Services and prices, the team, booking by WhatsApp and opening hours that tell you if it's open now.</p>
+              <span class="ver" data-i18n="verWeb">View demo →</span>
+            </div>
+          </a>
+          <a href="/hamburgueseria/" class="destacado">
+            <div class="movil movil-hamburgueseria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe src="/hamburgueseria/" loading="lazy" scrolling="no" tabindex="-1" title="La Mossegada"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Sample project</span>
+              <h3>La Mossegada</h3>
+              <p data-i18n="burgerTexto">A neighbourhood burger bar in Llefià, Badalona. Menu with a gluten-free filter and allergens, booking by WhatsApp, takeaway and opening hours that tell you if it's open now.</p>
               <span class="ver" data-i18n="verWeb">View demo →</span>
             </div>
           </a>
@@ -424,7 +438,7 @@
     <p><a href="/avis-legal/#en" class="enlace-legal" data-i18n="avisLegal">Legal notice and privacy</a></p>
   </footer>
 
-  <script src="/idioma.js?v=25"></script>
+  <script src="/idioma.js?v=26"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
