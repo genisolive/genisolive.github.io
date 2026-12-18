@@ -8,7 +8,8 @@ Web publicada en **https://genisolive.github.io**
 | `/cafeteria` | 2. Cafetería «La Tassa Lenta» | ✅ |
 | `/peluqueria` | 3. Peluquería «Arrel» (Granollers, estilo granate) | ✅ |
 | `/restaurante` | 4. Restaurante «Fonda Ermengol» (estética Boutique) | ✅ |
-| `/tienda` | 5. Tienda local | ⏳ |
+| `/hamburgueseria` | 5. Hamburguesería «La Mossegada» (Llefià, estilo bar de toda la vida) | ✅ |
+| `/tienda` | 6. Tienda local | ⏳ |
 
 Hecho con HTML y CSS, sin frameworks, y alojado gratis en GitHub Pages.
 

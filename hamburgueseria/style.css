@@ -370,3 +370,6 @@ h1 em { font-style: normal; color: var(--vermell); }
   .serveis-llista li { font-size: 13px; }
   .logo { font-size: 19px; }
 }
+
+/* Dins del mòbil dibuixat del portafoli: la sanefa fa de barra d'estat perquè l'illa de la càmera no tapi el nom */
+html.dins-marc .cap .rajola { height: 44px; background-size: 22px 22px, 22px 22px; }

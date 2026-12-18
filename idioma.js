@@ -35,6 +35,7 @@ const textos = {
     restTexto: "Restaurant de cuina catalana a Sant Gervasi. Carta i menús, reserva de taula, 3 idiomes i un horari que et diu si és obert ara.",
     verWeb: "Veure la demo →",
     perruTexto: "Perruqueria i barberia a Granollers. Serveis i preus, l'equip, cita per WhatsApp i un horari que et diu si és obert ara.",
+    burgerTexto: "Hamburgueseria de barri a Llefià, Badalona. Carta amb filtre sense gluten i al·lèrgens, reserva per WhatsApp, per emportar i un horari que et diu si és obert ara.",
     proximosTexto: "Properament: botiga local.",
     // --- Sobre mi + per què jo ---
     sobreTitulo: "Hola, soc en Genís.",
@@ -172,6 +173,7 @@ const textos = {
     restTexto: "Restaurante de cocina catalana en Sant Gervasi. Carta y menús, reserva de mesa, 3 idiomas y un horario que te dice si está abierto ahora.",
     verWeb: "Ver demo →",
     perruTexto: "Peluquería y barbería en Granollers. Servicios y precios, el equipo, cita por WhatsApp y un horario que te dice si está abierto ahora.",
+    burgerTexto: "Hamburguesería de barrio en Llefià, Badalona. Carta con filtro sin gluten y alérgenos, reserva por WhatsApp, para llevar y un horario que te dice si está abierto ahora.",
     proximosTexto: "Próximamente: tienda local.",
     // --- Sobre mí + por qué yo ---
     sobreTitulo: "Hola, soy Genís.",
@@ -309,6 +311,7 @@ const textos = {
     restTexto: "A Catalan restaurant in Sant Gervasi. Menu and set menus, table booking, 3 languages and opening hours that show if it's open right now.",
     verWeb: "View demo →",
     perruTexto: "Hair salon and barber in Granollers. Services and prices, the team, booking by WhatsApp and opening hours that tell you if it's open now.",
+    burgerTexto: "A neighbourhood burger bar in Llefià, Badalona. Menu with a gluten-free filter and allergens, booking by WhatsApp, takeaway and opening hours that tell you if it's open now.",
     proximosTexto: "Coming soon: a local shop.",
     // --- About me + why me ---
     sobreTitulo: "Hi, I'm Genís.",
