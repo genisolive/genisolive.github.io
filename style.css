@@ -642,6 +642,29 @@ h2 {
   border-radius: 999px;
   background: #000;
 }
+/* El mateix mòbil, però com un Android (ho decideix l'scriptet de dalt de plantilla.html):
+   cantonades una mica menys rodones, canto més fi i el foradet rodó de la càmera */
+.android .movil { border-radius: 34px; }
+.android .pantalla { inset: 5px; border-radius: 29px; clip-path: inset(0 round 29px); }
+.android .movil iframe { transform: scale(0.630); height: 832px; }   /* 246 px d'ample i 524 d'alt */
+.android .movil::after {
+  background:
+    radial-gradient(circle at 100% 100%, transparent 33.5px, #fff 34px) top left / 34px 34px no-repeat,
+    radial-gradient(circle at 0 100%, transparent 33.5px, #fff 34px) top right / 34px 34px no-repeat,
+    radial-gradient(circle at 100% 0, transparent 33.5px, #fff 34px) bottom left / 34px 34px no-repeat,
+    radial-gradient(circle at 0 0, transparent 33.5px, #fff 34px) bottom right / 34px 34px no-repeat;
+}
+.android .marc {
+  border-radius: 34px;
+  border-width: 5px;
+  background:
+    radial-gradient(circle at 100% 100%, transparent 28.5px, #18201b 29px) top left / 29px 29px no-repeat,
+    radial-gradient(circle at 0 100%, transparent 28.5px, #18201b 29px) top right / 29px 29px no-repeat,
+    radial-gradient(circle at 100% 0, transparent 28.5px, #18201b 29px) bottom left / 29px 29px no-repeat,
+    radial-gradient(circle at 0 0, transparent 28.5px, #18201b 29px) bottom right / 29px 29px no-repeat;
+}
+.android .movil::before { top: 16px; width: 14px; height: 14px; margin-left: -7px; }
+
 .destacado h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -0.02em; }
 .destacado p { margin: 10px auto 22px; color: var(--suave); max-width: 42ch; font-size: 1.05rem; }
 .etiqueta-muestra {
