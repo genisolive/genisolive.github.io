@@ -188,3 +188,45 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".galeria, .apareix").forEach((el) => el.classList.add("vist"));
 }
+
+// ----- PREGUNTES: s'obren i es tanquen lliscant (no de cop) -----
+document.querySelectorAll(".preguntes details").forEach((pregunta) => {
+  const titol = pregunta.querySelector("summary");
+  const resposta = pregunta.querySelector("p");
+  let animacio = null;
+
+  titol.addEventListener("click", (e) => {
+    if (reduirMoviment) return;   // qui vol menys moviment: s'obre com sempre
+    e.preventDefault();
+
+    const altInici = pregunta.offsetHeight;
+    if (animacio) animacio.cancel();
+
+    // Mesurem l'alçada tancada i oberta (no es veu, és instantani)
+    pregunta.open = false;
+    const altTancat = pregunta.offsetHeight;
+    pregunta.open = true;
+    const altObert = pregunta.offsetHeight;
+
+    const obre = altInici <= altTancat + 1 || (pregunta.classList.contains("tancant"));
+    pregunta.classList.toggle("obrint", obre);
+    pregunta.classList.toggle("tancant", !obre);
+
+    resposta.animate(
+      { opacity: obre ? [0, 1] : [1, 0], transform: obre ? ["translateY(-6px)", "none"] : ["none", "translateY(-6px)"] },
+      { duration: obre ? 420 : 220, easing: "ease-out", fill: "forwards" }
+    );
+    pregunta.style.overflow = "hidden";
+    animacio = pregunta.animate(
+      { height: [altInici + "px", (obre ? altObert : altTancat) + "px"] },
+      { duration: obre ? 450 : 320, easing: "cubic-bezier(0.22, 1, 0.36, 1)" }
+    );
+    animacio.onfinish = () => {
+      if (!obre) pregunta.open = false;
+      resposta.getAnimations().forEach((a) => a.cancel());
+      pregunta.classList.remove("obrint", "tancant");
+      pregunta.style.overflow = "";
+      animacio = null;
+    };
+  });
+});
