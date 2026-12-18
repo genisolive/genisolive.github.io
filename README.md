@@ -6,7 +6,7 @@ Web publicada en **https://genisolive.github.io**
 |---|---|---|
 | `/` (raíz) | 1. Portada del portafolio | ✅ |
 | `/cafeteria` | 2. Cafetería «La Tassa Lenta» | ✅ |
-| `/peluqueria` | 3. Peluquería | ⏳ |
+| `/peluqueria` | 3. Peluquería «Arrel» (Granollers, estilo granate) | 🛠️ primer modelo |
 | `/restaurante` | 4. Restaurante «Fonda Ermengol» (estética Boutique) | ✅ |
 | `/tienda` | 5. Tienda local | ⏳ |
 
