@@ -64,7 +64,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=24">
+  <link rel="stylesheet" href="/style.css?v=25">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -135,7 +135,7 @@
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projects. <span class='gris'>Try them yourself.</span></h2>
         <p class="entradilla" data-i18n="proyectosSub">These aren't screenshots: open them and try them on your phone. The businesses are made up, to show you what I can do for yours.</p>
-        <!-- En el ordenador, las dos demos van una al lado de la otra -->
+        <!-- En el ordenador, las tres demos van una al lado de la otra -->
         <div class="proyectos-grid">
           <a href="/cafeteria/?lang=en" class="destacado">
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
@@ -166,9 +166,23 @@
               <span class="ver" data-i18n="verWeb">View demo →</span>
             </div>
           </a>
+          <a href="/peluqueria/" class="destacado">
+            <div class="movil movil-perruqueria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe src="/peluqueria/" loading="lazy" scrolling="no" tabindex="-1" title="Arrel"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Sample project</span>
+              <h3>Arrel</h3>
+              <p data-i18n="perruTexto">Hair salon and barber in Granollers. Services and prices, the team, booking by WhatsApp and opening hours that tell you if it's open now.</p>
+              <span class="ver" data-i18n="verWeb">View demo →</span>
+            </div>
+          </a>
         </div>
         <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
-        <p class="proximos" data-i18n="proximosTexto">Coming soon: a hair salon and a local shop.</p>
+        <p class="proximos" data-i18n="proximosTexto">Coming soon: a local shop.</p>
         <a href="#contacto" class="enlace-cta" data-i18n="ctaProyectos">I want a site like this →</a>
       </div>
     </section>
