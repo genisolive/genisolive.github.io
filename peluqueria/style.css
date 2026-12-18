@@ -319,8 +319,10 @@ button, input, select { font: inherit; color: inherit; }
   font-family: var(--lletra-gran); font-size: clamp(26px, 3vw, 34px); line-height: 1.05;
 }
 .preguntes summary::-webkit-details-marker { display: none; }
-.preguntes summary::after { content: "+"; font-family: var(--lletra); font-size: 20px; color: var(--groc); transition: transform 200ms ease-out; }
-.preguntes details[open] summary::after { transform: rotate(45deg); }
+.preguntes summary::after { content: "+"; font-family: var(--lletra); font-size: 20px; color: var(--groc); transition: transform 350ms var(--suau); }
+.preguntes details[open]:not(.tancant) summary::after { transform: rotate(45deg); }
+.preguntes summary:hover { color: var(--groc); }
+.preguntes summary { transition: color 180ms ease-out; }
 .preguntes details p { padding: 0 0 20px; color: var(--crema-suau); max-width: 620px; font-size: 13px; }
 
 /* ----- Contacte ----- */
