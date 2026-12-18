@@ -67,7 +67,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=24">
+  <link rel="stylesheet" href="/style.css?v=25">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -138,7 +138,7 @@
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projectes.</h2>
         <p class="entradilla" data-i18n="proyectosSub"></p>
-        <!-- En el ordenador, las dos demos van una al lado de la otra -->
+        <!-- En el ordenador, las tres demos van una al lado de la otra -->
         <div class="proyectos-grid">
           <a href="/cafeteria/" class="destacado">
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
@@ -166,6 +166,20 @@
               <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
               <h3>Fonda Ermengol</h3>
               <p data-i18n="restTexto"></p>
+              <span class="ver" data-i18n="verWeb">Veure la demo →</span>
+            </div>
+          </a>
+          <a href="/peluqueria/" class="destacado">
+            <div class="movil movil-perruqueria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe src="/peluqueria/" loading="lazy" scrolling="no" tabindex="-1" title="Arrel"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
+              <h3>Arrel</h3>
+              <p data-i18n="perruTexto"></p>
               <span class="ver" data-i18n="verWeb">Veure la demo →</span>
             </div>
           </a>

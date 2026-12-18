@@ -34,7 +34,8 @@ const textos = {
     cafeTexto: "Cafeteria de barri a Gràcia. Carta amb pestanyes, reserva de taula, 3 idiomes i un horari que et diu si és obert ara.",
     restTexto: "Restaurant de cuina catalana a Sant Gervasi. Carta i menús, reserva de taula, 3 idiomes i un horari que et diu si és obert ara.",
     verWeb: "Veure la demo →",
-    proximosTexto: "Properament: perruqueria i botiga local.",
+    perruTexto: "Perruqueria i barberia a Granollers. Serveis i preus, l'equip, cita per WhatsApp i un horari que et diu si és obert ara.",
+    proximosTexto: "Properament: botiga local.",
     // --- Sobre mi + per què jo ---
     sobreTitulo: "Hola, soc en Genís.",
     sobreTexto: "Tinc 17 anys, visc a Barcelona i faig webs per als negocis del meu barri. Si el teu local és a prop, passo a conèixer-te i t'ensenyo les demos al mòbil, en persona.",
@@ -170,7 +171,8 @@ const textos = {
     cafeTexto: "Cafetería de barrio en Gràcia. Carta con pestañas, reserva de mesa, 3 idiomas y un horario que te dice si está abierto ahora.",
     restTexto: "Restaurante de cocina catalana en Sant Gervasi. Carta y menús, reserva de mesa, 3 idiomas y un horario que te dice si está abierto ahora.",
     verWeb: "Ver demo →",
-    proximosTexto: "Próximamente: peluquería y tienda local.",
+    perruTexto: "Peluquería y barbería en Granollers. Servicios y precios, el equipo, cita por WhatsApp y un horario que te dice si está abierto ahora.",
+    proximosTexto: "Próximamente: tienda local.",
     // --- Sobre mí + por qué yo ---
     sobreTitulo: "Hola, soy Genís.",
     sobreTexto: "Tengo 17 años, vivo en Barcelona y hago webs para los negocios de mi barrio. Si tu local está cerca, me paso a conocerte y te enseño las demos en el móvil, en persona.",
@@ -306,7 +308,8 @@ const textos = {
     cafeTexto: "A neighbourhood café in Gràcia. Menu tabs, table booking, 3 languages and opening hours that show if it's open right now.",
     restTexto: "A Catalan restaurant in Sant Gervasi. Menu and set menus, table booking, 3 languages and opening hours that show if it's open right now.",
     verWeb: "View demo →",
-    proximosTexto: "Coming soon: a hair salon and a local shop.",
+    perruTexto: "Hair salon and barber in Granollers. Services and prices, the team, booking by WhatsApp and opening hours that tell you if it's open now.",
+    proximosTexto: "Coming soon: a local shop.",
     // --- About me + why me ---
     sobreTitulo: "Hi, I'm Genís.",
     sobreTexto: "I'm 17, I live in Barcelona and I build websites for local businesses. If you're nearby, I'll come by to meet you and show you the demos on my phone.",

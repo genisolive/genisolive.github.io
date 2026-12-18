@@ -680,6 +680,13 @@ h2 {
 .ver { font-weight: 600; font-size: 0.95rem; color: var(--verde); }
 
 .movil-restaurante { background: #f7f3ec; }
+.movil-perruqueria { background: #230605; }
+/* Tres demos: en pantalla gran, una al costat de l'altra; a mida mitjana, la tercera a sota, centrada */
+.proyectos-grid > .destacado:nth-child(3):last-child { grid-column: 1 / -1; }
+@media (min-width: 1101px) {
+  .proyectos-grid { grid-template-columns: repeat(3, 1fr); }
+  .proyectos-grid > .destacado:nth-child(3):last-child { grid-column: auto; }
+}
 .proximos { margin-top: 18px; color: var(--suave); font-size: 0.95rem; }
 
 @media (hover: hover) and (pointer: fine) {

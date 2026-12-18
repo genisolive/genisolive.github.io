@@ -193,7 +193,8 @@ button, input, select { font: inherit; color: inherit; }
   min-height: min(52vw, 742px);
 }
 .banda-foto { overflow: hidden; background: #383b36; }
-.banda-foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); }
+.banda-foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: filter 400ms ease-out, transform 600ms var(--suau); }
+.banda-foto:hover img { filter: grayscale(0%); transform: scale(1.02); }
 .banda-panell {
   background: var(--oliva);
   padding: var(--marge);
@@ -259,7 +260,8 @@ button, input, select { font: inherit; color: inherit; }
 .equip { background: var(--granat); }
 .equip-llista { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
 .persona-foto { aspect-ratio: 4 / 5; overflow: hidden; background: #36352f; }
-.persona-foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); }
+.persona-foto img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); transition: filter 400ms ease-out; }
+.persona:hover .persona-foto img { filter: grayscale(0%); }
 .persona figcaption { padding: 18px 4px 0; }
 .persona b { display: block; font-family: var(--lletra-gran); font-weight: 400; font-size: 34px; line-height: 1; }
 .persona span { display: block; font-size: 11px; color: var(--groc); margin: 4px 0 8px; }
@@ -327,7 +329,8 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ----- Contacte ----- */
 #contacte { min-height: 0; }
-.mapa { width: 100%; height: 100%; min-height: 420px; border: 0; filter: grayscale(100%) invert(92%) contrast(.9); }
+.mapa { width: 100%; height: 100%; min-height: 420px; border: 0; filter: grayscale(100%) invert(92%) contrast(.9); transition: filter 400ms ease-out; }
+.mapa:hover { filter: none; }
 .contacte-dades { font-size: 12px; color: var(--crema-suau); display: grid; gap: 22px; }
 .adreca:hover, .contacte-enllacos a:hover { color: var(--crema); }
 .subratllat { text-decoration: underline; text-underline-offset: 3px; }
@@ -460,6 +463,7 @@ button, input, select { font: inherit; color: inherit; }
     font-size: 11px; border-right: 1px solid var(--linia);
   }
   .barra-mobil .barra-cita { background: var(--groc); color: var(--granat); font-weight: 500; border: 0; }
+  html.dins-marc .menu { top: 50px; }  /* dins del mòbil del portafoli: que no quedi sota l'illa de la càmera */
   html.dins-marc .barra-mobil { height: calc(var(--barra) + 18px); padding-bottom: 18px; }
   html.dins-marc body { padding-bottom: calc(var(--barra) + 18px); }
 }
