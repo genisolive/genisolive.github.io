@@ -60,7 +60,7 @@ for (const [idioma, datos] of Object.entries(idiomas)) {
     (_, boton) => `data-idioma="${boton}" aria-pressed="${boton === idioma}"`);
 
   // 5. Les demos (cafeteria i restaurant: el mòbil i l'enllaç) s'obren en el mateix idioma
-  html = html.replace(/(src|href)="\/(cafeteria|restaurante)\/"/g, `$1="/$2/?lang=${idioma}"`);
+  html = html.replace(/(src|href)="\/(cafeteria|restaurante|peluqueria)\/"/g, `$1="/$2/?lang=${idioma}"`);
 
   // 6. L'avís legal s'obre en el mateix idioma (/avis-legal/#es, #en)
   if (idioma !== "ca") html = html.replace(/href="\/avis-legal\/"/g, `href="/avis-legal/#${idioma}"`);
