@@ -1,17 +1,28 @@
 <!DOCTYPE html>
+<!-- PLANTILLA de la Fonda Ermengol. No editis index.html, es/index.html ni en/index.html:
+     es fan sols a partir d'aquest fitxer i de textos.js amb  node restaurante/generar.js
+     Entre dobles claus: un text de textos.js (o, amb @, un tros que fa generar.js) -->
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f7f3ec">
-  <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real -->
+  <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real.
+       En una web real, aquesta línia s'esborra. -->
   <meta name="robots" content="noindex">
   <title>Fonda Ermengol · Cuina catalana de mercat a Sant Gervasi, Barcelona</title>
   <meta name="description" content="Cuina catalana de mercat des de 1962 a Sant Gervasi, Barcelona. Menú de migdia, menú degustació de l'àvia Roser i reserves per WhatsApp.">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://genisolive.github.io/restaurante/">
+  <link rel="alternate" hreflang="ca" href="https://genisolive.github.io/restaurante/">
+  <link rel="alternate" hreflang="es" href="https://genisolive.github.io/restaurante/es/">
+  <link rel="alternate" hreflang="en" href="https://genisolive.github.io/restaurante/en/">
+  <link rel="alternate" hreflang="x-default" href="https://genisolive.github.io/restaurante/">
+  <link rel="icon" href="/restaurante/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/restaurante/apple-touch-icon.png">
 
   <!-- Com es veu quan algú comparteix l'enllaç -->
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="ca_ES">
   <meta property="og:title" content="Fonda Ermengol · Cuina catalana de mercat des de 1962">
   <meta property="og:description" content="La fonda de l'àvia Roser, a Sant Gervasi. Menú de migdia, carta de mercat i menú degustació.">
   <meta property="og:image" content="https://genisolive.github.io/restaurante/fotos/compartir.jpg">
@@ -19,18 +30,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- Fotos: Unsplash (llicència lliure), guardades a fotos/ perquè carreguin ràpid -->
 
-  <!-- Dues lletres: Cormorant Garamond (títols, clàssica) i Jost (textos) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Les lletres es carreguen "per darrere" (sense bloquejar): el text surt de seguida
-       amb una lletra del sistema i, en un moment, canvia a la bona -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap"></noscript>
-  <link rel="preload" as="image" href="fotos/taula.webp" fetchpriority="high">
-  <link rel="stylesheet" href="style.css">
-  <!-- Si la web s'obre dins del mòbil dibuixat del portafoli (iframe), ho marquem:
-       així la barra de baix deixa marge com en un iPhone de veritat -->
-  <script>if (window.self !== window.top) document.documentElement.classList.add("dins-marc");</script>
+  <!-- Les lletres (Cormorant Garamond i Jost) són dins la carpeta lletres/: no es demanen a Google -->
+  <link rel="preload" href="/restaurante/lletres/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/restaurante/lletres/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/restaurante/fotos/portada.webp" imagesrcset="/restaurante/fotos/portada-600.webp 600w, /restaurante/fotos/portada.webp 1000w" imagesizes="(max-width: 640px) 82vw, 470px" fetchpriority="high">
+  <link rel="stylesheet" href="/restaurante/style.css">
+  <script>
+    // Enllaços antics amb ?lang=es o ?lang=en: els portem a l'adreça bona de cada idioma
+    (function () {
+      var l = new URLSearchParams(location.search).get("lang");
+      var rutes = { ca: "/restaurante/", es: "/restaurante/es/", en: "/restaurante/en/" };
+      if (rutes[l] && location.pathname !== rutes[l]) location.replace(rutes[l] + location.hash);
+    })();
+    // Dins del mòbil dibuixat del portafoli (iframe): la barra de baix deixa marge com en un mòbil de veritat
+    if (window.self !== window.top) document.documentElement.classList.add("dins-marc");
+  </script>
 
   <!-- Dades del negoci per a Google. Negoci fictici. -->
   <script type="application/ld+json">
@@ -44,48 +58,44 @@
     "servesCuisine": ["Cuina catalana", "Cuina de mercat"],
     "priceRange": "€€",
     "foundingDate": "1962",
+    "hasMenu": "https://genisolive.github.io/restaurante/#carta",
     "address": { "@type": "PostalAddress", "addressLocality": "Barcelona", "addressRegion": "Catalunya", "postalCode": "08021", "addressCountry": "ES" },
     "openingHoursSpecification": [
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "13:00", "closes": "16:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "20:00", "closes": "23:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "13:00", "closes": "16:00" }
     ],
-    "acceptsReservations": true,
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "reviewCount": "486" }
+    "acceptsReservations": true
   }
   </script>
 </head>
 <body>
-  <a href="#carta" class="saltar" data-i18n="saltar">Salta a la carta</a>
+  <a href="#carta" class="saltar">Salta a la carta</a>
 
   <!-- ===== CAPÇALERA ===== -->
   <header class="capcalera">
-    <a href="#" class="monograma" aria-label="F·E1962, Fonda Ermengol, inici">F·E<small>1962</small></a>
+    <a href="#" class="monograma" aria-label="Fonda Ermengol, tornar a dalt">F·E<small>1962</small></a>
     <nav class="seccions" aria-label="Seccions">
-      <a href="#carta" data-i18n="menuCarta">La carta</a>
-      <a href="#menus" data-i18n="menuMenus">Menús</a>
-      <a href="#casa" data-i18n="menuCasa">La casa</a>
-      <a href="#on-som" data-i18n="menuOn">On som</a>
+      <a href="#carta">La carta</a>
+      <a href="#menus">Menús</a>
+      <a href="#casa">La casa</a>
+      <a href="#on-som">On som</a>
     </nav>
     <div class="dreta">
-      <div class="idiomes" role="group" aria-label="Idioma">
-        <button type="button" data-idioma="ca" lang="ca">CA</button>
-        <button type="button" data-idioma="es" lang="es">ES</button>
-        <button type="button" data-idioma="en" lang="en">EN</button>
-      </div>
-      <a href="#reserva" class="enllac-reserva" data-i18n="reservar">Reservar</a>
+      <nav class="idiomes" aria-label="Idioma"><a href="/restaurante/" hreflang="ca" lang="ca" title="Català" aria-current="true">CA</a><a href="/restaurante/es/" hreflang="es" lang="es" title="Castellano">ES</a><a href="/restaurante/en/" hreflang="en" lang="en" title="English">EN</a></nav>
+      <a href="#reserva" class="enllac-reserva">Reservar</a>
     </div>
   </header>
 
   <main>
     <!-- ===== PORTADA: el nom enorme i una foto alta al centre ===== -->
     <section class="portada">
-      <p class="sobre" data-i18n="sobre">Cuina catalana de mercat</p>
+      <p class="sobre">Cuina catalana de mercat</p>
       <h1>Fonda Ermengol</h1>
       <figure class="portada-foto">
-        <img src="fotos/taula.webp" data-i18n-alt="altPortada" alt="Un plat de peix amb verdures servit a taula, amb pa i copes de vi" fetchpriority="high">
+        <img src="/restaurante/fotos/portada.webp" srcset="/restaurante/fotos/portada-600.webp 600w, /restaurante/fotos/portada.webp 1000w" sizes="(max-width: 640px) 82vw, 470px" width="1000" height="1500" alt="Un suquet de peix a la cassola de fang, servit a taula" fetchpriority="high">
       </figure>
-      <p class="estat" aria-live="polite"><b id="estat-titol">&nbsp;</b><span id="estat-hores"></span></p>
+      <p class="estat" aria-live="polite"><b id="estat-titol">&nbsp;</b><span id="estat-hores">&nbsp;</span></p>
       <!-- Segell rodó que gira a poc a poc -->
       <div class="segell" aria-hidden="true">
         <svg viewBox="0 0 100 100"><defs><path id="cercle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cercle" textLength="236" lengthAdjust="spacing">SANT GERVASI · BARCELONA · DES DE 1962 ·</textPath></text></svg>
@@ -94,17 +104,17 @@
 
     <!-- ===== LA CASA ===== -->
     <section id="casa" class="seccio centrat">
-      <p class="sobre" data-i18n="casaSobre">Tres generacions</p>
-      <h2 data-i18n="casaTitol">La cuina de l'àvia Roser</h2>
-      <p class="entrada" data-i18n="casaText">L'àvia Roser Ermengol va obrir la fonda el 1962 per donar dinar als treballadors del barri. Avui la porta la seva néta, la xef Clara, amb les mateixes receptes de foc lent i producte del Mercat de Galvany, a quatre minuts.</p>
+      <p class="sobre">Tres generacions</p>
+      <h2>La cuina de l'àvia Roser</h2>
+      <p class="entrada">L'àvia Roser Ermengol va obrir la fonda el 1962 per donar dinar als treballadors del barri. Avui la porta la seva néta, la xef Clara, amb les mateixes receptes de foc lent i producte del Mercat de Galvany, a quatre minuts.</p>
       <div class="parell">
         <figure class="targeta-foto">
-          <img loading="lazy" src="fotos/arros.webp" data-i18n-alt="altArros" alt="Arròs a la cassola amb marisc">
-          <figcaption><b data-i18n="parell1Titol">Arròs de Pals</b><span data-i18n="parell1Text">Amb sípia i carxofa, del Mercat de Galvany</span></figcaption>
+          <img loading="lazy" src="/restaurante/fotos/arros.webp" srcset="/restaurante/fotos/arros-600.webp 600w, /restaurante/fotos/arros.webp 1000w" sizes="(max-width: 640px) 90vw, 470px" width="1000" height="1500" alt="Una paella d'arròs negre amb gambes i una llesca de llimona">
+          <figcaption><b>Arròs negre</b><span>De sípia i gambes, amb arròs de Pals</span></figcaption>
         </figure>
         <figure class="targeta-foto">
-          <img loading="lazy" src="fotos/cuina.webp" data-i18n-alt="altCuina" alt="La xef tallant verdures a la cuina">
-          <figcaption><b data-i18n="parell2Titol">Cuina de foc lent</b><span data-i18n="parell2Text">Fons, sofregits i guisats com els de l'àvia</span></figcaption>
+          <img loading="lazy" src="/restaurante/fotos/cuina.webp" width="1000" height="760" alt="Mans tallant verdures en una post de cuina">
+          <figcaption><b>Cuina de foc lent</b><span>Fons, sofregits i guisats com els de l'àvia</span></figcaption>
         </figure>
       </div>
     </section>
@@ -112,99 +122,166 @@
     <!-- ===== LA CARTA: els plats surten de textos.js ===== -->
     <section id="carta" class="seccio carta">
       <div class="centrat">
-        <p class="sobre" data-i18n="cartaSobre">Canvia amb el mercat</p>
-        <h2 data-i18n="cartaTitol">La carta</h2>
+        <p class="sobre">Carta d'hivern · canvia amb el mercat</p>
+        <h2>La carta</h2>
       </div>
-      <div id="carta-plats" class="carta-grups"></div>
-      <p class="nota-carta" data-i18n="cartaNota">Pregunteu pels al·lèrgens: us expliquem cada plat. IVA inclòs.</p>
+      <div class="carta-grups">
+        <div class="grup">
+          <h3>Per començar</h3>
+          <ul>
+            <li><span class="plat">Pa de coca amb tomàquet i pernil</span><span class="punts" aria-hidden="true"></span><span class="preu">9 €</span></li>
+            <li><span class="plat">Croquetes de rostit de l'àvia<small>la unitat</small></span><span class="punts" aria-hidden="true"></span><span class="preu">2,50 €</span></li>
+            <li><span class="plat">Esqueixada de bacallà</span><span class="punts" aria-hidden="true"></span><span class="preu">14 €</span></li>
+            <li><span class="plat">Escalivada amb anxoves de l'Escala</span><span class="punts" aria-hidden="true"></span><span class="preu">13 €</span></li>
+          </ul>
+        </div>
+        <div class="grup">
+          <h3>Del mercat</h3>
+          <ul>
+            <li><span class="plat">Arròs negre de sípia i gambes<small>arròs de Pals, mínim 2 persones, preu per persona</small></span><span class="punts" aria-hidden="true"></span><span class="preu">22 €</span></li>
+            <li><span class="plat">Canelons de rostit amb beixamel de ceps</span><span class="punts" aria-hidden="true"></span><span class="preu">16 €</span></li>
+            <li><span class="plat">Suquet de rap i patata<small>a la cassola de fang</small></span><span class="punts" aria-hidden="true"></span><span class="preu">26 €</span></li>
+            <li><span class="plat">Fricandó de vedella amb moixernons</span><span class="punts" aria-hidden="true"></span><span class="preu">21 €</span></li>
+          </ul>
+        </div>
+        <div class="grup">
+          <h3>Postres</h3>
+          <ul>
+            <li><span class="plat">Crema catalana cremada al moment</span><span class="punts" aria-hidden="true"></span><span class="preu">7 €</span></li>
+            <li><span class="plat">Mató de Montserrat amb mel i nous</span><span class="punts" aria-hidden="true"></span><span class="preu">6 €</span></li>
+            <li><span class="plat">Menjar blanc<small>crema freda d'ametlla</small></span><span class="punts" aria-hidden="true"></span><span class="preu">7 €</span></li>
+          </ul>
+        </div>
+        <div class="grup">
+          <h3>Vins per copes</h3>
+          <ul>
+            <li><span class="plat">Xarel·lo<small>blanc · DO Penedès</small></span><span class="punts" aria-hidden="true"></span><span class="preu">4,50 €</span></li>
+            <li><span class="plat">Garnatxa blanca<small>blanc · DO Empordà</small></span><span class="punts" aria-hidden="true"></span><span class="preu">5 €</span></li>
+            <li><span class="plat">Garnatxa i carinyena<small>negre · DO Montsant</small></span><span class="punts" aria-hidden="true"></span><span class="preu">5 €</span></li>
+            <li><span class="plat">Negre del Priorat<small>negre · DOQ Priorat</small></span><span class="punts" aria-hidden="true"></span><span class="preu">7,50 €</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="nota-carta">Pregunteu pels al·lèrgens: us expliquem cada plat. IVA inclòs.</p>
     </section>
 
     <!-- ===== MENÚS: dues caixes rectes ===== -->
-    <section id="menus" class="seccio menus">
-      <article class="menu-caixa">
-        <p class="sobre" data-i18n="m1Sobre">De dimarts a divendres, al migdia</p>
-        <h3 data-i18n="m1Titol">Menú de migdia</h3>
-        <p class="preu-gran">22 €</p>
-        <p data-i18n="m1Text">Primer, segon i postres que canvien cada dia segons el mercat. Amb pa, aigua o una copa de vi.</p>
-      </article>
-      <article class="menu-caixa">
-        <p class="sobre" data-i18n="m2Sobre">Cada dia, dinar i sopar</p>
-        <h3 data-i18n="m2Titol">Menú de l'àvia Roser</h3>
-        <p class="preu-gran">58 €</p>
-        <p data-i18n="m2Text">Set passos amb els plats de sempre de la casa. Maridatge amb vins del Priorat, l'Empordà i el Penedès per 24 € més.</p>
-      </article>
+    <section id="menus" class="seccio menus-seccio">
+      <div class="centrat">
+        <p class="sobre">Per dinar o per celebrar</p>
+        <h2>Menús</h2>
+      </div>
+      <div class="menus">
+        <article class="menu-caixa">
+          <p class="sobre">De dimarts a divendres, al migdia</p>
+          <h3>Menú de migdia</h3>
+          <p class="preu-gran">22 €</p>
+          <p class="menu-text">Primer, segon i postres que canvien cada dia segons el mercat. Amb pa, aigua o una copa de vi.</p>
+          <!-- El menú del dia d'avui (o el pròxim) el posa script.js -->
+          <div id="menu-avui" class="menu-avui" aria-live="polite"></div>
+        </article>
+        <article class="menu-caixa">
+          <p class="sobre">De dimarts a dissabte, dinar i sopar · diumenge, dinar</p>
+          <h3>Menú de l'àvia Roser</h3>
+          <p class="preu-gran">58 €</p>
+          <p class="menu-text">Set passos amb els plats de sempre de la casa:</p>
+          <ol class="passos">
+            <li>Pa de coca amb tomàquet i oli de les Garrigues</li>
+            <li>Croqueta de rostit de l'àvia</li>
+            <li>Esqueixada de bacallà</li>
+            <li>Canelons de rostit amb beixamel de ceps</li>
+            <li>Suquet de rap i patata</li>
+            <li>Fricandó de vedella amb moixernons</li>
+            <li>Crema catalana cremada al moment</li>
+          </ol>
+          <p class="menu-text maridatge">Maridatge amb vins del Priorat, l'Empordà i el Penedès: 24 € més.</p>
+        </article>
+      </div>
     </section>
 
-    <!-- ===== BANDA: foto | text | foto ===== -->
+    <!-- ===== BANDA: foto de la sala | text | foto d'un plat ===== -->
     <section class="banda">
-      <figure><img loading="lazy" src="fotos/vi.webp" data-i18n-alt="altVi" alt="Copes de vi negre brindant"></figure>
+      <figure><img loading="lazy" src="/restaurante/fotos/sala.webp" width="800" height="1200" alt="El menjador de la fonda, amb estovalles blanques, rajoles antigues i quadres a la paret"></figure>
       <div class="banda-text">
-        <h3 data-i18n="bandaTitol">Una taula per a vosaltres</h3>
-        <p data-i18n="bandaText">Dinars de feina, sopars d'aniversari o el diumenge en família. Reserveu i us esperem.</p>
-        <a href="#reserva" class="boto" data-i18n="reservarTaula">Reservar taula</a>
+        <h2>Una taula per a vosaltres</h2>
+        <p>Dinars de feina, sopars d'aniversari o el diumenge en família. Reserveu i us esperem.</p>
+        <a href="#reserva" class="boto">Reservar taula</a>
       </div>
-      <figure><img loading="lazy" src="fotos/plats.webp" data-i18n-alt="altTaula" alt="Plats de carn i amanida a taula"></figure>
+      <figure><img loading="lazy" src="/restaurante/fotos/guisat.webp" width="800" height="1199" alt="Un plat de carn guisada amb una copa de vi negre"></figure>
     </section>
 
     <!-- ===== RESSENYES ===== -->
     <section class="seccio centrat ressenyes">
-      <p class="sobre"><span class="estrelles" aria-hidden="true">★★★★★</span> <span data-i18n="notaGoogle">4,7 a Google · 486 ressenyes</span></p>
+      <p class="sobre"><span class="estrelles" aria-hidden="true">★★★★★</span> 4,7 de 5 a Google · 486 ressenyes</p>
+      <h2>Què en diuen</h2>
       <div class="cites">
-        <figure><blockquote data-i18n="res1">«Els canelons són els de casa la meva àvia. I l'arròs, millor.»</blockquote><figcaption>Montse R.</figcaption></figure>
-        <figure><blockquote data-i18n="res2">«Servei proper i sense presses. El menú de migdia, una joia a Sant Gervasi.»</blockquote><figcaption>Albert C.</figcaption></figure>
-        <figure><blockquote data-i18n="res3">«Best Catalan food we had in Barcelona. Book ahead!»</blockquote><figcaption>Emma L.</figcaption></figure>
+        <figure><blockquote>«Els canelons són els de casa la meva àvia. I l'arròs, millor.»</blockquote><figcaption>Montse R.</figcaption></figure>
+        <figure><blockquote>«Servei proper i sense presses. El menú de migdia, una joia a Sant Gervasi.»</blockquote><figcaption>Albert C.</figcaption></figure>
+        <figure><blockquote lang="en">«Best Catalan food we had in Barcelona. Book ahead!»</blockquote><figcaption>Emma L.</figcaption></figure>
       </div>
     </section>
 
     <!-- ===== RESERVA PER WHATSAPP ===== -->
     <section id="reserva" class="seccio reserva">
       <div class="centrat">
-        <p class="sobre" data-i18n="resSobre">Per WhatsApp, en un minut</p>
-        <h2 data-i18n="resTitol">Reservar taula</h2>
+        <p class="sobre">Per WhatsApp, en un minut</p>
+        <h2>Reservar taula</h2>
       </div>
       <form id="form-reserva" class="formulari" novalidate>
-        <label><span data-i18n="fDia">Dia</span><input type="date" id="r-dia" required></label>
-        <label><span data-i18n="fHora">Hora</span><select id="r-hora" required></select></label>
-        <label><span data-i18n="fPersones">Persones</span><select id="r-persones"></select></label>
-        <label><span data-i18n="fNom">Nom</span><input type="text" id="r-nom" autocomplete="name" required></label>
-        <label class="ample"><span data-i18n="fNota">Alguna cosa més? (opcional)</span><input type="text" id="r-nota" data-i18n-placeholder="fNotaEx" placeholder="Al·lèrgies, una celebració..."></label>
+        <label><span>Dia</span><input type="date" id="r-dia" required></label>
+        <label><span>Hora</span><select id="r-hora" required></select></label>
+        <label><span>Persones</span><select id="r-persones"></select></label>
+        <label><span>Nom</span><input type="text" id="r-nom" autocomplete="name" required></label>
+        <label class="ample"><span>Alguna cosa més? (opcional)</span><input type="text" id="r-nota" placeholder="Al·lèrgies, una celebració..."></label>
         <p class="error" id="r-error" role="alert"></p>
-        <button type="submit" class="boto boto-ple ample" data-i18n="fEnviar">Enviar per WhatsApp</button>
+        <button type="submit" class="boto boto-ple ample">Enviar per WhatsApp</button>
       </form>
     </section>
 
     <!-- ===== ON SOM I HORARI ===== -->
     <section id="on-som" class="seccio on-som">
       <div class="on-text">
-        <p class="sobre" data-i18n="onSobre">Sant Gervasi, Barcelona</p>
-        <h2 data-i18n="onTitol">On som</h2>
-        <p data-i18n="adreca">A quatre minuts del Mercat de Galvany<br>i de l'estació de FGC Muntaner.</p>
+        <p class="sobre">Sant Gervasi, Barcelona</p>
+        <h2>On som</h2>
+        <p>A quatre minuts del Mercat de Galvany<br>i de l'estació de FGC Muntaner.</p>
         <table class="horari">
-          <tr data-dies="1"><td data-i18n="dl">Dilluns</td><td data-i18n="tancat">Tancat</td></tr>
-          <tr data-dies="2,3,4,5,6"><td data-i18n="dtDs">Dimarts a dissabte</td><td><span class="franja">13–16 h</span> · <span class="franja">20–23 h</span></td></tr>
-          <tr data-dies="0"><td data-i18n="dg">Diumenge</td><td>13–16 h</td></tr>
+          <tr data-dies="1"><th scope="row">Dilluns</th><td>Tancat</td></tr>
+          <tr data-dies="2,3,4,5,6"><th scope="row">Dimarts a dissabte</th><td><span class="franja">13–16 h</span> · <span class="franja">20–23 h</span></td></tr>
+          <tr data-dies="0"><th scope="row">Diumenge</th><td>13–16 h</td></tr>
         </table>
-        <a class="boto" href="https://www.google.com/maps/search/?api=1&query=Sant+Gervasi%2C+Barcelona" target="_blank" rel="noopener" data-i18n="obrirMaps">Com arribar-hi</a>
+        <ul class="practic">
+          <li>Sala accessible amb cadira de rodes i lavabo adaptat</li>
+          <li>Reservat per a grups de fins a 24 persones</li>
+          <li>Trones i mig plat per als més petits</li>
+          <li>Terrassa de cinc taules, de maig a octubre</li>
+        </ul>
+        <a class="boto" href="https://www.google.com/maps/search/?api=1&amp;query=Mercat+de+Galvany%2C+Barcelona" target="_blank" rel="noopener">Com arribar-hi</a>
       </div>
-      <iframe class="mapa" title="Mapa de Sant Gervasi, Barcelona" src="https://maps.google.com/maps?q=Mercat%20de%20Galvany%2C%20Barcelona&z=15&output=embed" loading="lazy"></iframe>
+      <!-- El mapa de Google no es carrega fins que la persona ho demana (privadesa i velocitat) -->
+      <div class="mapa" id="mapa" data-titol="Mapa del Mercat de Galvany, Barcelona">
+        <p class="mapa-lloc">Mercat de Galvany</p>
+        <p>El mapa és de Google Maps. Només es carrega si el voleu veure.</p>
+        <button type="button" class="boto" id="mapa-boto">Mostrar el mapa</button>
+      </div>
     </section>
   </main>
 
   <footer class="peu">
     <p class="peu-nom">Fonda Ermengol</p>
-    <p data-i18n="peu">Sant Gervasi, Barcelona · Projecte de mostra, negoci fictici</p>
-    <p><span data-i18n="feta">Web feta per</span> <a href="../">Genís Olivé</a></p>
+    <p>Sant Gervasi, Barcelona · Projecte de mostra, negoci fictici</p>
+    <p><a href="/restaurante/avis-legal/">Avís legal i privadesa</a></p>
+    <p>Web feta per <a href="/">Genís Olivé</a></p>
   </footer>
 
   <!-- Barra fixa al mòbil -->
   <nav class="barra-mobil" aria-label="Accions ràpides">
-    <a data-demo="trucada" href="tel:+34930000000" data-i18n="trucar">Trucar</a>
-    <a data-demo="whatsapp" href="https://wa.me/34000000000">WhatsApp</a>
-    <a href="https://www.google.com/maps/search/?api=1&query=Sant+Gervasi%2C+Barcelona" target="_blank" rel="noopener" data-i18n="arribar">Arribar</a>
-    <a href="#reserva" class="barra-reserva" data-i18n="reservar">Reservar</a>
+    <a href="#carta">Carta</a>
+    <a data-demo="trucada" href="tel:+34930000000">Trucar</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Mercat+de+Galvany%2C+Barcelona" target="_blank" rel="noopener">Arribar</a>
+    <a href="#reserva" class="barra-reserva">Reservar</a>
   </nav>
 
-  <script src="textos.js"></script>
-  <script src="script.js"></script>
+  <script src="/restaurante/textos.js"></script>
+  <script src="/restaurante/script.js"></script>
 </body>
 </html>

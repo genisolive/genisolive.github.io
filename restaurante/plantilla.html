@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<!-- PLANTILLA de la Fonda Ermengol. No editis index.html, es/index.html ni en/index.html:
+     es fan sols a partir d'aquest fitxer i de textos.js amb  node restaurante/generar.js
+     Entre dobles claus: un text de textos.js (o, amb @, un tros que fa generar.js) -->
+<html lang="{{@idioma}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3ec">
+  <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real.
+       En una web real, aquesta línia s'esborra. -->
+  <meta name="robots" content="noindex">
+  <title>{{titol}}</title>
+  <meta name="description" content="{{descripcio}}">
+  <link rel="canonical" href="https://genisolive.github.io{{ruta}}">
+  <link rel="alternate" hreflang="ca" href="https://genisolive.github.io/restaurante/">
+  <link rel="alternate" hreflang="es" href="https://genisolive.github.io/restaurante/es/">
+  <link rel="alternate" hreflang="en" href="https://genisolive.github.io/restaurante/en/">
+  <link rel="alternate" hreflang="x-default" href="https://genisolive.github.io/restaurante/">
+  <link rel="icon" href="/restaurante/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/restaurante/apple-touch-icon.png">
+
+  <!-- Com es veu quan algú comparteix l'enllaç -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{locale}}">
+  <meta property="og:title" content="{{ogTitol}}">
+  <meta property="og:description" content="{{ogDescripcio}}">
+  <meta property="og:image" content="https://genisolive.github.io/restaurante/fotos/compartir.jpg">
+  <meta property="og:url" content="https://genisolive.github.io{{ruta}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fotos: Unsplash (llicència lliure), guardades a fotos/ perquè carreguin ràpid -->
+
+  <!-- Les lletres (Cormorant Garamond i Jost) són dins la carpeta lletres/: no es demanen a Google -->
+  <link rel="preload" href="/restaurante/lletres/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/restaurante/lletres/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/restaurante/fotos/portada.webp" imagesrcset="/restaurante/fotos/portada-600.webp 600w, /restaurante/fotos/portada.webp 1000w" imagesizes="(max-width: 640px) 82vw, 470px" fetchpriority="high">
+  <link rel="stylesheet" href="/restaurante/style.css">
+  <script>
+    // Enllaços antics amb ?lang=es o ?lang=en: els portem a l'adreça bona de cada idioma
+    (function () {
+      var l = new URLSearchParams(location.search).get("lang");
+      var rutes = { ca: "/restaurante/", es: "/restaurante/es/", en: "/restaurante/en/" };
+      if (rutes[l] && location.pathname !== rutes[l]) location.replace(rutes[l] + location.hash);
+    })();
+    // Dins del mòbil dibuixat del portafoli (iframe): la barra de baix deixa marge com en un mòbil de veritat
+    if (window.self !== window.top) document.documentElement.classList.add("dins-marc");
+  </script>
+
+  <!-- Dades del negoci per a Google. Negoci fictici. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Fonda Ermengol",
+    "url": "https://genisolive.github.io{{ruta}}",
+    "image": "https://genisolive.github.io/restaurante/fotos/compartir.jpg",
+    "telephone": "+34930000000",
+    "servesCuisine": ["Cuina catalana", "Cuina de mercat"],
+    "priceRange": "€€",
+    "foundingDate": "1962",
+    "hasMenu": "https://genisolive.github.io{{ruta}}#carta",
+    "address": { "@type": "PostalAddress", "addressLocality": "Barcelona", "addressRegion": "Catalunya", "postalCode": "08021", "addressCountry": "ES" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "13:00", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "20:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "13:00", "closes": "16:00" }
+    ],
+    "acceptsReservations": true
+  }
+  </script>
+</head>
+<body>
+  <a href="#carta" class="saltar">{{saltar}}</a>
+
+  <!-- ===== CAPÇALERA ===== -->
+  <header class="capcalera">
+    <a href="#" class="monograma" aria-label="{{inici}}">F·E<small>1962</small></a>
+    <nav class="seccions" aria-label="{{navSeccions}}">
+      <a href="#carta">{{menuCarta}}</a>
+      <a href="#menus">{{menuMenus}}</a>
+      <a href="#casa">{{menuCasa}}</a>
+      <a href="#on-som">{{menuOn}}</a>
+    </nav>
+    <div class="dreta">
+      <nav class="idiomes" aria-label="{{idioma}}">{{@idiomes}}</nav>
+      <a href="#reserva" class="enllac-reserva">{{reservar}}</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PORTADA: el nom enorme i una foto alta al centre ===== -->
+    <section class="portada">
+      <p class="sobre">{{sobre}}</p>
+      <h1>Fonda Ermengol</h1>
+      <figure class="portada-foto">
+        <img src="/restaurante/fotos/portada.webp" srcset="/restaurante/fotos/portada-600.webp 600w, /restaurante/fotos/portada.webp 1000w" sizes="(max-width: 640px) 82vw, 470px" width="1000" height="1500" alt="{{altPortada}}" fetchpriority="high">
+      </figure>
+      <p class="estat" aria-live="polite"><b id="estat-titol">&nbsp;</b><span id="estat-hores">&nbsp;</span></p>
+      <!-- Segell rodó que gira a poc a poc -->
+      <div class="segell" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="cercle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cercle" textLength="236" lengthAdjust="spacing">{{segell}}</textPath></text></svg>
+      </div>
+    </section>
+
+    <!-- ===== LA CASA ===== -->
+    <section id="casa" class="seccio centrat">
+      <p class="sobre">{{casaSobre}}</p>
+      <h2>{{casaTitol}}</h2>
+      <p class="entrada">{{casaText}}</p>
+      <div class="parell">
+        <figure class="targeta-foto">
+          <img loading="lazy" src="/restaurante/fotos/arros.webp" srcset="/restaurante/fotos/arros-600.webp 600w, /restaurante/fotos/arros.webp 1000w" sizes="(max-width: 640px) 90vw, 470px" width="1000" height="1500" alt="{{altArros}}">
+          <figcaption><b>{{parell1Titol}}</b><span>{{parell1Text}}</span></figcaption>
+        </figure>
+        <figure class="targeta-foto">
+          <img loading="lazy" src="/restaurante/fotos/cuina.webp" width="1000" height="760" alt="{{altCuina}}">
+          <figcaption><b>{{parell2Titol}}</b><span>{{parell2Text}}</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== LA CARTA: els plats surten de textos.js ===== -->
+    <section id="carta" class="seccio carta">
+      <div class="centrat">
+        <p class="sobre">{{cartaSobre}}</p>
+        <h2>{{cartaTitol}}</h2>
+      </div>
+      <div class="carta-grups">{{@carta}}
+      </div>
+      <p class="nota-carta">{{cartaNota}}</p>
+    </section>
+
+    <!-- ===== MENÚS: dues caixes rectes ===== -->
+    <section id="menus" class="seccio menus-seccio">
+      <div class="centrat">
+        <p class="sobre">{{menusSobre}}</p>
+        <h2>{{menusTitol}}</h2>
+      </div>
+      <div class="menus">
+        <article class="menu-caixa">
+          <p class="sobre">{{m1Sobre}}</p>
+          <h3>{{m1Titol}}</h3>
+          <p class="preu-gran">{{@preuMigdia}}</p>
+          <p class="menu-text">{{m1Text}}</p>
+          <!-- El menú del dia d'avui (o el pròxim) el posa script.js -->
+          <div id="menu-avui" class="menu-avui" aria-live="polite"></div>
+        </article>
+        <article class="menu-caixa">
+          <p class="sobre">{{m2Sobre}}</p>
+          <h3>{{m2Titol}}</h3>
+          <p class="preu-gran">{{@preuAvia}}</p>
+          <p class="menu-text">{{m2Text}}</p>
+          <ol class="passos">{{@passos}}
+          </ol>
+          <p class="menu-text maridatge">{{m2Maridatge}}</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== BANDA: foto de la sala | text | foto d'un plat ===== -->
+    <section class="banda">
+      <figure><img loading="lazy" src="/restaurante/fotos/sala.webp" width="800" height="1200" alt="{{altSala}}"></figure>
+      <div class="banda-text">
+        <h2>{{bandaTitol}}</h2>
+        <p>{{bandaText}}</p>
+        <a href="#reserva" class="boto">{{reservarTaula}}</a>
+      </div>
+      <figure><img loading="lazy" src="/restaurante/fotos/guisat.webp" width="800" height="1199" alt="{{altGuisat}}"></figure>
+    </section>
+
+    <!-- ===== RESSENYES ===== -->
+    <section class="seccio centrat ressenyes">
+      <p class="sobre"><span class="estrelles" aria-hidden="true">★★★★★</span> {{notaGoogle}}</p>
+      <h2>{{ressenyesTitol}}</h2>
+      <div class="cites">
+        <figure><blockquote>{{res1}}</blockquote><figcaption>Montse R.</figcaption></figure>
+        <figure><blockquote>{{res2}}</blockquote><figcaption>Albert C.</figcaption></figure>
+        <figure><blockquote lang="en">{{res3}}</blockquote><figcaption>Emma L.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== RESERVA PER WHATSAPP ===== -->
+    <section id="reserva" class="seccio reserva">
+      <div class="centrat">
+        <p class="sobre">{{resSobre}}</p>
+        <h2>{{resTitol}}</h2>
+      </div>
+      <form id="form-reserva" class="formulari" novalidate>
+        <label><span>{{fDia}}</span><input type="date" id="r-dia" required></label>
+        <label><span>{{fHora}}</span><select id="r-hora" required></select></label>
+        <label><span>{{fPersones}}</span><select id="r-persones"></select></label>
+        <label><span>{{fNom}}</span><input type="text" id="r-nom" autocomplete="name" required></label>
+        <label class="ample"><span>{{fNota}}</span><input type="text" id="r-nota" placeholder="{{fNotaEx}}"></label>
+        <p class="error" id="r-error" role="alert"></p>
+        <button type="submit" class="boto boto-ple ample">{{fEnviar}}</button>
+      </form>
+    </section>
+
+    <!-- ===== ON SOM I HORARI ===== -->
+    <section id="on-som" class="seccio on-som">
+      <div class="on-text">
+        <p class="sobre">{{onSobre}}</p>
+        <h2>{{onTitol}}</h2>
+        <p>{{adreca}}</p>
+        <table class="horari">
+          <tr data-dies="1"><th scope="row">{{dl}}</th><td>{{tancat}}</td></tr>
+          <tr data-dies="2,3,4,5,6"><th scope="row">{{dtDs}}</th><td><span class="franja">13–16 h</span> · <span class="franja">20–23 h</span></td></tr>
+          <tr data-dies="0"><th scope="row">{{dg}}</th><td>13–16 h</td></tr>
+        </table>
+        <ul class="practic">{{@practic}}
+        </ul>
+        <a class="boto" href="https://www.google.com/maps/search/?api=1&amp;query=Mercat+de+Galvany%2C+Barcelona" target="_blank" rel="noopener">{{obrirMaps}}</a>
+      </div>
+      <!-- El mapa de Google no es carrega fins que la persona ho demana (privadesa i velocitat) -->
+      <div class="mapa" id="mapa" data-titol="{{mapaTitol}}">
+        <p class="mapa-lloc">Mercat de Galvany</p>
+        <p>{{mapaText}}</p>
+        <button type="button" class="boto" id="mapa-boto">{{mapaBoto}}</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="peu">
+    <p class="peu-nom">Fonda Ermengol</p>
+    <p>{{peu}}</p>
+    <p><a href="{{ruta}}avis-legal/">{{legal}}</a></p>
+    <p>{{feta}} <a href="{{rutaPortafoli}}">Genís Olivé</a></p>
+  </footer>
+
+  <!-- Barra fixa al mòbil -->
+  <nav class="barra-mobil" aria-label="{{navAccions}}">
+    <a href="#carta">{{carta}}</a>
+    <a data-demo="trucada" href="tel:+34930000000">{{trucar}}</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Mercat+de+Galvany%2C+Barcelona" target="_blank" rel="noopener">{{arribar}}</a>
+    <a href="#reserva" class="barra-reserva">{{reservar}}</a>
+  </nav>
+
+  <script src="/restaurante/textos.js"></script>
+  <script src="/restaurante/script.js"></script>
+</body>
+</html>

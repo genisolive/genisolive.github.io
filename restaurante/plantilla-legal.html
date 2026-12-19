@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- PLANTILLA de l'avís legal de la Fonda Ermengol. Es fa sola amb  node restaurante/generar.js -->
+<html lang="{{@idioma}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f7f3ec">
+  <title>{{legalTitol}}</title>
+  <meta name="description" content="{{legal}} · Fonda Ermengol">
+  <link rel="icon" href="/restaurante/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/restaurante/lletres/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/restaurante/style.css">
+</head>
+<body class="pagina-legal">
+  <header class="capcalera">
+    <a href="{{ruta}}" class="monograma" aria-label="{{legalTornar}}">F·E<small>1962</small></a>
+    <div class="dreta">
+      <nav class="idiomes" aria-label="{{idioma}}">{{@idiomes}}</nav>
+    </div>
+  </header>
+  <main class="legal">
+    {{legalCos}}
+    <p><a class="boto" href="{{ruta}}">{{legalTornar}}</a></p>
+  </main>
+  <footer class="peu">
+    <p class="peu-nom">Fonda Ermengol</p>
+    <p>{{peu}}</p>
+    <p>{{feta}} <a href="{{rutaPortafoli}}">Genís Olivé</a></p>
+  </footer>
+</body>
+</html>
