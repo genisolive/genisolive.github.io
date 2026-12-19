@@ -1,11 +1,9 @@
 // ===== Contacto: formulario y botón fijo «Parlem» del móvil =====
 
 // --- 1. El formulario ---
-// Servicio que nos manda los mensajes al correo:
-//  · Si CLAU_WEB3FORMS está vacía, usamos FormSubmit (no necesita cuenta).
-//  · Si pones aquí la clave de Web3Forms (web3forms.com → escribes tu correo → te la
-//    envían), usamos Web3Forms, que es más rápido y fiable. La clave no es secreta.
-const CLAU_WEB3FORMS = "c5dde11b-28cc-469c-b314-47e160a99f7c";   // formulari «websgenis»
+// Los mensajes nos llegan al correo a través de Web3Forms (formulario «websgenis»).
+// La clave no es secreta: Web3Forms solo la usa para saber a qué correo enviarlo.
+const CLAU_WEB3FORMS = "c5dde11b-28cc-469c-b314-47e160a99f7c";
 
 const formulario = document.querySelector(".formulario");
 
@@ -23,20 +21,9 @@ if (formulario) {
     estado.dataset.tipo = tipo;   // "ok" o "error" (cambia el color, ver style.css)
   }
 
-  // Con Web3Forms, el envío "clásico" (sin JavaScript o si falla) también va allí
-  if (CLAU_WEB3FORMS) {
-    formulario.action = "https://api.web3forms.com/submit";
-    const clave = document.createElement("input");
-    clave.type = "hidden"; clave.name = "access_key"; clave.value = CLAU_WEB3FORMS;
-    formulario.prepend(clave);
-    const vuelta = formulario.querySelector('[name="_next"]');
-    if (vuelta) vuelta.name = "redirect";
-  }
-
   // El botón «Envia»: vibra (como «Copia», ver copiar.js), se hunde y envía.
   // Es type="button" porque en el iPhone, para vibrar, encima del botón hay un
-  // interruptor invisible; así el envío lo hacemos nosotros con requestSubmit()
-  // (que también comprueba que los campos obligatorios estén llenos).
+  // interruptor invisible; así el envío lo hacemos nosotros con requestSubmit().
   if (typeof prepararVibracion === "function") prepararVibracion(boton);
   boton.addEventListener("click", () => {
     if (typeof vibrar === "function") vibrar();
@@ -66,49 +53,38 @@ if (formulario) {
     return false;
   }
 
-  // Los datos tal como los espera cada servicio
+  // Los datos tal como los espera Web3Forms
   function prepararDatos() {
     const d = Object.fromEntries(new FormData(formulario));
-    const asunto = d._subject;
-    if (CLAU_WEB3FORMS) {
-      return {
-        url: "https://api.web3forms.com/submit",
-        cuerpo: {
-          access_key: CLAU_WEB3FORMS,
-          subject: asunto,
-          from_name: d.nom ? `${d.nom} (web)` : "Web",
-          nom: d.nom, negoci: d.negoci, telefon: d.telefon, email: d.email,
-          missatge: d.missatge, privacitat: d.privacitat,
-          botcheck: "",
-        },
-      };
-    }
-    // FormSubmit: "_replyto" hace que, al pulsar «Responder», el correo vaya a la persona
-    if (d.email) d._replyto = d.email;
-    return { url: formulario.dataset.ajax, cuerpo: d };
+    return {
+      access_key: CLAU_WEB3FORMS,
+      subject: d._subject,
+      from_name: d.nom ? `${d.nom} (web)` : "Web",
+      nom: d.nom, negoci: d.negoci, telefon: d.telefon, email: d.email,
+      missatge: d.missatge, privacitat: d.privacitat,
+      botcheck: false,
+    };
   }
 
   formulario.addEventListener("submit", async (evento) => {
     evento.preventDefault();
     if (boton.disabled) return;
-    if (formulario.querySelector('[name="_honey"]').value) return;   // lo ha rellenado un robot
+    if (formulario.querySelector('[name="botcheck"]').checked) return;   // lo ha marcado un robot
 
     boton.disabled = true;
     boton.querySelector("span").textContent = textoContacto("formEnviando");
     estado.textContent = "";
 
-    // Si el servicio no contesta en 20 segundos, paramos y avisamos.
-    // (Antes lo enviábamos "a la manera clásica", pero eso sacaba a la persona
-    // de la web y a veces le enseñaba la página de error 500 del servicio.)
+    // Si el servicio no contesta en 20 segundos, paramos y avisamos
+    // (sin sacar a la persona de la web).
     const control = new AbortController();
     const temporizador = setTimeout(() => control.abort(), 20000);
-    const { url, cuerpo } = prepararDatos();
 
     try {
-      const respuesta = await fetch(url, {
+      const respuesta = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(cuerpo),
+        body: JSON.stringify(prepararDatos()),
         signal: control.signal,
       });
       const resultado = await respuesta.json();
@@ -128,13 +104,6 @@ if (formulario) {
       boton.querySelector("span").textContent = textoContacto("formEnviar");
     }
   });
-
-  // Si vuelve del servicio (envío clásico), le damos las gracias y bajamos al contacto
-  if (new URLSearchParams(location.search).has("enviat")) {
-    ponerEstado("formOk", "ok");
-    history.replaceState(null, "", location.pathname);
-    requestAnimationFrame(() => document.getElementById("contacto").scrollIntoView());
-  }
 }
 
 // --- 2. Botón fijo «Parlem» (solo se ve en el móvil, ver style.css) ---
