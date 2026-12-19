@@ -7,7 +7,7 @@ Web publicada en **https://genisolive.github.io**
 | `/` (raíz) | 1. Portada del portafolio | ✅ |
 | `/cafeteria` | 2. Cafetería «La Tassa Lenta» | ✅ |
 | `/peluqueria` | 3. Peluquería «Arrel» (Granollers, estilo granate) | ✅ |
-| `/restaurante` | 4. Restaurante «Fonda Ermengol» (estética Boutique) | ✅ |
+| `/restaurante` | 4. Restaurante «Fonda Ermengol» (estética Boutique, una dirección por idioma: `/restaurante/es/`, `/restaurante/en/`) | ✅ |
 | `/hamburgueseria` | 5. Hamburguesería «La Mossegada» (Llefià, estilo bar de toda la vida) | ✅ |
 | `/tienda` | 6. Tienda local | ⏳ |
 
@@ -28,3 +28,9 @@ Cada idioma tiene su propia dirección (así Google los encuentra todos):
 1. Cambia `plantilla.html` (la estructura) o `idioma.js` (los textos de los 3 idiomas).
 2. En la Terminal, dentro de esta carpeta, ejecuta: `node generar-idiomas.js`
 3. Se crean solos `index.html`, `es/index.html` y `en/index.html`. No los edites a mano.
+
+## Restaurante «Fonda Ermengol»: cómo cambiar un texto
+
+1. Cambia `restaurante/textos.js` (textos de los 3 idiomas, carta, menús y vinos) o `restaurante/plantilla.html` (la estructura).
+2. En la Terminal, dentro de esta carpeta: `node restaurante/generar.js`
+3. Se crean solos `restaurante/index.html`, `restaurante/es/index.html`, `restaurante/en/index.html` y el aviso legal. No los edites a mano.

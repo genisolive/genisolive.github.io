@@ -451,10 +451,15 @@ function cambiarIdioma(idioma) {
   // Antes se quedaban en catalán si la página se traducía sola.
   document.querySelectorAll(".proyectos-grid a.destacado").forEach((enlace) => {
     const demo = enlace.getAttribute("href").split("?")[0];
-    enlace.href = `${demo}?lang=${idioma}`;
+    // El restaurant té una adreça per idioma (/restaurante/, /restaurante/es/, /restaurante/en/);
+    // les altres demos, ?lang=
+    const adreca = demo.startsWith("/restaurante/")
+      ? (idioma === "ca" ? "/restaurante/" : `/restaurante/${idioma}/`)
+      : `${demo}?lang=${idioma}`;
+    enlace.href = adreca;
     const iframe = enlace.querySelector("iframe");
     if (!iframe) return;
-    iframe.dataset.src = `${demo}?lang=${idioma}`;
+    iframe.dataset.src = adreca;
     // Si el móvil ya estaba cargado, lo recargamos en el idioma nuevo
     if (iframe.getAttribute("src")) iframe.src = iframe.dataset.src;
   });
