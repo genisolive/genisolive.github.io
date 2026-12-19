@@ -9,10 +9,9 @@
   <!-- Prueba para Google Search Console de que la web es de Genís (no es secreta) -->
   <meta name="google-site-verification" content="FbtsOtwoCuVvWGDYqyPLXzWi3mdy3aNZqjP9JnxZ2cI">
   <title>Diseñador web en Barcelona para comercios · Genís Olivé</title>
-  <meta name="description" content="Diseño de páginas web en Barcelona para bares, restaurantes y comercios: rápidas, pensadas para el móvil y en 3 idiomas. Precio cerrado y trato directo conmigo, sin agencia.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Diseño de páginas web en Barcelona para bares, restaurantes y comercios: rápidas, pensadas para el móvil y en catalán, castellano o inglés. Precio cerrado y trato directo conmigo, sin agencia.">
+  <!-- La lletra (Geist) és dins la web, a assets/fonts (ver style.css). La precarreguem. -->
+  <link rel="preload" as="font" href="/assets/fonts/geist-latin.woff2" type="font/woff2" crossorigin>
   <!-- Precargamos la foto de fondo para que la portada aparezca rápido
        (WebP: pesa menos que el JPG con la misma calidad) -->
   <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp">
@@ -37,7 +36,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Genís Olivé">
   <meta property="og:title" content="Diseñador web en Barcelona para comercios · Genís Olivé">
-  <meta property="og:description" content="Diseño de páginas web en Barcelona para bares, restaurantes y comercios: rápidas, pensadas para el móvil y en 3 idiomas. Precio cerrado y trato directo conmigo, sin agencia.">
+  <meta property="og:description" content="Diseño de páginas web en Barcelona para bares, restaurantes y comercios: rápidas, pensadas para el móvil y en catalán, castellano o inglés. Precio cerrado y trato directo conmigo, sin agencia.">
   <meta property="og:url" content="https://genisolive.github.io/es/">
   <meta property="og:image" content="https://genisolive.github.io/assets/og-image.jpg?v=2">
   <meta property="og:image:width" content="1200">
@@ -64,7 +63,7 @@
     "priceRange": "150–350 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=26">
+  <link rel="stylesheet" href="/style.css?v=27">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -85,6 +84,7 @@
     <nav class="menu" aria-label="Seccions">
       <a href="#proyectos" data-i18n="menuProyectos">Proyectos</a>
       <a href="#sobre-mi" data-i18n="menuSobre">Sobre mí</a>
+      <a href="#como-trabajo" class="menu-extra" data-i18n="menuComo">Cómo trabajo</a>
       <a href="#precios" data-i18n="menuPrecios">Precios</a>
       <a href="#faq" data-i18n="menuFaq">Dudas</a>
       <a href="#contacto" data-i18n="menuContacto">Contacto</a>
@@ -121,7 +121,7 @@
       <div class="contenido">
         <p class="insignia" data-i18n="insignia">Diseño web en Barcelona</p>
         <h1 data-i18n="h1">Webs profesionales<br>para tu negocio</h1>
-        <p class="subtitulo" data-i18n="subtitulo">Rápidas, pensadas para el móvil y en catalán, castellano e inglés. Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.</p>
+        <p class="subtitulo" data-i18n="subtitulo">Rápidas, pensadas para el móvil y en catalán, castellano o inglés (o en los tres). Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.</p>
         <!-- Dos botones de verdad (antes era una barra que parecía un campo para escribir) -->
         <div class="botones-portada">
           <a href="#proyectos" class="boton-cristal" data-i18n="verProyectos">Ver proyectos</a>
@@ -141,7 +141,7 @@
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
             <div class="movil" aria-hidden="true">
               <div class="pantalla">
-                <iframe src="/cafeteria/?lang=es" loading="lazy" scrolling="no" tabindex="-1" title="La Tassa Lenta"></iframe>
+                <iframe data-src="/cafeteria/?lang=es" scrolling="no" tabindex="-1" title="La Tassa Lenta"></iframe>
               </div>
               <span class="marc"></span>
             </div>
@@ -155,7 +155,7 @@
           <a href="/restaurante/es/" class="destacado">
             <div class="movil movil-restaurante" aria-hidden="true">
               <div class="pantalla">
-                <iframe src="/restaurante/es/" loading="lazy" scrolling="no" tabindex="-1" title="Fonda Ermengol"></iframe>
+                <iframe data-src="/restaurante/es/" scrolling="no" tabindex="-1" title="Fonda Ermengol"></iframe>
               </div>
               <span class="marc"></span>
             </div>
@@ -169,7 +169,7 @@
           <a href="/peluqueria/?lang=es" class="destacado">
             <div class="movil movil-perruqueria" aria-hidden="true">
               <div class="pantalla">
-                <iframe src="/peluqueria/?lang=es" loading="lazy" scrolling="no" tabindex="-1" title="Arrel"></iframe>
+                <iframe data-src="/peluqueria/?lang=es" scrolling="no" tabindex="-1" title="Arrel"></iframe>
               </div>
               <span class="marc"></span>
             </div>
@@ -183,7 +183,7 @@
           <a href="/hamburgueseria/?lang=es" class="destacado">
             <div class="movil movil-hamburgueseria" aria-hidden="true">
               <div class="pantalla">
-                <iframe src="/hamburgueseria/?lang=es" loading="lazy" scrolling="no" tabindex="-1" title="La Mossegada"></iframe>
+                <iframe data-src="/hamburgueseria/?lang=es" scrolling="no" tabindex="-1" title="La Mossegada"></iframe>
               </div>
               <span class="marc"></span>
             </div>
@@ -217,13 +217,13 @@
           <div><dt data-i18n="porque1Titulo">Trato directo</dt><dd data-i18n="porque1Texto">Hablas siempre conmigo, sin intermediarios. Te respondo en menos de 24 horas.</dd></div>
           <div><dt data-i18n="porque2Titulo">Pensada para el móvil</dt><dd data-i18n="porque2Texto">Tus clientes te buscan desde el móvil. Tu web tendrá botones para llamar, reservar y saber cómo llegar.</dd></div>
           <div><dt data-i18n="porque3Titulo">Precio cerrado</dt><dd data-i18n="porque3Texto">Sabes lo que pagas desde el principio. Sin cuotas sorpresa.</dd></div>
-          <div><dt data-i18n="porque4Titulo">En 3 idiomas</dt><dd data-i18n="porque4Texto">Catalán, castellano e inglés, para que te entiendan los vecinos y los turistas.</dd></div>
+          <div><dt data-i18n="porque4Titulo">En tu idioma</dt><dd data-i18n="porque4Texto">Catalán, castellano o inglés. Con la Web Completa, los tres, para que te entiendan los vecinos y los turistas.</dd></div>
         </dl>
         <!-- Cifras reales (nada inventado). Cuando tengas clientes, cambia una por
              «X negocios ya la tienen» en idioma.js -->
         <ul class="cifras">
           <li data-i18n="cifra1"><strong>200 €</strong><span>la Web Básica, pago único</span></li>
-          <li data-i18n="cifra2"><strong>7–10 días</strong><span>hasta que está en internet</span></li>
+          <li data-i18n="cifra2"><strong>7–10 días</strong><span>en internet desde que tengo el material</span></li>
           <li data-i18n="cifra3"><strong>0 €</strong><span>de alojamiento</span></li>
           <li data-i18n="cifra4"><strong>1 persona</strong><span>que te atiende: yo</span></li>
         </ul>
@@ -264,7 +264,7 @@
             <div class="flujo-fila" data-i18n="f9"><span>Entrega</span><span>Mini clase (15 min) para cambiar textos y precios.</span><span>Una guía corta para no olvidarlo.</span></div>
             <div class="flujo-fila" data-i18n="f10"><span>30 días</span><span>Seguimiento: si algo falla, lo arreglo gratis.</span><span>Tranquilidad.</span></div>
           </div>
-          <p data-i18n="flujoHerramientas">Uso herramientas modernas, incluida la inteligencia artificial, para trabajar más rápido, y reviso cada detalle a mano. Tu web se aloja en GitHub Pages: rápida, segura y sin coste de alojamiento.</p>
+          <p data-i18n="flujoHerramientas">Uso herramientas modernas, incluida la inteligencia artificial, para trabajar más rápido, y reviso cada detalle a mano. Tu web se aloja en un servicio profesional, rápido y seguro, sin coste de alojamiento.</p>
         </details>
 
         <!-- Garantía -->
@@ -295,7 +295,7 @@
               <h3 data-i18n="p1Nombre">Web Básica</h3>
             </div>
             <p class="precio-cifra">200 € <span data-i18n="precioUnico">pago único</span></p>
-            <ul class="lista-check incluye" data-i18n="p1Lista"><li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>Publicada en internet</li><li>2 rondas de cambios</li></ul>
+            <ul class="lista-check incluye" data-i18n="p1Lista"><li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>En un idioma: el que elijas</li><li>Publicada en internet</li><li>2 rondas de cambios</li></ul>
           </article>
           <article class="precio cristal precio-destacado">
             <div class="precio-cabeza">
@@ -314,7 +314,7 @@
             <ul class="lista-check incluye" data-i18n="p3Lista"><li>Cambios de precios, horarios, carta o fotos, hasta 10 cambios al mes</li><li>Reviso que todo funcione</li><li>Sin permanencia: lo dejas cuando quieras</li></ul>
           </article>
         </div>
-        <p class="nota" data-i18n="preciosNota">El precio te lo digo cerrado y por escrito antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar, por Bizum o transferencia.</p>
+        <p class="nota" data-i18n="preciosNota">La Web Completa cuesta 300 o 350 € según cuántas secciones e idiomas lleve. El precio te lo digo cerrado y por escrito antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar, por Bizum o transferencia.</p>
 
         <!-- OFERTA DE LANZAMIENTO (cristal oscuro).
              Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
@@ -375,12 +375,9 @@
       <h2 data-i18n="contactoTitulo">¿Hablamos?</h2>
       <p data-i18n="contactoTexto">Déjame tu nombre y tu correo, y te contesto en menos de 24 horas. La primera charla es gratis y sin compromiso.</p>
 
-      <!-- FORMULARIO. Lo envía Web3Forms (la clave está en contacto.js) a tu correo.
-           (Lo de abajo sobre FormSubmit solo sirve si un día vacías esa clave.)
-           La PRIMERA vez que alguien lo use, te llegará un correo de FormSubmit
-           para «activar» el formulario: ábrelo y pulsa el botón. Solo una vez.
-           Si cambias de correo, cámbialo en "action" (y abajo, en el correo visible). -->
-      <form class="formulario" novalidate action="https://formsubmit.co/genisolive.webs@gmail.com" method="POST" data-ajax="https://formsubmit.co/ajax/genisolive.webs@gmail.com">
+      <!-- FORMULARIO. Lo envía Web3Forms a tu correo (la clave está en contacto.js).
+           Si un día cambias de correo, cámbialo en web3forms.com y aquí abajo, en el correo visible. -->
+      <form class="formulario" novalidate action="https://api.web3forms.com/submit" method="POST">
         <div class="campo">
           <label for="f-nombre" data-i18n="formNombre">Tu nombre</label>
           <input id="f-nombre" name="nom" type="text" autocomplete="name" required maxlength="80">
@@ -409,12 +406,10 @@
           <input type="checkbox" name="privacitat" value="acceptada" required>
           <span data-i18n="formPrivacidad">He leído la <a href='/avis-legal/#es-privacidad'>política de privacidad</a> y acepto que uses estos datos para responderme.</span>
         </label>
-        <!-- Trampa para robots: las personas no lo ven (si se rellena, FormSubmit no lo envía) -->
-        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Trampa para robots: las personas no la ven. Si un robot la marca,
+             Web3Forms descarta el mensaje (y contacto.js ni lo envía). -->
+        <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="Nuevo mensaje desde la web">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://genisolive.github.io/es/?enviat=1#contacto">
         <button type="button" class="boton-blanco boton-enviar"><span data-i18n="formEnviar">Enviar</span></button>
         <p class="formulario-estado" role="status" aria-live="polite"></p>
       </form>
@@ -426,21 +421,23 @@
         <button type="button" class="copiar" data-copiar="genisolive.webs@gmail.com"><span class="copiar-texto" data-i18n="copiar">Copiar</span></button>
       </p>
     </section>
-  </main>
 
-  <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js) -->
-  <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Hablemos</a>
+    <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js).
+         Va dentro de <main> para que los lectores de pantalla lo encuentren en su sitio. -->
+    <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Hablemos</a>
+  </main>
 
   <footer>
     <p data-i18n="pie">© 2026 Genís Olivé Fernández · Hecho a mano (y con IA)</p>
     <p><a href="/avis-legal/#es" class="enlace-legal" data-i18n="avisLegal">Aviso legal y privacidad</a></p>
   </footer>
 
-  <script src="/idioma.js?v=27"></script>
+  <script src="/idioma.js?v=28"></script>
+  <script src="/demos.js?v=1"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
-  <script src="/contacto.js?v=6"></script>
+  <script src="/contacto.js?v=7"></script>
 </body>
 </html>

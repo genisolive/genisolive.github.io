@@ -59,9 +59,10 @@ for (const [idioma, datos] of Object.entries(idiomas)) {
   html = html.replace(/data-idioma="(\w+)" aria-pressed="(true|false)"/g,
     (_, boton) => `data-idioma="${boton}" aria-pressed="${boton === idioma}"`);
 
-  // 5. Les demos s'obren en el mateix idioma. Cafeteria, hamburgueseria i perruqueria amb ?lang=;
-  //    el restaurant té una adreça per idioma (/restaurante/, /restaurante/es/, /restaurante/en/)
-  html = html.replace(/(src|href)="\/(cafeteria|hamburgueseria|peluqueria)\/"/g, `$1="/$2/?lang=${idioma}"`);
+  // 5. Les demos (el mòbil i l'enllaç) s'obren en el mateix idioma que la pàgina.
+  //    Cafeteria, perruqueria i hamburgueseria amb ?lang=; el restaurant té una adreça per idioma
+  //    (/restaurante/, /restaurante/es/, /restaurante/en/)
+  html = html.replace(/(src|href)="\/(cafeteria|peluqueria|hamburgueseria)\/"/g, `$1="/$2/?lang=${idioma}"`);
   if (idioma !== "ca") html = html.replace(/(src|href)="\/restaurante\/"/g, `$1="/restaurante/${idioma}/"`);
 
   // 6. L'avís legal s'obre en el mateix idioma (/avis-legal/#es, #en)
