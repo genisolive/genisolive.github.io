@@ -13,12 +13,15 @@ const formatHora = (h) => `${Math.floor(h)}:${h % 1 ? "30" : "00"}`;
 
 // L'hora de BARCELONA, encara que qui mira la web sigui a Londres o Nova York.
 // (Abans fèiem servir l'hora de l'ordinador de qui mira, i això fallava.)
+// El "rellotge" de Barcelona es crea una sola vegada (crear-lo costa una mica)
+let rellotgeBarcelona;
 function araABarcelona() {
-  const parts = new Intl.DateTimeFormat("en-GB", {
+  rellotgeBarcelona ||= new Intl.DateTimeFormat("en-GB", {
     timeZone: "Europe/Madrid",
     year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-  }).formatToParts(new Date());
+  });
+  const parts = rellotgeBarcelona.formatToParts(new Date());
   const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
   const data = `${p.year}-${p.month}-${p.day}`;            // "2026-12-16"
   return { data, dia: diaDeLaSetmana(data), hora: +p.hour + p.minute / 60 };
@@ -50,14 +53,18 @@ function idiomaInicial() {
 let idioma = idiomaInicial();
 const t = (clau) => textos[idioma][clau];
 
-function posarIdioma(nou) {
+// "inici" = la primera vegada, en obrir la web. Si l'idioma és el català, els textos
+// ja són al HTML: no els tornem a escriure (així la web està llesta abans).
+function posarIdioma(nou, inici = false) {
   idioma = nou;
-  document.documentElement.lang = nou;
-  document.title = t("titol");
-  document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
-  document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
-  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
-  document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  if (!(inici && nou === "ca")) {
+    document.documentElement.lang = nou;
+    document.title = t("titol");
+    document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t(el.dataset.i18nAria)); });
+  }
   document.querySelectorAll("[data-idioma]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.idioma === nou));
   actualitzarEstat();
   pintarCarta();
@@ -286,11 +293,11 @@ function revisarBarra() {
 const demanarRevisio = () => { if (!mirantBarra) { mirantBarra = true; requestAnimationFrame(revisarBarra); } };
 window.addEventListener("scroll", demanarRevisio, { passive: true });
 window.addEventListener("resize", demanarRevisio);
-revisarBarra();
+demanarRevisio();   // al següent fotograma: no fem esperar la càrrega de la web
 window.addEventListener("load", revisarBarra);
 
 // ===== Comencem =====
-posarIdioma(idioma);
+posarIdioma(idioma, true);
 
 // ===== BOLA QUE LLISCA (idiomes i pestanyes de la carta) =====
 // Com al portafoli: en triar un idioma o una pestanya, la bola de color
@@ -310,14 +317,15 @@ function bolaQueLlisca(grup, atribut) {
     bola.style.transform = `translate(${actiu.offsetLeft}px, ${actiu.offsetTop}px)`;
     if (!animar) { bola.offsetWidth; bola.style.transition = ""; }
   };
-  colocar(false);
-  new MutationObserver(() => colocar(true)).observe(grup, { attributes: true, subtree: true, attributeFilter: [atribut] });
+  // La primera vegada, al següent fotograma (quan el navegador ja ha col·locat la pàgina)
   let pendent = false;
   const recolocar = () => {
     if (pendent) return;
     pendent = true;
     requestAnimationFrame(() => { pendent = false; colocar(false); });
   };
+  recolocar();
+  new MutationObserver(() => colocar(true)).observe(grup, { attributes: true, subtree: true, attributeFilter: [atribut] });
   window.addEventListener("resize", recolocar);
   if (document.fonts) document.fonts.ready.then(recolocar);
 }
