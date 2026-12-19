@@ -25,6 +25,9 @@
    1. VARIABLES
    ========================================================= */
 :root {
+  /* La foto de la montaña (portada, precios y contacto). En el móvil se cambia
+     por un recorte más pequeño (ver "6. MÓVIL"): pesa menos y carga antes. */
+  --foto-montana: image-set(url("assets/fondo.webp") type("image/webp"), url("assets/fondo.jpg") type("image/jpeg"));
   --verde: #3d7a2a;         /* color principal (sale de la foto) */
   --texto: #142019;
   --suave: #5d6b62;
@@ -309,7 +312,7 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   background: #cfd6cf url("assets/fondo.jpg") center 30% / cover no-repeat;
   /* Los navegadores modernos usan la versión WebP, que pesa menos */
-  background-image: image-set(url("assets/fondo.webp") type("image/webp"), url("assets/fondo.jpg") type("image/jpeg"));
+  background-image: var(--foto-montana);
 }
 /* Capa encima de la foto: oscurece un poco arriba (para el menú)
    y abajo (para que la foto "termine" suave) */
@@ -510,7 +513,7 @@ h2 {
     url("assets/fondo.jpg") center 75% / cover no-repeat;
   background-image:
     linear-gradient(180deg, #f2f4f0 0%, rgba(242,244,240,0.55) 22%, rgba(242,244,240,0.35) 55%, rgba(242,244,240,0.7) 85%, #f2f4f0 100%),
-    image-set(url("assets/fondo.webp") type("image/webp"), url("assets/fondo.jpg") type("image/jpeg"));
+    var(--foto-montana);
   scroll-margin-top: 0;
 }
 .precios {
@@ -912,7 +915,7 @@ details[open] summary::after { transform: rotate(45deg); }
     url("assets/fondo.jpg") center 60% / cover;
   background-image:
     linear-gradient(rgba(16,26,20,0.55), rgba(16,26,20,0.75)),
-    image-set(url("assets/fondo.webp") type("image/webp"), url("assets/fondo.jpg") type("image/jpeg"));
+    var(--foto-montana);
 }
 .contacto h2 { margin: 0 auto; }
 .contacto p { opacity: 0.85; margin: 14px auto 28px; max-width: 46ch; }
@@ -1083,6 +1086,10 @@ footer p + p { margin-top: 6px; }
   /* En el móvil movemos la foto para que el texto quede sobre la niebla */
   /* En el móvil enseñamos más montaña (antes salía casi todo niebla y se veía muy blanco) */
   .portada { background-position: 62% center; }
+  /* Recorte de la foto para el móvil: 1300 px de ancho en vez de 2000 (190 KB en vez de 263).
+     Las posiciones de 43,5% hacen que se vea exactamente el mismo trozo que antes. */
+  :root { --foto-montana: url("assets/fondo-movil.webp"); }
+  .contacto { background-position: 0 0, 43.5% 60%; }
   /* El halo blanco detrás del texto, más suave para que se vea la foto */
   .contenido::before { inset: 4% -10%; background: radial-gradient(closest-side, rgba(244,247,242,0.72) 30%, rgba(244,247,242,0)); }
 
@@ -1122,7 +1129,7 @@ footer p + p { margin-top: 6px; }
     height: 1100px;            /* alto fijo: no cambia aunque la sección crezca */
     background:
       linear-gradient(180deg, #f2f4f0 0%, rgba(242,244,240,0.5) 18%, rgba(242,244,240,0.35) 55%, rgba(242,244,240,0.8) 85%, #f2f4f0 100%),
-      url("assets/fondo.webp") center 75% / cover no-repeat;
+      url("assets/fondo-movil.webp") 43.5% 75% / cover no-repeat;
     will-change: transform;    /* capa aparte: el móvil la pinta una vez y ya */
     pointer-events: none;
   }
