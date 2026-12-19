@@ -34,8 +34,12 @@ function sumarDies(data, n) {
 
 // ===== 2. IDIOMES =====
 // Ordre: el que tria la persona > el de l'enllaç (?lang=es) > el del navegador
+// Alguns navegadors (mode privat, iframes) no deixen guardar res: no ha de petar
+function llegirGuardat(clau) { try { return localStorage.getItem(clau); } catch { return null; } }
+function guardar(clau, valor) { try { localStorage.setItem(clau, valor); } catch { /* res */ } }
+
 function idiomaInicial() {
-  const triat = localStorage.getItem("tassa-idioma");
+  const triat = llegirGuardat("tassa-idioma");
   const enllac = new URLSearchParams(location.search).get("lang");
   const navegador = (navigator.language || "ca").slice(0, 2);
   for (const opcio of [enllac, triat]) if (textos[opcio]) return opcio;
@@ -63,7 +67,7 @@ function posarIdioma(nou) {
 
 document.querySelectorAll("[data-idioma]").forEach((boto) => {
   boto.addEventListener("click", () => {
-    localStorage.setItem("tassa-idioma", boto.dataset.idioma);
+    guardar("tassa-idioma", boto.dataset.idioma);
     posarIdioma(boto.dataset.idioma);
   });
 });
@@ -84,9 +88,13 @@ function actualitzarEstat() {
       : t("tancat")(formatHora(horari[(dia + 1) % 7][0]));
     estat.classList.add("tancat");
   }
-  // Ressalta el dia d'avui a la taula d'horari
+  // Ressalta el dia d'avui a la taula d'horari, amb color i amb la paraula «avui»
+  // (no només amb color: així també ho entén qui no distingeix bé els colors)
   document.querySelectorAll(".horari tr").forEach((fila) => {
-    fila.classList.toggle("avui", fila.dataset.dies.split(",").includes(String(dia)));
+    const esAvui = fila.dataset.dies.split(",").includes(String(dia));
+    fila.classList.toggle("avui", esAvui);
+    fila.querySelector(".etiqueta-avui")?.remove();
+    if (esAvui) fila.cells[0].insertAdjacentHTML("beforeend", ` <span class="etiqueta-avui">${t("avui")}</span>`);
   });
 }
 // Si algú deixa la web oberta, s'actualitza cada minut i en tornar a la pestanya
@@ -105,7 +113,7 @@ function pintarCarta() {
   llista.innerHTML = carta[pestanya].map((plat) => `
     <li class="plat${plat.destacat ? " destacat" : ""}">
       <div>
-        <p class="plat-nom">${plat.nom[i]}${plat.al ? ` <span class="alergens">${plat.al}</span>` : ""}</p>
+        <p class="plat-nom">${plat.nom[i]}${plat.al ? ` <span class="alergens">${plat.al}</span>` : ""}${plat.vega ? ` <span class="vega">${t("vega")}</span>` : ""}</p>
         ${plat.desc ? `<p class="plat-desc">${plat.desc[i]}</p>` : ""}
       </div>
       <p class="preu">${plat.preu} €</p>
@@ -113,15 +121,25 @@ function pintarCarta() {
   avisCarta.textContent = t(avisos[pestanya]);
   document.querySelectorAll(".pestanyes [data-tab]").forEach((b) => {
     b.setAttribute("aria-selected", b.dataset.tab === pestanya);
+    b.tabIndex = b.dataset.tab === pestanya ? 0 : -1;   // amb el tabulador s'entra només a la pestanya activa
   });
   llista.parentElement.setAttribute("aria-labelledby", "tab-" + pestanya);
 }
 
-// Pestanyes i també el segell "Brunch cada diumenge" de la portada
-document.querySelectorAll("[data-tab]").forEach((boto) => {
+// Pestanyes: amb un clic, o amb les fletxes del teclat (com unes pestanyes de veritat)
+const botonsPestanya = [...document.querySelectorAll(".pestanyes [data-tab]")];
+botonsPestanya.forEach((boto, n) => {
   boto.addEventListener("click", () => {
     pestanya = boto.dataset.tab;
     pintarCarta();
+  });
+  boto.addEventListener("keydown", (e) => {
+    const salts = { ArrowRight: 1, ArrowLeft: -1, Home: -n, End: botonsPestanya.length - 1 - n };
+    if (!(e.key in salts)) return;
+    e.preventDefault();
+    const seguent = botonsPestanya[(n + salts[e.key] + botonsPestanya.length) % botonsPestanya.length];
+    seguent.focus();
+    seguent.click();
   });
 });
 
@@ -150,9 +168,9 @@ function horesDisponibles(data) {
 function pintarHores() {
   const abans = campHora.value;
   const hores = horesDisponibles(campDia.value);
-  campHora.innerHTML = hores.length
-    ? hores.map((h) => `<option${h === abans ? " selected" : ""}>${h}</option>`).join("")
-    : "<option value=''>—</option>";
+  // La primera opció és «Tria l'hora»: així ningú envia una hora sense voler
+  campHora.innerHTML = `<option value="">${hores.length ? t("triaHora") : "—"}</option>` +
+    hores.map((h) => `<option${h === abans ? " selected" : ""}>${h}</option>`).join("");
 }
 
 function pintarPersones() {
@@ -176,9 +194,13 @@ form.addEventListener("submit", (e) => {
   e.preventDefault();
   error.textContent = "";
   const nom = document.getElementById("r-nom").value.trim();
-  if (!campDia.value || campDia.value < campDia.min || !campHora.value) {
+  if (!campDia.value || campDia.value < campDia.min) {
     error.textContent = t("errDia");
     return campDia.focus();
+  }
+  if (!campHora.value) {
+    error.textContent = t("errHora");
+    return campHora.focus();
   }
   if (!nom) {
     error.textContent = t("errNom");
@@ -233,10 +255,39 @@ document.querySelectorAll(".foto img, .portada-foto").forEach((img) => {
   if (img.complete && img.naturalWidth === 0 && img.loading !== "lazy") amagar();
 });
 
-// ===== 8. DINS DEL MÒBIL DEL PORTAFOLI =====
-// Quan la web es veu dins l'iPhone dibuixat del portafoli, deixem espai
-// a dalt perquè la "Dynamic Island" no tapi el logo.
-if (window.self !== window.top) document.documentElement.classList.add("en-marc");
+// ===== 8. MAPA: només quan la persona el demana =====
+// El mapa de Google posa galetes (cookies). Per això no es carrega sol:
+// primer surt un botó i, en prémer-lo, posem el mapa.
+document.getElementById("mapa-boto").addEventListener("click", () => {
+  const mapa = document.createElement("iframe");
+  mapa.className = "mapa";
+  mapa.title = t("onSom");
+  mapa.src = "https://maps.google.com/maps?q=Gr%C3%A0cia%2C%20Barcelona&z=15&output=embed";
+  document.getElementById("mapa").replaceWith(mapa);
+});
+
+// ===== 9. BARRA DE BAIX (MÒBIL) =====
+// En mòbils petits (iPhone SE), la barra tapava el botó «Reserva» de la portada.
+// Mentre la barra i aquest botó es toquen, amaguem la barra (el botó ja fa la mateixa feina).
+const barraMobil = document.querySelector(".barra-mobil");
+const ctaPortada = document.querySelector(".barra-cta");
+let mirantBarra = false;
+function revisarBarra() {
+  mirantBarra = false;
+  const estil = getComputedStyle(barraMobil);
+  if (estil.display === "none") return;           // a l'ordinador no hi ha barra
+  const cta = ctaPortada.getBoundingClientRect();
+  // On és la barra quan es veu (sense comptar l'animació d'amagar-la)
+  const baixBarra = window.innerHeight - parseFloat(estil.bottom);
+  const dalt = baixBarra - barraMobil.offsetHeight;
+  const toca = cta.bottom > dalt - 8 && cta.top < baixBarra;
+  barraMobil.classList.toggle("amagada", toca);
+}
+const demanarRevisio = () => { if (!mirantBarra) { mirantBarra = true; requestAnimationFrame(revisarBarra); } };
+window.addEventListener("scroll", demanarRevisio, { passive: true });
+window.addEventListener("resize", demanarRevisio);
+revisarBarra();
+window.addEventListener("load", revisarBarra);
 
 // ===== Comencem =====
 posarIdioma(idioma);
