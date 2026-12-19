@@ -11,7 +11,7 @@ const plazas = 3;
 const textos = {
   ca: {
     titulo: "Dissenyador web a Barcelona per a comerços · Genís Olivé",
-    descripcion: "Disseny de pàgines web a Barcelona per a bars, restaurants i comerços: ràpides, pensades per al mòbil i en 3 idiomes. Preu tancat i tracte directe amb mi, sense agència.",
+    descripcion: "Disseny de pàgines web a Barcelona per a bars, restaurants i comerços: ràpides, pensades per al mòbil i en català, castellà o anglès. Preu tancat i tracte directe amb mi, sense agència.",
     saltar: "Salta al contingut",
     // --- Menú ---
     menuProyectos: "Projectes",
@@ -24,7 +24,7 @@ const textos = {
     // --- Portada ---
     insignia: "Disseny web a Barcelona",
     h1: "Webs professionals<br>per al teu negoci",
-    subtitulo: "Ràpides, pensades per al mòbil i en català, castellà i anglès. Perquè els teus clients sàpiguen on ets, quan obres i com trucar-te.",
+    subtitulo: "Ràpides, pensades per al mòbil i en català, castellà o anglès (o en tots tres). Perquè els teus clients sàpiguen on ets, quan obres i com trucar-te.",
     verProyectos: "Veure projectes",
     hablemos: "Parlem-ne",
     // --- Projectes ---
@@ -45,10 +45,10 @@ const textos = {
     porque2Texto: "Els teus clients et busquen des del mòbil. La teva web tindrà botons per trucar, reservar i saber com arribar-hi.",
     porque3Titulo: "Preu tancat",
     porque3Texto: "Saps què pagues des del principi. Sense quotes sorpresa.",
-    porque4Titulo: "En 3 idiomes",
-    porque4Texto: "Català, castellà i anglès, perquè t'entenguin els veïns i els turistes.",
+    porque4Titulo: "En el teu idioma",
+    porque4Texto: "Català, castellà o anglès. Amb la Web Completa, tots tres, perquè t'entenguin els veïns i els turistes.",
     cifra1: "<strong>200 €</strong><span>la Web Bàsica, pagament únic</span>",
-    cifra2: "<strong>7–10 dies</strong><span>fins que és a internet</span>",
+    cifra2: "<strong>7–10 dies</strong><span>a internet des que tinc el material</span>",
     cifra3: "<strong>0 €</strong><span>d'allotjament</span>",
     cifra4: "<strong>1 persona</strong><span>que t'atén: jo</span>",
     fraseClientes: "Una web no és per quedar bé. És perquè qui et troba al mòbil acabi sent client teu: que et truqui, et reservi taula o entri per la porta.",
@@ -76,7 +76,7 @@ const textos = {
     f8: "<span>Dia 9–10</span><span>Publicació i segon pagament (50 %). La web ja és a internet.</span><span>La teva web en línia i l'accés a tot.</span>",
     f9: "<span>Entrega</span><span>Mini classe (15 min) per canviar textos i preus.</span><span>Una guia curta per no oblidar-ho.</span>",
     f10: "<span>30 dies</span><span>Seguiment: si alguna cosa falla, l'arreglo gratis.</span><span>Tranquil·litat.</span>",
-    flujoHerramientas: "Faig servir eines modernes, inclosa la intel·ligència artificial, per treballar més ràpid, i reviso cada detall a mà. La teva web s'allotja a GitHub Pages: ràpida, segura i sense cost d'allotjament.",
+    flujoHerramientas: "Faig servir eines modernes, inclosa la intel·ligència artificial, per treballar més ràpid, i reviso cada detall a mà. La teva web s'allotja en un servei professional, ràpid i segur, sense cost d'allotjament.",
     // --- Garantia ---
     garantiaTitulo: "Treballes sense risc",
     g1: "<strong>Primer la veus, després pagues.</strong> T'ensenyo una primera versió de la teva web. Si no et convenç, no pagues res.",
@@ -89,7 +89,7 @@ const textos = {
     precioUnico: "pagament únic",
     p1Etiqueta: "Per començar",
     p1Nombre: "Web Bàsica",
-    p1Lista: "<li>Una pàgina amb tot: qui sou, serveis, horari i mapa</li><li>Botons de trucar i «Com arribar-hi»</li><li>Perfecta al mòbil</li><li>Publicada a internet</li><li>2 rondes de canvis</li>",
+    p1Lista: "<li>Una pàgina amb tot: qui sou, serveis, horari i mapa</li><li>Botons de trucar i «Com arribar-hi»</li><li>Perfecta al mòbil</li><li>En un idioma: el que triïs</li><li>Publicada a internet</li><li>2 rondes de canvis</li>",
     p2Etiqueta: "La més completa",
     p2Nombre: "Web Completa",
     p2Lista: "<li>Tot el de la Bàsica</li><li>Diverses seccions: carta o catàleg, galeria de fotos, ressenyes</li><li>Formulari de contacte o de reserves</li><li>Fins a 3 idiomes (català, castellà, anglès)</li><li>Preparada per sortir a Google (SEO local)</li><li>3 rondes de canvis</li>",
@@ -97,7 +97,7 @@ const textos = {
     p3Nombre: "Manteniment",
     p3Unidad: "al mes",
     p3Lista: "<li>Canvis de preus, horaris, carta o fotos, fins a 10 canvis al mes</li><li>Reviso que tot funcioni</li><li>Sense permanència: ho deixes quan vulguis</li>",
-    preciosNota: "El preu te'l dic tancat i per escrit abans de començar. Pagues la meitat quan aproves la primera versió i l'altra meitat a l'entrega, per Bizum o transferència.",
+    preciosNota: "La Web Completa costa 300 o 350 € segons quantes seccions i idiomes porti. El preu te'l dic tancat i per escrit abans de començar. Pagues la meitat quan aproves la primera versió i l'altra meitat a l'entrega, per Bizum o transferència.",
     ofertaTitulo: "Oferta per als meus 3 primers clients",
     ofertaTexto: "Web Bàsica a <strong>150 €</strong> (en lloc de 200 €) a canvi de dues coses: una ressenya sincera a Google i permís per ensenyar la teva web aquí.",
     ofertaPlazas: `Queden <strong>${plazas}</strong> places`,
@@ -148,7 +148,7 @@ const textos = {
   },
   es: {
     titulo: "Diseñador web en Barcelona para comercios · Genís Olivé",
-    descripcion: "Diseño de páginas web en Barcelona para bares, restaurantes y comercios: rápidas, pensadas para el móvil y en 3 idiomas. Precio cerrado y trato directo conmigo, sin agencia.",
+    descripcion: "Diseño de páginas web en Barcelona para bares, restaurantes y comercios: rápidas, pensadas para el móvil y en catalán, castellano o inglés. Precio cerrado y trato directo conmigo, sin agencia.",
     saltar: "Saltar al contenido",
     // --- Menú ---
     menuProyectos: "Proyectos",
@@ -161,7 +161,7 @@ const textos = {
     // --- Portada ---
     insignia: "Diseño web en Barcelona",
     h1: "Webs profesionales<br>para tu negocio",
-    subtitulo: "Rápidas, pensadas para el móvil y en catalán, castellano e inglés. Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.",
+    subtitulo: "Rápidas, pensadas para el móvil y en catalán, castellano o inglés (o en los tres). Para que tus clientes sepan dónde estás, cuándo abres y cómo llamarte.",
     verProyectos: "Ver proyectos",
     hablemos: "Hablemos",
     // --- Proyectos ---
@@ -182,10 +182,10 @@ const textos = {
     porque2Texto: "Tus clientes te buscan desde el móvil. Tu web tendrá botones para llamar, reservar y saber cómo llegar.",
     porque3Titulo: "Precio cerrado",
     porque3Texto: "Sabes lo que pagas desde el principio. Sin cuotas sorpresa.",
-    porque4Titulo: "En 3 idiomas",
-    porque4Texto: "Catalán, castellano e inglés, para que te entiendan los vecinos y los turistas.",
+    porque4Titulo: "En tu idioma",
+    porque4Texto: "Catalán, castellano o inglés. Con la Web Completa, los tres, para que te entiendan los vecinos y los turistas.",
     cifra1: "<strong>200 €</strong><span>la Web Básica, pago único</span>",
-    cifra2: "<strong>7–10 días</strong><span>hasta que está en internet</span>",
+    cifra2: "<strong>7–10 días</strong><span>en internet desde que tengo el material</span>",
     cifra3: "<strong>0 €</strong><span>de alojamiento</span>",
     cifra4: "<strong>1 persona</strong><span>que te atiende: yo</span>",
     fraseClientes: "Una web no es para quedar bien. Es para que quien te encuentra en el móvil acabe siendo tu cliente: que te llame, te reserve mesa o entre por la puerta.",
@@ -213,7 +213,7 @@ const textos = {
     f8: "<span>Día 9–10</span><span>Publicación y segundo pago (50 %). La web ya está en internet.</span><span>Tu web en línea y el acceso a todo.</span>",
     f9: "<span>Entrega</span><span>Mini clase (15 min) para cambiar textos y precios.</span><span>Una guía corta para no olvidarlo.</span>",
     f10: "<span>30 días</span><span>Seguimiento: si algo falla, lo arreglo gratis.</span><span>Tranquilidad.</span>",
-    flujoHerramientas: "Uso herramientas modernas, incluida la inteligencia artificial, para trabajar más rápido, y reviso cada detalle a mano. Tu web se aloja en GitHub Pages: rápida, segura y sin coste de alojamiento.",
+    flujoHerramientas: "Uso herramientas modernas, incluida la inteligencia artificial, para trabajar más rápido, y reviso cada detalle a mano. Tu web se aloja en un servicio profesional, rápido y seguro, sin coste de alojamiento.",
     // --- Garantía ---
     garantiaTitulo: "Trabajas sin riesgo",
     g1: "<strong>Primero lo ves, después pagas.</strong> Te enseño una primera versión de tu web. Si no te convence, no pagas nada.",
@@ -226,7 +226,7 @@ const textos = {
     precioUnico: "pago único",
     p1Etiqueta: "Para empezar",
     p1Nombre: "Web Básica",
-    p1Lista: "<li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>Publicada en internet</li><li>2 rondas de cambios</li>",
+    p1Lista: "<li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>En un idioma: el que elijas</li><li>Publicada en internet</li><li>2 rondas de cambios</li>",
     p2Etiqueta: "La más completa",
     p2Nombre: "Web Completa",
     p2Lista: "<li>Todo lo de la Básica</li><li>Varias secciones: carta o catálogo, galería de fotos, reseñas</li><li>Formulario de contacto o de reservas</li><li>Hasta 3 idiomas (catalán, castellano, inglés)</li><li>Preparada para salir en Google (SEO local)</li><li>3 rondas de cambios</li>",
@@ -234,7 +234,7 @@ const textos = {
     p3Nombre: "Mantenimiento",
     p3Unidad: "al mes",
     p3Lista: "<li>Cambios de precios, horarios, carta o fotos, hasta 10 cambios al mes</li><li>Reviso que todo funcione</li><li>Sin permanencia: lo dejas cuando quieras</li>",
-    preciosNota: "El precio te lo digo cerrado y por escrito antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar, por Bizum o transferencia.",
+    preciosNota: "La Web Completa cuesta 300 o 350 € según cuántas secciones e idiomas lleve. El precio te lo digo cerrado y por escrito antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar, por Bizum o transferencia.",
     ofertaTitulo: "Oferta para mis 3 primeros clientes",
     ofertaTexto: "Web Básica a <strong>150 €</strong> (en vez de 200 €) a cambio de dos cosas: una reseña sincera en Google y permiso para enseñar tu web aquí.",
     ofertaPlazas: `Quedan <strong>${plazas}</strong> plazas`,
@@ -285,7 +285,7 @@ const textos = {
   },
   en: {
     titulo: "Web designer in Barcelona for local businesses · Genís Olivé",
-    descripcion: "Websites for bars, restaurants and shops in Barcelona: fast, built for mobile and in 3 languages. A fixed price, and you deal directly with me, not an agency.",
+    descripcion: "Websites for bars, restaurants and shops in Barcelona: fast, built for mobile and in Catalan, Spanish or English. A fixed price, and you deal directly with me, not an agency.",
     saltar: "Skip to content",
     // --- Menu ---
     menuProyectos: "Projects",
@@ -298,7 +298,7 @@ const textos = {
     // --- Hero ---
     insignia: "Web design in Barcelona",
     h1: "Professional websites<br>for your business",
-    subtitulo: "Fast, built for phones and in Catalan, Spanish and English. So your customers know where you are, when you're open and how to call you.",
+    subtitulo: "Fast, built for phones and in Catalan, Spanish or English (or all three). So your customers know where you are, when you're open and how to call you.",
     verProyectos: "See my work",
     hablemos: "Let's talk",
     // --- Projects ---
@@ -319,10 +319,10 @@ const textos = {
     porque2Texto: "Your customers look you up on their phone. Your website will have buttons to call, book and get directions.",
     porque3Titulo: "Fixed price",
     porque3Texto: "You know the price from day one. No surprise fees.",
-    porque4Titulo: "In 3 languages",
-    porque4Texto: "Catalan, Spanish and English, for locals and tourists alike.",
+    porque4Titulo: "In your language",
+    porque4Texto: "Catalan, Spanish or English. With the Complete Website, all three, for locals and tourists alike.",
     cifra1: "<strong>€200</strong><span>for the Basic Website, one-off</span>",
-    cifra2: "<strong>7–10 days</strong><span>until it's online</span>",
+    cifra2: "<strong>7–10 days</strong><span>online once I have your material</span>",
     cifra3: "<strong>€0</strong><span>for hosting</span>",
     cifra4: "<strong>1 person</strong><span>looking after you: me</span>",
     fraseClientes: "A website isn't there to look nice. It's there so that whoever finds you on their phone ends up as your customer: they call, book a table or walk through the door.",
@@ -350,7 +350,7 @@ const textos = {
     f8: "<span>Days 9–10</span><span>Launch and second payment (50%). Your website is online.</span><span>Your live website and access to everything.</span>",
     f9: "<span>Handover</span><span>A short lesson (15 min) on editing text and prices.</span><span>A short guide to keep.</span>",
     f10: "<span>30 days</span><span>Follow-up: if anything breaks, I fix it for free.</span><span>Peace of mind.</span>",
-    flujoHerramientas: "I use modern tools, including AI, to work faster, and I check every detail by hand. Your website is hosted on GitHub Pages: fast, secure and free to host.",
+    flujoHerramientas: "I use modern tools, including AI, to work faster, and I check every detail by hand. Your website is hosted on a professional service: fast, secure and free to host.",
     // --- Guarantee ---
     garantiaTitulo: "No risk for you",
     g1: "<strong>See it first, pay later.</strong> I show you a first version of your website. If you don't like it, you pay nothing.",
@@ -363,7 +363,7 @@ const textos = {
     precioUnico: "one-off payment",
     p1Etiqueta: "To get started",
     p1Nombre: "Basic Website",
-    p1Lista: "<li>One page with everything: who you are, services, opening hours and map</li><li>Call and “Get directions” buttons</li><li>Works perfectly on phones</li><li>Published online</li><li>2 rounds of changes</li>",
+    p1Lista: "<li>One page with everything: who you are, services, opening hours and map</li><li>Call and “Get directions” buttons</li><li>Works perfectly on phones</li><li>In one language of your choice</li><li>Published online</li><li>2 rounds of changes</li>",
     p2Etiqueta: "Most complete",
     p2Nombre: "Complete Website",
     p2Lista: "<li>Everything in Basic</li><li>Several sections: menu or catalogue, photo gallery, reviews</li><li>Contact or booking form</li><li>Up to 3 languages (Catalan, Spanish, English)</li><li>Set up to show on Google (local SEO)</li><li>3 rounds of changes</li>",
@@ -371,7 +371,7 @@ const textos = {
     p3Nombre: "Maintenance",
     p3Unidad: "per month",
     p3Lista: "<li>Updates to prices, hours, menu or photos, up to 10 a month</li><li>I check that everything works</li><li>No contract: stop whenever you like</li>",
-    preciosNota: "I give you a fixed price in writing before I start. You pay half when you approve the first version and the rest on delivery, by Bizum or bank transfer.",
+    preciosNota: "The Complete Website costs €300 or €350 depending on how many sections and languages it has. I give you a fixed price in writing before I start. You pay half when you approve the first version and the rest on delivery, by Bizum or bank transfer.",
     ofertaTitulo: "Offer for my first 3 clients",
     ofertaTexto: "Basic Website for <strong>€150</strong> (instead of €200) in return for two things: an honest Google review and permission to show your website here.",
     ofertaPlazas: `<strong>${plazas}</strong> spots left`,
@@ -447,14 +447,24 @@ function cambiarIdioma(idioma) {
     enlace.href = `mailto:${enlace.dataset.correo}?subject=${encodeURIComponent(t.asuntoCorreo)}`;
   });
 
-  // El aviso legal, el asunto y la página de vuelta del formulario, en el idioma elegido
+  // Las 4 demos (el enlace y el móvil de dentro) se abren en el idioma elegido.
+  // Antes se quedaban en catalán si la página se traducía sola.
+  document.querySelectorAll(".proyectos-grid a.destacado").forEach((enlace) => {
+    const demo = enlace.getAttribute("href").split("?")[0];
+    enlace.href = `${demo}?lang=${idioma}`;
+    const iframe = enlace.querySelector("iframe");
+    if (!iframe) return;
+    iframe.dataset.src = `${demo}?lang=${idioma}`;
+    // Si el móvil ya estaba cargado, lo recargamos en el idioma nuevo
+    if (iframe.getAttribute("src")) iframe.src = iframe.dataset.src;
+  });
+
+  // El aviso legal y el asunto del formulario, en el idioma elegido
   document.querySelectorAll(".enlace-legal").forEach((enlace) => {
     enlace.href = idioma === "ca" ? "/avis-legal/" : `/avis-legal/#${idioma}`;
   });
   const asunto = document.querySelector('.formulario [name="_subject"]');
   if (asunto) asunto.value = t.asuntoFormulario;
-  const vuelta = document.querySelector('.formulario [name="_next"]');
-  if (vuelta) vuelta.value = `https://genisolive.github.io${idioma === "ca" ? "/" : `/${idioma}/`}?enviat=1#contacto`;
 
   // Marca el botón del idioma activo
   document.querySelectorAll("[data-idioma]").forEach((boton) => {
