@@ -14,7 +14,9 @@
   <link rel="preload" as="font" href="/assets/fonts/geist-latin.woff2" type="font/woff2" crossorigin>
   <!-- Precargamos la foto de fondo para que la portada aparezca rápido
        (WebP: pesa menos que el JPG con la misma calidad) -->
-  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp">
+  <!-- En el móvil (hasta 760 px) usamos un recorte más pequeño de la misma foto -->
+  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="/assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
 
   <!-- Dirección principal de la web (para que Google no vea copias) -->
   <link rel="canonical" href="https://genisolive.github.io/es/">
