@@ -6,6 +6,12 @@
    ===================================================================== */
 
 /* ============ 1. COLORS I LLETRES ============ */
+/* Les lletres són a la carpeta lletres/ (no es demanen a Google: més ràpid i més privat).
+   Són "variables": un sol fitxer serveix per a tots els gruixos. */
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("lletres/cormorant.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; font-display: swap; src: url("lletres/cormorant-cursiva.woff2") format("woff2"); }
+@font-face { font-family: "Jost"; font-style: normal; font-weight: 300 500; font-display: swap; src: url("lletres/jost.woff2") format("woff2"); }
+
 :root {
   --marfil: #f7f3ec;     /* fons */
   --blanc: #fffdf9;      /* seccions clares */
@@ -78,7 +84,7 @@ h1, h2, h3, .monograma, .peu-nom {
   padding: 22px var(--margen);
 }
 .monograma { font-size: 1.4rem; text-decoration: none; text-align: center; justify-self: start; line-height: 1; }
-.monograma small { display: block; margin-top: 4px; font-family: var(--text); font-size: 0.55rem; letter-spacing: 0.3em; }
+.monograma small { display: block; margin-top: 5px; font-family: var(--text); font-size: 0.75rem; letter-spacing: 0.28em; }
 .seccions { display: flex; gap: 34px; }
 .seccions a, .enllac-reserva {
   font-family: var(--titols);
@@ -96,8 +102,9 @@ h1, h2, h3, .monograma, .peu-nom {
 }
 .dreta { justify-self: end; display: flex; align-items: center; gap: 26px; }
 .idiomes { display: flex; gap: 4px; }
-.idiomes button { border: 0; background: none; padding: 4px 5px; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--suau); }
-.idiomes button[aria-pressed="true"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 5px; }
+.idiomes a { padding: 8px 6px; font-size: 0.8rem; letter-spacing: 0.14em; color: var(--suau); text-decoration: none; }
+.idiomes a[aria-current="true"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 5px; }
+@media (hover: hover) and (pointer: fine) { .idiomes a:hover { color: var(--tinta); } }
 .enllac-reserva { background-size: 100% 1px; }
 
 /* ============ 3. PORTADA ============ */
@@ -115,14 +122,13 @@ h1, h2, h3, .monograma, .peu-nom {
   font-size: clamp(3.4rem, 10.5vw, 10rem);
   line-height: 0.92;
   letter-spacing: 0.03em;
-  mix-blend-mode: multiply;   /* la lletra "es posa" damunt la foto */
 }
 .portada-foto {
   width: min(470px, 72vw);
   height: min(600px, 72vh);
   margin: clamp(-48px, -3.5vw, -24px) auto 0;
 }
-.portada-foto img { object-position: center 40%; }
+.portada-foto img { object-position: center 62%; }
 /* Boira clara a dalt de la foto: el nom (que trepitja la foto) es llegeix bé
    encara que la foto sigui fosca */
 .portada-foto { position: relative; }
@@ -135,6 +141,7 @@ h1, h2, h3, .monograma, .peu-nom {
 }
 
 .estat {
+  font-variant-numeric: lining-nums;
   position: absolute;
   left: var(--margen);
   top: 56%;
@@ -152,10 +159,11 @@ h1, h2, h3, .monograma, .peu-nom {
 @media (prefers-reduced-motion: no-preference) {
   .segell svg { animation: girar 32s linear infinite; }
   .portada h1, .portada .sobre { animation: apareixer 1000ms ease both; }
-  .portada-foto { animation: apareixer 1200ms 150ms ease both; }
+  .portada-foto { animation: apareixer 900ms ease both; }
 }
 @keyframes girar { to { transform: rotate(360deg); } }
-@keyframes apareixer { from { opacity: 0; transform: translateY(14px); } }
+/* Comença gairebé transparent (no del tot: així el navegador ja compta la foto com a pintada i la web puntua més ràpida) */
+@keyframes apareixer { from { opacity: 0.05; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ============ 4. SECCIONS ============ */
@@ -179,11 +187,11 @@ h1, h2, h3, .monograma, .peu-nom {
 
 /* ============ 5. LA CARTA: tipogràfica, com un paper ============ */
 .carta-grups {
-  max-width: 1000px;
+  max-width: 920px;
   margin: 56px auto 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0 48px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 56px 80px;
 }
 .grup h3 { font-size: 1.15rem; letter-spacing: 0.16em; padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--tinta); }
 .grup ul { list-style: none; }
@@ -191,18 +199,17 @@ h1, h2, h3, .monograma, .peu-nom {
 .plat { font-family: var(--titols); font-size: 1.25rem; line-height: 1.25; }
 .plat small { display: block; font-family: var(--text); font-size: 0.8rem; color: var(--suau); margin-top: 2px; }
 .punts { flex: 1; border-bottom: 1px dotted #bfae97; transform: translateY(-5px); min-width: 16px; }
-.preu { font-size: 0.95rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.preu { font-size: 0.95rem; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .nota-carta { margin-top: 44px; text-align: center; font-size: 0.88rem; color: var(--suau); }
 
 /* ============ 6. MENÚS: dues caixes rectes amb doble línia ============ */
+.menus-seccio { padding-top: clamp(24px, 4vw, 48px); }
 .menus {
-  padding-top: 0;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 18px;
   max-width: 1000px;
-  margin: 0 auto;
-  box-sizing: content-box;
+  margin: 48px auto 0;
 }
 .menu-caixa {
   text-align: center;
@@ -213,20 +220,37 @@ h1, h2, h3, .monograma, .peu-nom {
   background: var(--blanc);
 }
 .menu-caixa h3 { margin-top: 6px; font-size: 1.7rem; }
-.preu-gran { font-family: var(--titols); font-size: 3.4rem; font-weight: 300; line-height: 1; margin: 16px 0 18px; }
-.menu-caixa p:last-child { color: var(--suau); max-width: 40ch; margin: 0 auto; }
+.preu-gran { font-family: var(--titols); font-size: 3.4rem; font-weight: 300; line-height: 1; margin: 16px 0 18px; font-variant-numeric: lining-nums; }
+.menu-text { color: var(--suau); max-width: 40ch; margin: 0 auto; }
+/* El menú d'avui i els 7 passos: llistes centrades, com una carta impresa */
+.menu-avui, .passos { margin: 26px auto 0; max-width: 34ch; }
+.menu-avui h4 { font-family: var(--titols); font-style: italic; font-weight: 400; font-size: 1.25rem; }
+.menu-avui h4::first-letter { text-transform: uppercase; }
+.menu-avui dl { margin-top: 10px; }
+.menu-avui dt { margin-top: 14px; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--suau); }
+.menu-avui ul, .passos { list-style: none; }
+.menu-avui li, .passos li { font-family: var(--titols); font-size: 1.2rem; line-height: 1.35; padding: 3px 0; }
+.passos { counter-reset: pas; }
+.passos li { counter-increment: pas; }
+.passos li::before { content: counter(pas) "."; margin-right: 6px; color: var(--suau); font-variant-numeric: lining-nums; }
+.maridatge { margin-top: 22px; font-size: 0.95rem; }
 
 /* ============ 7. BANDA foto | text | foto ============ */
 .banda { display: grid; grid-template-columns: 1fr 1.5fr 1fr; height: 460px; background: #faf6ef; }
 .banda figure { overflow: hidden; background: #e8dfd2; }
 .banda-text { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 0 5vw; text-align: center; }
-.banda-text h3 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; }
+.banda-text h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; }
 .banda-text p { color: var(--suau); max-width: 36ch; }
 
 /* ============ 8. RESSENYES ============ */
 .ressenyes { background: var(--blanc); }
-.estrelles { color: var(--vi); font-style: normal; letter-spacing: 0.15em; }
-.cites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 1040px; margin: 40px auto 0; }
+/* 5 estrelles pintades fins al 94 % = 4,7 de 5 */
+.estrelles {
+  font-style: normal; letter-spacing: 0.15em;
+  background: linear-gradient(90deg, var(--vi) 92%, #d6c8b4 92%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.cites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; max-width: 1040px; margin: 48px auto 0; }
 .cites blockquote { font-family: var(--titols); font-style: italic; font-size: 1.55rem; line-height: 1.3; }
 .cites figcaption { margin-top: 14px; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--suau); }
 
@@ -249,6 +273,7 @@ h1, h2, h3, .monograma, .peu-nom {
   background: transparent;
   font-family: var(--titols);
   font-size: 1.25rem;   /* més de 16px: l'iPhone no fa zoom */
+  font-variant-numeric: lining-nums;   /* "13:00" amb números rectes, no "I3:oo" */
   color: var(--tinta);
   -webkit-appearance: none;
   appearance: none;
@@ -270,17 +295,47 @@ h1, h2, h3, .monograma, .peu-nom {
 }
 .on-text > p:not(.sobre) { margin-top: 18px; color: var(--suau); }
 .horari { width: 100%; max-width: 420px; border-collapse: collapse; margin: 28px 0 32px; }
-.horari td { padding: 12px 0; border-bottom: 1px solid var(--linia); }
-.horari td:first-child { font-family: var(--titols); font-size: 1.2rem; }
-.horari td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
-.horari tr.avui td { color: var(--vi); }
+.horari th, .horari td { padding: 12px 0; border-bottom: 1px solid var(--linia); }
+.horari th { font-family: var(--titols); font-size: 1.2rem; font-weight: 400; text-align: left; }
+.horari td { text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.horari tr.avui th, .horari tr.avui td { color: var(--vi); }
+.practic { list-style: none; max-width: 420px; margin: -8px 0 32px; color: var(--suau); font-size: 0.95rem; }
+.practic li { padding: 4px 0 4px 20px; position: relative; }
+.practic li::before { content: ""; position: absolute; left: 2px; top: 0.85em; width: 8px; height: 1px; background: var(--tinta); }
 .franja { white-space: nowrap; }
-.mapa { width: 100%; height: 460px; border: 0; background: #e8dfd2; filter: grayscale(0.6) sepia(0.2); }
+.mapa { width: 100%; height: 460px; border: 0; background: #e8dfd2; }
+iframe.mapa { filter: grayscale(0.6) sepia(0.2); }
+/* Abans de carregar el mapa: un "paper" amb el lloc i un botó */
+div.mapa {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 32px; text-align: center; color: var(--suau);
+  border: 1px solid var(--linia);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 46px, rgba(44,38,32,0.06) 46px 47px),
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(44,38,32,0.06) 46px 47px),
+    #f1ebe1;
+}
+div.mapa p { max-width: 34ch; }
+.mapa-lloc { font-family: var(--titols); font-size: clamp(1.4rem, 5vw, 1.8rem); line-height: 1.15; color: var(--tinta); text-transform: uppercase; letter-spacing: 0.06em; }
+div.mapa .boto { background: var(--blanc); }
 
 /* ============ 11. PEU ============ */
 .peu { padding: 64px var(--margen) 56px; text-align: center; color: var(--suau); font-size: 0.9rem; border-top: 1px solid var(--linia); }
 .peu-nom { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 300; color: var(--tinta); margin-bottom: 14px; }
 .peu p + p { margin-top: 4px; }
+.peu a { text-underline-offset: 3px; }
+
+/* ============ PÀGINA DE L'AVÍS LEGAL ============ */
+.legal { max-width: 720px; margin: 0 auto; padding: clamp(32px, 6vw, 72px) var(--margen) 80px; }
+.legal h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); font-weight: 300; }
+.legal h2 { font-size: 1.4rem; margin: 40px 0 10px; }
+.legal p, .legal li { color: var(--suau); }
+.legal ul { list-style: none; }
+.legal li { padding: 3px 0; }
+.legal b { color: var(--tinta); font-weight: 500; }
+.legal .avis { margin-top: 24px; padding: 18px 22px; border: 1px solid var(--tinta); outline: 1px solid var(--tinta); outline-offset: -6px; background: var(--blanc); }
+.legal .boto { margin-top: 48px; }
+.pagina-legal .capcalera { grid-template-columns: 1fr auto; }
 
 /* ============ 12. AVÍS DELS BOTONS DE DEMO ============ */
 .avis-demo {
@@ -324,7 +379,7 @@ h1, h2, h3, .monograma, .peu-nom {
   .estat { position: static; margin-top: 18px; }
   .estat b { font-size: 1.4rem; }
   .segell { position: relative; top: auto; right: auto; width: 84px; height: 84px; margin-top: 14px; }
-  .idiomes button { padding: 10px 6px; }
+  .idiomes a { padding: 12px 7px; }
   .parell { grid-template-columns: 1fr; }
   .targeta-foto { height: 270px; }
   .menus { grid-template-columns: 1fr; }
@@ -335,6 +390,7 @@ h1, h2, h3, .monograma, .peu-nom {
   .formulari { grid-template-columns: 1fr; }
   .mapa { height: 300px; }
 
+  .practic { margin-top: -4px; }
   .barra-mobil {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -346,13 +402,13 @@ h1, h2, h3, .monograma, .peu-nom {
     -webkit-backdrop-filter: blur(10px);
   }
   .barra-mobil a {
-    padding: 16px 0;
+    padding: 15px 0;
     text-align: center;
     text-decoration: none;
     font-family: var(--titols);
     font-weight: 600;
-    font-size: clamp(0.62rem, 2.8vw, 0.72rem);
-    letter-spacing: clamp(0.04em, 1vw, 0.16em);
+    font-size: clamp(0.8rem, 3.6vw, 0.88rem);   /* 13–14 px: es llegeix bé fins i tot als mòbils petits */
+    letter-spacing: 0.05em;
     text-transform: uppercase;
   }
   .barra-mobil a + a { border-left: 1px solid var(--linia); }
@@ -367,8 +423,7 @@ h1, h2, h3, .monograma, .peu-nom {
 }
 
 /* Dins del mòbil del portafoli: la capçalera baixa una mica per no quedar sota la "illa" */
-.en-marc .capcalera { padding-top: 44px; }
-.en-marc .barra-mobil { padding-bottom: 18px; }
+.dins-marc .capcalera { padding-top: 44px; }
 
 /* ============ DINS DEL MÒBIL DEL PORTAFOLI ============
    (la classe "dins-marc" la posa l'script del <head> quan la web és dins d'un iframe)

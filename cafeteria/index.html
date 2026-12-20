@@ -21,20 +21,18 @@
   <meta name="twitter:card" content="summary_large_image">
   <!-- Fotos: Unsplash (llicència lliure), guardades a la carpeta fotos/ perquè carreguin ràpid -->
 
-  <!-- Dues lletres: Geist (com el portafoli) i Instrument Serif en cursiva (paraules destacades) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Les lletres es carreguen "per darrere" (sense bloquejar): el text surt de seguida -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
-  <link rel="preload" as="image" href="fotos/portada-1800.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada-1800.webp 1800w" imagesizes="100vw">
-  <link rel="stylesheet" href="style.css?v=2">
+  <!-- Dues lletres: Geist (com el portafoli) i Instrument Serif en cursiva (paraules destacades).
+       Són a la carpeta lletres/ (no a Google Fonts): així no enviem la IP dels visitants a Google -->
+  <link rel="preload" as="font" type="font/woff2" href="lletres/geist-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="fotos/portada-1800.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada-1800.webp 1800w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=3">
   <!-- Si la web s'obre dins del mòbil dibuixat del portafoli (iframe), ho marquem:
        així la barra de baix deixa marge com en un iPhone de veritat -->
   <script>if (window.self !== window.top) document.documentElement.classList.add("dins-marc");</script>
 
   <!-- Dades del negoci per a Google (surten al mapa i als resultats).
-       Negoci fictici: en una web real hi aniria l'adreça i el telèfon de veritat. -->
+       Negoci fictici: en una web real hi aniria l'adreça i el telèfon de veritat.
+       No hi posem estrelles: Google no accepta les que posa el mateix negoci. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -42,11 +40,11 @@
     "name": "La Tassa Lenta",
     "url": "https://genisolive.github.io/cafeteria/",
     "image": "https://genisolive.github.io/cafeteria/fotos/compartir.jpg",
-    "telephone": "+34930000000",
     "priceRange": "€",
     "servesCuisine": ["Cafè d'especialitat", "Brunch", "Rebosteria"],
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Carrer Inventat, 12",
       "addressLocality": "Barcelona",
       "addressRegion": "Catalunya",
       "postalCode": "08012",
@@ -57,8 +55,7 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "20:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "09:30", "closes": "14:30" }
     ],
-    "acceptsReservations": true,
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "reviewCount": "312" }
+    "acceptsReservations": true
   }
   </script>
 </head>
@@ -98,7 +95,7 @@
           <span data-i18n="barra">Veniu en colla? Us guardem taula</span>
           <span class="boton boton-blanc" data-i18n="reserva">Reserva</span>
         </a>
-        <a href="#carta" class="veure-carta" data-i18n="veureCarta">Veure la carta</a>
+        <p class="veure-carta"><a href="#carta" data-i18n="veureCarta">Veure la carta</a> <span aria-hidden="true">·</span> <a href="#horari" data-i18n="veureHorari">Horari i adreça</a></p>
       </div>
     </section>
 
@@ -114,9 +111,9 @@
     <section id="nosaltres" class="seccio nosaltres">
       <div class="nosaltres-text">
         <h2 class="titol" data-i18n="nosTitol">Qui som. <span class="gris">Fem el cafè com ens agrada beure'l.</span></h2>
-        <p data-i18n="nosText">La Tassa Lenta va obrir el 2021 en un antic taller de bicis. Torrem el gra en lots petits amb un torrador del barri, fem els dolços cada matí i posem música que es pot escoltar parlant.</p>
+        <p data-i18n="nosText">La Tassa Lenta va obrir el 2021 en un antic taller de bicis. El gra ens el torra en lots petits un torrador del barri, a tres carrers d'aquí. Nosaltres fem els dolços cada matí i posem música que es pot escoltar parlant.</p>
         <dl class="xifres">
-          <div><dt>3 km</dt><dd data-i18n="xifra1">d'on es torra el nostre cafè</dd></div>
+          <div><dt>300 m</dt><dd data-i18n="xifra1">d'on es torra el nostre cafè</dd></div>
           <div><dt>6:30</dt><dd data-i18n="xifra2">quan entren els croissants al forn</dd></div>
           <div><dt>0</dt><dd data-i18n="xifra3">presses</dd></div>
         </dl>
@@ -131,7 +128,7 @@
     <section id="carta" class="banda-carta">
      <div class="seccio carta">
       <div class="carta-cap">
-        <h2 class="titol" data-i18n="cartaTitol">La carta. <span class="gris">Feta cada matí.</span></h2>
+        <h2 class="titol" data-i18n="cartaTitol">La carta. <span class="gris">Curta i ben feta.</span></h2>
         <div class="pestanyes" role="tablist" aria-label="Carta">
           <button type="button" role="tab" id="tab-cafes" aria-controls="carta-panell" data-tab="cafes" data-i18n="tabCafes">Cafès</button>
           <button type="button" role="tab" id="tab-menjar" aria-controls="carta-panell" data-tab="menjar" data-i18n="tabMenjar">Dolç i salat</button>
@@ -141,22 +138,22 @@
       <p class="carta-avis" id="carta-avis"></p>
       <!-- El tabpanel és la caixa; dins, la llista de plats (així els lectors de pantalla la llegeixen com a llista) -->
       <div id="carta-panell" role="tabpanel" aria-live="polite"><ul id="carta-llista" class="plats"></ul></div>
-      <p class="llegenda" data-i18n="llegenda">G gluten · L lactis · O ou · F fruits secs · V vegà. Llet d'avena o sense lactosa sense cost extra.</p>
+      <p class="llegenda" data-i18n="llegenda">Al·lèrgens: G gluten · L lactis · O ou · F fruits secs · S sèsam. Si tens alguna al·lèrgia, pregunta'ns. Llet d'avena o sense lactosa sense cost extra.</p>
      </div>
     </section>
 
     <!-- ===== GALERIA ===== -->
     <section class="seccio galeria-seccio">
       <div class="galeria-cap">
-        <h2 class="titol" data-i18n="galTitol">El local. <span class="gris">Passa-hi una estona.</span></h2>
+        <h2 class="titol" data-i18n="galTitol">El local. <span class="gris"><span class="nw">Passa-hi</span> una estona.</span></h2>
         <a class="enllac" href="#" data-demo="instagram">@latassalenta</a>
       </div>
       <div class="galeria">
         <figure class="foto g1"><img loading="lazy" src="fotos/colla.webp" srcset="fotos/colla-700.webp 700w, fotos/colla.webp 900w" sizes="(max-width: 640px) 100vw, 480px" data-i18n-alt="altG1" alt="Tres amics brindant amb cafè"></figure>
-        <figure class="foto g2"><img loading="lazy" src="fotos/barra.webp" data-i18n-alt="altG2" alt="El rètol del local, il·luminat"></figure>
-        <figure class="foto g3"><img loading="lazy" src="fotos/croissants.webp" data-i18n-alt="altG3" alt="Croissants acabats de fer"></figure>
-        <figure class="foto g4"><img loading="lazy" src="fotos/brunch.webp" data-i18n-alt="altG4" alt="Torrades franceses amb fruita"></figure>
-        <figure class="foto g5"><img loading="lazy" src="fotos/terrassa.webp" srcset="fotos/terrassa-700.webp 700w, fotos/terrassa.webp 900w" sizes="(max-width: 640px) 50vw, 380px" data-i18n-alt="altG5" alt="La terrassa al carrer"></figure>
+        <figure class="foto g2"><img loading="lazy" src="fotos/barra.webp" srcset="fotos/barra-420.webp 420w, fotos/barra.webp 700w" sizes="(max-width: 640px) 50vw, 260px" data-i18n-alt="altG2" alt="El rètol del local, il·luminat"></figure>
+        <figure class="foto g3"><img loading="lazy" src="fotos/croissants.webp" srcset="fotos/croissants-420.webp 420w, fotos/croissants.webp 700w" sizes="(max-width: 640px) 50vw, 260px" data-i18n-alt="altG3" alt="Croissants acabats de fer"></figure>
+        <figure class="foto g4"><img loading="lazy" src="fotos/brunch.webp" srcset="fotos/brunch-420.webp 420w, fotos/brunch.webp 700w" sizes="(max-width: 640px) 50vw, 260px" data-i18n-alt="altG4" alt="Torrades franceses amb fruita"></figure>
+        <figure class="foto g5"><img loading="lazy" src="fotos/terrassa.webp" srcset="fotos/terrassa-420.webp 420w, fotos/terrassa-700.webp 700w, fotos/terrassa.webp 900w" sizes="(max-width: 640px) 50vw, 260px" data-i18n-alt="altG5" alt="La terrassa al carrer"></figure>
       </div>
     </section>
 
@@ -210,7 +207,7 @@
         </label>
         <label class="ample">
           <span data-i18n="fNota">Alguna cosa més? (opcional)</span>
-          <input type="text" name="nota" id="r-nota" data-i18n-placeholder="fNotaEx" placeholder="Venim amb gos, una cadira per a nadó...">
+          <input type="text" name="nota" id="r-nota" data-i18n-placeholder="fNotaEx" placeholder="Ex.: venim amb gos">
         </label>
         <p class="error" id="r-error" role="alert"></p>
         <button type="submit" class="boton boton-accent ample">
@@ -223,26 +220,29 @@
     <!-- ===== HORARI I ON SOM ===== -->
     <section id="horari" class="seccio info">
       <div class="info-text">
-        <h2 class="titol" data-i18n="horariTitol">Horari. <span class="gris">I com arribar-hi.</span></h2>
+        <h2 class="titol" data-i18n="horariTitol">Horari. <span class="gris nw">I com arribar-hi.</span></h2>
         <table class="horari">
-          <tr data-dies="1,2,3,4,5"><td data-i18n="dlDv">Dilluns a divendres</td><td>8:00 – 19:00</td></tr>
-          <tr data-dies="6"><td data-i18n="ds">Dissabte</td><td>9:00 – 20:00</td></tr>
-          <tr data-dies="0"><td data-i18n="dg">Diumenge · brunch</td><td>9:30 – 14:30</td></tr>
+          <tr data-dies="1,2,3,4,5"><td><span data-i18n="dlDv">Dilluns a divendres</span></td><td>8:00 – 19:00</td></tr>
+          <tr data-dies="6"><td><span data-i18n="ds">Dissabte</span></td><td>9:00 – 20:00</td></tr>
+          <tr data-dies="0"><td><span data-i18n="dg">Diumenge · brunch</span></td><td>9:30 – 14:30</td></tr>
         </table>
         <h3 data-i18n="onSom">On som</h3>
-        <p data-i18n="adreca">Barri de Gràcia, Barcelona<br>A 3 minuts del metro Fontana (L3)</p>
+        <p data-i18n="adreca">Carrer Inventat, 12 · Gràcia, Barcelona<br>A 3 minuts del metro Fontana (L3)</p>
         <a class="boton boton-fosc" href="https://www.google.com/maps/search/?api=1&query=Gr%C3%A0cia%2C+Barcelona" target="_blank" rel="noopener" data-i18n="obrirMaps">Obrir a Google Maps</a>
       </div>
-      <iframe class="mapa" title="Mapa de Gràcia, Barcelona"
-        src="https://maps.google.com/maps?q=Gr%C3%A0cia%2C%20Barcelona&z=15&output=embed"
-        loading="lazy"></iframe>
+      <!-- El mapa de Google posa galetes (cookies): només el carreguem si la persona ho demana -->
+      <div class="mapa" id="mapa">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <button type="button" class="boton boton-fosc" id="mapa-boto" data-i18n="mapaBoto">Mostrar el mapa</button>
+        <p data-i18n="mapaAvis">El mapa és de Google i pot fer servir galetes (cookies). Només es carrega si el demanes.</p>
+      </div>
     </section>
   </main>
 
   <footer class="peu">
     <p class="peu-logo">La Tassa <em>Lenta</em></p>
     <p data-i18n="peu">Gràcia, Barcelona · Projecte de mostra, negoci fictici</p>
-    <p><span data-i18n="feta">Web feta per</span> <a href="../">Genís Olivé</a></p>
+    <p><span data-i18n="feta">Web feta per</span> <a href="../">Genís Olivé</a> · <a href="legal/" data-i18n="legal">Avís legal i privacitat</a></p>
   </footer>
 
   <!-- Barra fixa al mòbil: les 4 coses que més fa un client -->
@@ -261,7 +261,7 @@
       <span data-i18n="reserva">Reserva</span></a>
   </nav>
 
-  <script src="textos.js"></script>
-  <script src="script.js?v=2"></script>
+  <script src="textos.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

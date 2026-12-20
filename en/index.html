@@ -9,13 +9,14 @@
   <!-- Prueba para Google Search Console de que la web es de Genís (no es secreta) -->
   <meta name="google-site-verification" content="FbtsOtwoCuVvWGDYqyPLXzWi3mdy3aNZqjP9JnxZ2cI">
   <title>Web designer in Barcelona for local businesses · Genís Olivé</title>
-  <meta name="description" content="Websites for bars, restaurants and shops in Barcelona: fast, built for mobile and in 3 languages. A fixed price, and you deal directly with me, not an agency.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="description" content="Websites for bars, restaurants and shops in Barcelona: fast, built for mobile and in Catalan, Spanish or English. A fixed price, and you deal directly with me, not an agency.">
+  <!-- La lletra (Geist) és dins la web, a assets/fonts (ver style.css). La precarreguem. -->
+  <link rel="preload" as="font" href="/assets/fonts/geist-latin.woff2" type="font/woff2" crossorigin>
   <!-- Precargamos la foto de fondo para que la portada aparezca rápido
        (WebP: pesa menos que el JPG con la misma calidad) -->
-  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp">
+  <!-- En el móvil (hasta 760 px) usamos un recorte más pequeño de la misma foto -->
+  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="/assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
 
   <!-- Dirección principal de la web (para que Google no vea copias) -->
   <link rel="canonical" href="https://genisolive.github.io/en/">
@@ -37,7 +38,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Genís Olivé">
   <meta property="og:title" content="Web designer in Barcelona for local businesses · Genís Olivé">
-  <meta property="og:description" content="Websites for bars, restaurants and shops in Barcelona: fast, built for mobile and in 3 languages. A fixed price, and you deal directly with me, not an agency.">
+  <meta property="og:description" content="Websites for bars, restaurants and shops in Barcelona: fast, built for mobile and in Catalan, Spanish or English. A fixed price, and you deal directly with me, not an agency.">
   <meta property="og:url" content="https://genisolive.github.io/en/">
   <meta property="og:image" content="https://genisolive.github.io/assets/og-image.jpg?v=2">
   <meta property="og:image:width" content="1200">
@@ -61,10 +62,10 @@
     "serviceType": ["Disseny web", "Diseño web", "Web design"],
     "email": "genisolive.webs@gmail.com",
     "knowsLanguage": ["ca", "es", "en"],
-    "priceRange": "150–350 €"
+    "priceRange": "150–300 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=24">
+  <link rel="stylesheet" href="/style.css?v=27">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -85,6 +86,7 @@
     <nav class="menu" aria-label="Seccions">
       <a href="#proyectos" data-i18n="menuProyectos">Projects</a>
       <a href="#sobre-mi" data-i18n="menuSobre">About me</a>
+      <a href="#como-trabajo" class="menu-extra" data-i18n="menuComo">How I work</a>
       <a href="#precios" data-i18n="menuPrecios">Prices</a>
       <a href="#faq" data-i18n="menuFaq">FAQ</a>
       <a href="#contacto" data-i18n="menuContacto">Contact</a>
@@ -121,7 +123,7 @@
       <div class="contenido">
         <p class="insignia" data-i18n="insignia">Web design in Barcelona</p>
         <h1 data-i18n="h1">Professional websites<br>for your business</h1>
-        <p class="subtitulo" data-i18n="subtitulo">Fast, built for phones and in Catalan, Spanish and English. So your customers know where you are, when you're open and how to call you.</p>
+        <p class="subtitulo" data-i18n="subtitulo">Fast, built for phones and in Catalan, Spanish or English (or all three). So your customers know where you are, when you're open and how to call you.</p>
         <!-- Dos botones de verdad (antes era una barra que parecía un campo para escribir) -->
         <div class="botones-portada">
           <a href="#proyectos" class="boton-cristal" data-i18n="verProyectos">See my work</a>
@@ -134,14 +136,14 @@
     <section id="proyectos" class="seccion">
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projects. <span class='gris'>Try them yourself.</span></h2>
-        <p class="entradilla" data-i18n="proyectosSub">These aren't screenshots: open them and try them on your phone. The businesses are made up, to show you what I can do for yours.</p>
-        <!-- En el ordenador, las dos demos van una al lado de la otra -->
+        <p class="entradilla" data-i18n="proyectosSub">Try them on your phone or computer. The businesses are made up, to show you what I can do for yours.</p>
+        <!-- En el ordenador, las cuatro demos van de dos en dos -->
         <div class="proyectos-grid">
           <a href="/cafeteria/?lang=en" class="destacado">
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
             <div class="movil" aria-hidden="true">
               <div class="pantalla">
-                <iframe src="/cafeteria/?lang=en" loading="lazy" scrolling="no" tabindex="-1" title="La Tassa Lenta"></iframe>
+                <iframe data-src="/cafeteria/?lang=en" scrolling="no" tabindex="-1" title="La Tassa Lenta"></iframe>
               </div>
               <span class="marc"></span>
             </div>
@@ -152,10 +154,10 @@
               <span class="ver" data-i18n="verWeb">View demo →</span>
             </div>
           </a>
-          <a href="/restaurante/?lang=en" class="destacado">
+          <a href="/restaurante/en/" class="destacado">
             <div class="movil movil-restaurante" aria-hidden="true">
               <div class="pantalla">
-                <iframe src="/restaurante/?lang=en" loading="lazy" scrolling="no" tabindex="-1" title="Fonda Ermengol"></iframe>
+                <iframe data-src="/restaurante/en/" scrolling="no" tabindex="-1" title="Fonda Ermengol"></iframe>
               </div>
               <span class="marc"></span>
             </div>
@@ -166,9 +168,35 @@
               <span class="ver" data-i18n="verWeb">View demo →</span>
             </div>
           </a>
+          <a href="/peluqueria/?lang=en" class="destacado">
+            <div class="movil movil-perruqueria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe data-src="/peluqueria/?lang=en" scrolling="no" tabindex="-1" title="Arrel"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Sample project</span>
+              <h3>Arrel</h3>
+              <p data-i18n="perruTexto">Hair salon and barber in Granollers. Services and prices, the team, booking by WhatsApp and opening hours that tell you if it's open now.</p>
+              <span class="ver" data-i18n="verWeb">View demo →</span>
+            </div>
+          </a>
+          <a href="/hamburgueseria/?lang=en" class="destacado">
+            <div class="movil movil-hamburgueseria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe data-src="/hamburgueseria/?lang=en" scrolling="no" tabindex="-1" title="La Mossegada"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Sample project</span>
+              <h3>La Mossegada</h3>
+              <p data-i18n="burgerTexto">A neighbourhood burger bar in Llefià, Badalona. Menu with a gluten-free filter and allergens, booking by WhatsApp, takeaway and opening hours that tell you if it's open now.</p>
+              <span class="ver" data-i18n="verWeb">View demo →</span>
+            </div>
+          </a>
         </div>
-        <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
-        <p class="proximos" data-i18n="proximosTexto">Coming soon: a hair salon and a local shop.</p>
         <a href="#contacto" class="enlace-cta" data-i18n="ctaProyectos">I want a site like this →</a>
       </div>
     </section>
@@ -184,20 +212,20 @@
           </picture>
           <div>
             <h2 class="titulo-grande" data-i18n="sobreTitulo">Hi, I'm Genís.</h2>
-            <p class="entradilla" data-i18n="sobreTexto">I'm 17, I live in Barcelona and I build websites for local businesses. If you're nearby, I'll come by to meet you and show you the demos on my phone.</p>
+            <p class="entradilla" data-i18n="sobreTexto">I'm 17, I live in Barcelona and I build websites for small businesses. If you're nearby, I'll come by to meet you and show you the demos on my phone.</p>
           </div>
         </div>
         <dl class="motivos">
           <div><dt data-i18n="porque1Titulo">You talk to me</dt><dd data-i18n="porque1Texto">No agency, no middlemen. I reply within 24 hours.</dd></div>
           <div><dt data-i18n="porque2Titulo">Built for phones</dt><dd data-i18n="porque2Texto">Your customers look you up on their phone. Your website will have buttons to call, book and get directions.</dd></div>
           <div><dt data-i18n="porque3Titulo">Fixed price</dt><dd data-i18n="porque3Texto">You know the price from day one. No surprise fees.</dd></div>
-          <div><dt data-i18n="porque4Titulo">In 3 languages</dt><dd data-i18n="porque4Texto">Catalan, Spanish and English, for locals and tourists alike.</dd></div>
+          <div><dt data-i18n="porque4Titulo">In your language</dt><dd data-i18n="porque4Texto">Catalan, Spanish or English. With the Complete Website, all three, for locals and tourists alike.</dd></div>
         </dl>
         <!-- Cifras reales (nada inventado). Cuando tengas clientes, cambia una por
              «X negocios ya la tienen» en idioma.js -->
         <ul class="cifras">
           <li data-i18n="cifra1"><strong>€200</strong><span>for the Basic Website, one-off</span></li>
-          <li data-i18n="cifra2"><strong>7–10 days</strong><span>until it's online</span></li>
+          <li data-i18n="cifra2"><strong>7–10 days</strong><span>and your website is ready</span></li>
           <li data-i18n="cifra3"><strong>€0</strong><span>for hosting</span></li>
           <li data-i18n="cifra4"><strong>1 person</strong><span>looking after you: me</span></li>
         </ul>
@@ -238,7 +266,7 @@
             <div class="flujo-fila" data-i18n="f9"><span>Handover</span><span>A short lesson (15 min) on editing text and prices.</span><span>A short guide to keep.</span></div>
             <div class="flujo-fila" data-i18n="f10"><span>30 days</span><span>Follow-up: if anything breaks, I fix it for free.</span><span>Peace of mind.</span></div>
           </div>
-          <p data-i18n="flujoHerramientas">I use modern tools, including AI, to work faster, and I check every detail by hand. Your website is hosted on GitHub Pages: fast, secure and free to host.</p>
+          <p data-i18n="flujoHerramientas">I use modern tools, including AI, to work faster, and I check every detail by hand. Your website is hosted on a professional service: fast, secure and free to host.</p>
         </details>
 
         <!-- Garantía -->
@@ -269,15 +297,31 @@
               <h3 data-i18n="p1Nombre">Basic Website</h3>
             </div>
             <p class="precio-cifra">200 € <span data-i18n="precioUnico">one-off payment</span></p>
-            <ul class="lista-check incluye" data-i18n="p1Lista"><li>One page with everything: who you are, services, opening hours and map</li><li>Call and “Get directions” buttons</li><li>Works perfectly on phones</li><li>Published online</li><li>2 rounds of changes</li></ul>
+            <ul class="lista-check incluye" data-i18n="p1Lista"><li>One page with everything: who you are, services, opening hours and map</li><li>Call and “Get directions” buttons</li><li>Works perfectly on phones</li><li>In one language of your choice</li><li>Published online</li><li>2 rounds of changes</li></ul>
+            <a class="precio-ejemplo" href="/bicis-basica/">
+              <img src="/assets/exemple-basica-600.webp" srcset="/assets/exemple-basica-600.webp 600w, /assets/exemple-basica.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="ejemplo-texto">
+                <span class="ejemplo-titulo" data-i18n="ejBasica">Basic Website example</span>
+                <span class="ejemplo-sub">Radi · Bicis i taller</span>
+                <span class="ejemplo-url">genisolive.github.io/bicis-basica</span>
+              </span>
+            </a>
           </article>
           <article class="precio cristal precio-destacado">
             <div class="precio-cabeza">
               <p class="precio-etiqueta" data-i18n="p2Etiqueta">Most complete</p>
               <h3 data-i18n="p2Nombre">Complete Website</h3>
             </div>
-            <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">one-off payment</span></p>
+            <p class="precio-cifra">300 € <span data-i18n="precioUnico">one-off payment</span></p>
             <ul class="lista-check incluye" data-i18n="p2Lista"><li>Everything in Basic</li><li>Several sections: menu or catalogue, photo gallery, reviews</li><li>Contact or booking form</li><li>Up to 3 languages (Catalan, Spanish, English)</li><li>Set up to show on Google (local SEO)</li><li>3 rounds of changes</li></ul>
+            <a class="precio-ejemplo" href="/bicis/?lang=en">
+              <img src="/assets/exemple-completa-600.webp" srcset="/assets/exemple-completa-600.webp 600w, /assets/exemple-completa.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="ejemplo-texto">
+                <span class="ejemplo-titulo" data-i18n="ejCompleta">Complete Website example</span>
+                <span class="ejemplo-sub">Radi · Bicis i taller</span>
+                <span class="ejemplo-url">genisolive.github.io/bicis</span>
+              </span>
+            </a>
           </article>
           <article class="precio cristal">
             <div class="precio-cabeza">
@@ -296,7 +340,7 @@
         <div id="oferta" class="oferta">
           <div>
             <h3 data-i18n="ofertaTitulo">Offer for my first 3 clients</h3>
-            <p data-i18n="ofertaTexto">Basic Website for <strong>€150</strong> (instead of €200) in return for two things: an honest Google review and permission to show your website here.</p>
+            <p data-i18n="ofertaTexto">Basic Website for <strong>€150</strong> (instead of €200) or Complete Website for <strong>€250</strong> (instead of €300), in return for two things: an honest Google review and permission to show your website here.</p>
           </div>
           <div class="oferta-accion">
             <p class="plazas" data-i18n="ofertaPlazas"><strong>3</strong> spots left</p>
@@ -349,12 +393,9 @@
       <h2 data-i18n="contactoTitulo">Shall we talk?</h2>
       <p data-i18n="contactoTexto">Leave your name and email, and I'll get back to you within 24 hours. The first chat is free, with no commitment.</p>
 
-      <!-- FORMULARIO. Lo envía Web3Forms (la clave está en contacto.js) a tu correo.
-           (Lo de abajo sobre FormSubmit solo sirve si un día vacías esa clave.)
-           La PRIMERA vez que alguien lo use, te llegará un correo de FormSubmit
-           para «activar» el formulario: ábrelo y pulsa el botón. Solo una vez.
-           Si cambias de correo, cámbialo en "action" (y abajo, en el correo visible). -->
-      <form class="formulario" novalidate action="https://formsubmit.co/genisolive.webs@gmail.com" method="POST" data-ajax="https://formsubmit.co/ajax/genisolive.webs@gmail.com">
+      <!-- FORMULARIO. Lo envía Web3Forms a tu correo (la clave está en contacto.js).
+           Si un día cambias de correo, cámbialo en web3forms.com y aquí abajo, en el correo visible. -->
+      <form class="formulario" novalidate action="https://api.web3forms.com/submit" method="POST">
         <div class="campo">
           <label for="f-nombre" data-i18n="formNombre">Your name</label>
           <input id="f-nombre" name="nom" type="text" autocomplete="name" required maxlength="80">
@@ -383,12 +424,10 @@
           <input type="checkbox" name="privacitat" value="acceptada" required>
           <span data-i18n="formPrivacidad">I've read the <a href='/avis-legal/#en-privacy'>privacy policy</a> and agree that you use this information to reply to me.</span>
         </label>
-        <!-- Trampa para robots: las personas no lo ven (si se rellena, FormSubmit no lo envía) -->
-        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Trampa para robots: las personas no la ven. Si un robot la marca,
+             Web3Forms descarta el mensaje (y contacto.js ni lo envía). -->
+        <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="New message from the website">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="https://genisolive.github.io/en/?enviat=1#contacto">
         <button type="button" class="boton-blanco boton-enviar"><span data-i18n="formEnviar">Send</span></button>
         <p class="formulario-estado" role="status" aria-live="polite"></p>
       </form>
@@ -400,22 +439,24 @@
         <button type="button" class="copiar" data-copiar="genisolive.webs@gmail.com"><span class="copiar-texto" data-i18n="copiar">Copy</span></button>
       </p>
     </section>
-  </main>
 
-  <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js) -->
-  <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Let's talk</a>
+    <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js).
+         Va dentro de <main> para que los lectores de pantalla lo encuentren en su sitio. -->
+    <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Let's talk</a>
+  </main>
 
   <footer>
     <p data-i18n="pie">© 2026 Genís Olivé Fernández · Handmade (with a little AI)</p>
     <p><a href="/avis-legal/#en" class="enlace-legal" data-i18n="avisLegal">Legal notice and privacy</a></p>
   </footer>
 
-  <script src="/idioma.js?v=25"></script>
+  <script src="/idioma.js?v=29"></script>
+  <script src="/demos.js?v=1"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
-  <script src="/contacto.js?v=6"></script>
+  <script src="/contacto.js?v=7"></script>
   <script src="/cookies.js?v=1"></script>
 </body>
 </html>

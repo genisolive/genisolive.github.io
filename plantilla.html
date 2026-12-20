@@ -13,12 +13,13 @@
   <meta name="google-site-verification" content="FbtsOtwoCuVvWGDYqyPLXzWi3mdy3aNZqjP9JnxZ2cI">
   <title>{{titulo}}</title>
   <meta name="description" content="{{descripcion}}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- La lletra (Geist) és dins la web, a assets/fonts (ver style.css). La precarreguem. -->
+  <link rel="preload" as="font" href="/assets/fonts/geist-latin.woff2" type="font/woff2" crossorigin>
   <!-- Precargamos la foto de fondo para que la portada aparezca rápido
        (WebP: pesa menos que el JPG con la misma calidad) -->
-  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp">
+  <!-- En el móvil (hasta 760 px) usamos un recorte más pequeño de la misma foto -->
+  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="/assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
 
   <!-- Dirección principal de la web (para que Google no vea copias) -->
   <link rel="canonical" href="{{url}}">
@@ -64,10 +65,10 @@
     "serviceType": ["Disseny web", "Diseño web", "Web design"],
     "email": "genisolive.webs@gmail.com",
     "knowsLanguage": ["ca", "es", "en"],
-    "priceRange": "150–350 €"
+    "priceRange": "150–300 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=24">
+  <link rel="stylesheet" href="/style.css?v=27">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -88,6 +89,7 @@
     <nav class="menu" aria-label="Seccions">
       <a href="#proyectos" data-i18n="menuProyectos">Projectes</a>
       <a href="#sobre-mi" data-i18n="menuSobre">Sobre mi</a>
+      <a href="#como-trabajo" class="menu-extra" data-i18n="menuComo">Com treballo</a>
       <a href="#precios" data-i18n="menuPrecios">Preus</a>
       <a href="#faq" data-i18n="menuFaq">Dubtes</a>
       <a href="#contacto" data-i18n="menuContacto">Contacte</a>
@@ -138,13 +140,13 @@
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="proyectosTitulo">Projectes.</h2>
         <p class="entradilla" data-i18n="proyectosSub"></p>
-        <!-- En el ordenador, las dos demos van una al lado de la otra -->
+        <!-- En el ordenador, las cuatro demos van de dos en dos -->
         <div class="proyectos-grid">
           <a href="/cafeteria/" class="destacado">
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
             <div class="movil" aria-hidden="true">
               <div class="pantalla">
-                <iframe src="/cafeteria/" loading="lazy" scrolling="no" tabindex="-1" title="La Tassa Lenta"></iframe>
+                <iframe data-src="/cafeteria/" scrolling="no" tabindex="-1" title="La Tassa Lenta"></iframe>
               </div>
               <span class="marc"></span>
             </div>
@@ -158,7 +160,7 @@
           <a href="/restaurante/" class="destacado">
             <div class="movil movil-restaurante" aria-hidden="true">
               <div class="pantalla">
-                <iframe src="/restaurante/" loading="lazy" scrolling="no" tabindex="-1" title="Fonda Ermengol"></iframe>
+                <iframe data-src="/restaurante/" scrolling="no" tabindex="-1" title="Fonda Ermengol"></iframe>
               </div>
               <span class="marc"></span>
             </div>
@@ -169,9 +171,35 @@
               <span class="ver" data-i18n="verWeb">Veure la demo →</span>
             </div>
           </a>
+          <a href="/peluqueria/" class="destacado">
+            <div class="movil movil-perruqueria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe data-src="/peluqueria/" scrolling="no" tabindex="-1" title="Arrel"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
+              <h3>Arrel</h3>
+              <p data-i18n="perruTexto"></p>
+              <span class="ver" data-i18n="verWeb">Veure la demo →</span>
+            </div>
+          </a>
+          <a href="/hamburgueseria/" class="destacado">
+            <div class="movil movil-hamburgueseria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe data-src="/hamburgueseria/" scrolling="no" tabindex="-1" title="La Mossegada"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Projecte de mostra</span>
+              <h3>La Mossegada</h3>
+              <p data-i18n="burgerTexto"></p>
+              <span class="ver" data-i18n="verWeb">Veure la demo →</span>
+            </div>
+          </a>
         </div>
-        <!-- Cuando hagas un ejercicio nuevo, quítalo de esta frase (en idioma.js) y añade su proyecto -->
-        <p class="proximos" data-i18n="proximosTexto"></p>
         <a href="#contacto" class="enlace-cta" data-i18n="ctaProyectos">Vull una web així →</a>
       </div>
     </section>
@@ -273,14 +301,30 @@
             </div>
             <p class="precio-cifra">200 € <span data-i18n="precioUnico">pagament únic</span></p>
             <ul class="lista-check incluye" data-i18n="p1Lista"></ul>
+            <a class="precio-ejemplo" href="/bicis-basica/">
+              <img src="/assets/exemple-basica-600.webp" srcset="/assets/exemple-basica-600.webp 600w, /assets/exemple-basica.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="ejemplo-texto">
+                <span class="ejemplo-titulo" data-i18n="ejBasica">Exemple de Web Bàsica</span>
+                <span class="ejemplo-sub">Radi · Bicis i taller</span>
+                <span class="ejemplo-url">genisolive.github.io/bicis-basica</span>
+              </span>
+            </a>
           </article>
           <article class="precio cristal precio-destacado">
             <div class="precio-cabeza">
               <p class="precio-etiqueta" data-i18n="p2Etiqueta">La més completa</p>
               <h3 data-i18n="p2Nombre">Web Completa</h3>
             </div>
-            <p class="precio-cifra">300–350 € <span data-i18n="precioUnico">pagament únic</span></p>
+            <p class="precio-cifra">300 € <span data-i18n="precioUnico">pagament únic</span></p>
             <ul class="lista-check incluye" data-i18n="p2Lista"></ul>
+            <a class="precio-ejemplo" href="/bicis/">
+              <img src="/assets/exemple-completa-600.webp" srcset="/assets/exemple-completa-600.webp 600w, /assets/exemple-completa.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="ejemplo-texto">
+                <span class="ejemplo-titulo" data-i18n="ejCompleta">Exemple de Web Completa</span>
+                <span class="ejemplo-sub">Radi · Bicis i taller</span>
+                <span class="ejemplo-url">genisolive.github.io/bicis</span>
+              </span>
+            </a>
           </article>
           <article class="precio cristal">
             <div class="precio-cabeza">
@@ -352,12 +396,9 @@
       <h2 data-i18n="contactoTitulo">Parlem?</h2>
       <p data-i18n="contactoTexto"></p>
 
-      <!-- FORMULARIO. Lo envía Web3Forms (la clave está en contacto.js) a tu correo.
-           (Lo de abajo sobre FormSubmit solo sirve si un día vacías esa clave.)
-           La PRIMERA vez que alguien lo use, te llegará un correo de FormSubmit
-           para «activar» el formulario: ábrelo y pulsa el botón. Solo una vez.
-           Si cambias de correo, cámbialo en "action" (y abajo, en el correo visible). -->
-      <form class="formulario" novalidate action="https://formsubmit.co/genisolive.webs@gmail.com" method="POST" data-ajax="https://formsubmit.co/ajax/genisolive.webs@gmail.com">
+      <!-- FORMULARIO. Lo envía Web3Forms a tu correo (la clave está en contacto.js).
+           Si un día cambias de correo, cámbialo en web3forms.com y aquí abajo, en el correo visible. -->
+      <form class="formulario" novalidate action="https://api.web3forms.com/submit" method="POST">
         <div class="campo">
           <label for="f-nombre" data-i18n="formNombre">El teu nom</label>
           <input id="f-nombre" name="nom" type="text" autocomplete="name" required maxlength="80">
@@ -386,12 +427,10 @@
           <input type="checkbox" name="privacitat" value="acceptada" required>
           <span data-i18n="formPrivacidad"></span>
         </label>
-        <!-- Trampa para robots: las personas no lo ven (si se rellena, FormSubmit no lo envía) -->
-        <input type="text" name="_honey" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <!-- Trampa para robots: las personas no la ven. Si un robot la marca,
+             Web3Forms descarta el mensaje (y contacto.js ni lo envía). -->
+        <input type="checkbox" name="botcheck" class="trampa" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="{{asuntoFormulario}}">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_next" value="{{url}}?enviat=1#contacto">
         <button type="button" class="boton-blanco boton-enviar"><span data-i18n="formEnviar">Envia</span></button>
         <p class="formulario-estado" role="status" aria-live="polite"></p>
       </form>
@@ -403,22 +442,24 @@
         <button type="button" class="copiar" data-copiar="genisolive.webs@gmail.com"><span class="copiar-texto" data-i18n="copiar">Copia</span></button>
       </p>
     </section>
-  </main>
 
-  <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js) -->
-  <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Parlem</a>
+    <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js).
+         Va dentro de <main> para que los lectores de pantalla lo encuentren en su sitio. -->
+    <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Parlem</a>
+  </main>
 
   <footer>
     <p data-i18n="pie">© 2026 Genís Olivé Fernández · Fet a mà (i amb IA)</p>
     <p><a href="/avis-legal/" class="enlace-legal" data-i18n="avisLegal">Avís legal i privacitat</a></p>
   </footer>
 
-  <script src="/idioma.js?v=25"></script>
+  <script src="/idioma.js?v=29"></script>
+  <script src="/demos.js?v=1"></script>
   <script src="/pastillas.js?v=13"></script>
   <script src="/desplegables.js?v=13"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
-  <script src="/contacto.js?v=6"></script>
+  <script src="/contacto.js?v=7"></script>
   <script src="/cookies.js?v=1"></script>
 </body>
 </html>

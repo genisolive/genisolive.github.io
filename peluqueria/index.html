@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#230605">
+  <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real -->
+  <meta name="robots" content="noindex">
+  <title>Arrel · Perruqueria i barberia a Granollers</title>
+  <meta name="description" content="Perruqueria, barberia i maquillatge al centre de Granollers des de 2017. Color, talls, pentinats de núvia i cita per WhatsApp.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Com es veu quan algú comparteix l'enllaç -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Arrel · Perruqueria i barberia a Granollers">
+  <meta property="og:description" content="Color, talls i pentinats al carrer de Corró. Demana cita per WhatsApp.">
+  <meta property="og:image" content="https://genisolive.github.io/peluqueria/fotos/compartir.jpg">
+  <meta property="og:url" content="https://genisolive.github.io/peluqueria/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fotos: Unsplash (llicència lliure), guardades a fotos/ perquè carreguin ràpid -->
+
+  <!-- Dues lletres: Bebas Neue (el nom enorme i els títols) i Roboto Mono (la resta) -->
+  <!-- Les lletres són dins la web (carpeta lletres/): no cal anar a Google i carreguen abans -->
+  <link rel="preload" as="font" href="lletres/bebas-neue-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="lletres/roboto-mono-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="fotos/portada.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada.webp 1800w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=6">
+  <!-- Si la web s'obre dins del mòbil dibuixat del portafoli (iframe), ho marquem -->
+  <script>if (window.self !== window.top) document.documentElement.classList.add("dins-marc");</script>
+
+  <!-- Dades del negoci per a Google. Negoci fictici. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Arrel",
+    "url": "https://genisolive.github.io/peluqueria/",
+    "image": "https://genisolive.github.io/peluqueria/fotos/compartir.jpg",
+    "telephone": "+34930000000",
+    "priceRange": "€€",
+    "foundingDate": "2017",
+    "address": { "@type": "PostalAddress", "streetAddress": "Carrer de Corró, 58", "addressLocality": "Granollers", "addressRegion": "Catalunya", "postalCode": "08401", "addressCountry": "ES" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Friday"], "opens": "09:30", "closes": "19:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:30", "closes": "20:30" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#cita" class="saltar" data-i18n="saltar">Salta a demanar cita</a>
+
+  <!-- ===== SALA 1: PORTADA (granat, el nom enorme) ===== -->
+  <header class="portada" id="inici">
+    <div class="portada-foto">
+      <img src="fotos/portada.webp" srcset="fotos/portada-900.webp 900w, fotos/portada.webp 1800w" sizes="100vw"
+           alt="Retrat d'una noia amb els cabells llargs i ondulats sobre un fons fosc" data-i18n-alt="altPortada" width="1800" height="2700" fetchpriority="high">
+    </div>
+
+    <nav class="menu" aria-label="Seccions">
+      <a href="#serveis" data-i18n="menuServeis">Serveis</a>
+      <a href="#equip" data-i18n="menuEquip">L'equip</a>
+      <a href="#local" data-i18n="menuLocal">El local</a>
+      <a href="#preguntes" data-i18n="menuPreguntes">Preguntes</a>
+      <a href="#contacte" data-i18n="menuContacte">Contacte</a>
+    </nav>
+
+    <div class="dalt-dreta">
+      <div class="idiomes" role="group" aria-label="Idioma · Idioma · Language">
+        <button type="button" data-idioma="ca" lang="ca" aria-pressed="true">CA</button>
+        <button type="button" data-idioma="es" lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-idioma="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#cita" class="boto-cita-dalt" data-i18n="demanarCita">Demanar cita</a>
+    </div>
+
+    <div class="marca-embolcall">
+      <h1 class="marca" aria-label="Arrel, perruqueria a Granollers" data-i18n-aria="marcaEtiqueta">ARREL</h1>
+    </div>
+
+    <div class="portada-baix">
+      <p class="portada-peu" data-i18n="portadaPeu">Perruqueria&nbsp;· Barberia&nbsp;· Maquillatge<br><span>Granollers, des de 2017</span></p>
+      <p class="estat" aria-live="polite"><i class="punt"></i><span id="estat-text">&nbsp;</span></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== SALA 2: GALERIA DE CINC RETRATS (blanc i negre) ===== -->
+    <section class="galeria" id="galeria" aria-labelledby="galeria-titol">
+      <h2 class="ocult" id="galeria-titol" data-i18n="galeriaTitol">Feines recents</h2>
+      <figure class="galeria-item"><div class="galeria-foto"><img loading="lazy" src="fotos/g1.webp" srcset="fotos/g1-400.webp 400w, fotos/g1.webp 700w" sizes="(max-width: 700px) 45vw, 20vw" alt="Melena llarga rossa amb reflexos, vista d'esquena" data-i18n-alt="altG1" width="700" height="1050"></div><figcaption data-i18n="g1">Balayage</figcaption></figure>
+      <figure class="galeria-item"><div class="galeria-foto"><img loading="lazy" src="fotos/degradat.webp" srcset="fotos/degradat-400.webp 400w, fotos/degradat.webp 700w" sizes="(max-width: 700px) 45vw, 20vw" alt="Barber perfilant un degradat amb la màquina i la pinta" data-i18n-alt="altG2" width="700" height="1048"></div><figcaption data-i18n="g2">Degradat</figcaption></figure>
+      <figure class="galeria-item"><div class="galeria-foto"><img loading="lazy" src="fotos/g3.webp" srcset="fotos/g3-400.webp 400w, fotos/g3.webp 700w" sizes="(max-width: 700px) 45vw, 20vw" alt="Retrat d'una noia amb els cabells arrissats i amb volum" data-i18n-alt="altG3" width="700" height="700"></div><figcaption data-i18n="g3">Rínxols</figcaption></figure>
+      <figure class="galeria-item"><div class="galeria-foto"><img loading="lazy" src="fotos/g4.webp" srcset="fotos/g4-400.webp 400w, fotos/g4.webp 700w" sizes="(max-width: 700px) 45vw, 20vw" alt="Recollit baix amb trenes, vist d'esquena" data-i18n-alt="altG4" width="700" height="1050"></div><figcaption data-i18n="g4">Recollit</figcaption></figure>
+      <figure class="galeria-item"><div class="galeria-foto"><img loading="lazy" src="fotos/g5.webp" srcset="fotos/g5-400.webp 400w, fotos/g5.webp 700w" sizes="(max-width: 700px) 45vw, 20vw" alt="Noia amb una melena llarga de color coure" data-i18n-alt="altG5" width="700" height="1050"></div><figcaption data-i18n="g5">Color coure</figcaption></figure>
+    </section>
+
+    <!-- ===== SALA 3: QUI SOM (foto | panell fosc) ===== -->
+    <section class="banda" id="qui-som">
+      <div class="banda-foto"><img loading="lazy" src="fotos/local.webp" srcset="fotos/local-600.webp 600w, fotos/local.webp 1000w" sizes="(max-width: 700px) 100vw, 50vw" alt="Perruquera fent rínxols amb unes tenalles a una clienta, a la sala amb llum natural" data-i18n-alt="altQui" width="1000" height="1250"></div>
+      <div class="banda-panell">
+        <h2 class="banda-titol" data-i18n="quiTitol">La teva perruqueria<br>al centre de Granollers.</h2>
+        <div class="banda-text">
+          <p data-i18n="quiText1">La Laia Comas va passar catorze anys fent color en salons de Barcelona. El 2017 va tornar a casa i va obrir Arrel en un antic taller de bicicletes del carrer de Corró.</p>
+          <p data-i18n="quiText2">Hi fem color natural i talls que creixen bé, amb calma. Cada servei comença amb un diagnòstic del cabell, i no et venem res que no necessitis.</p>
+          <a href="#serveis" class="enllac-fletxa"><span data-i18n="veureServeis">Veure serveis i preus</span> <span class="fletxeta" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SERVEIS I PREUS ===== -->
+    <section class="seccio serveis" id="serveis">
+      <div class="seccio-cap">
+        <p class="etiqueta" data-i18n="serveisEtiqueta">01 · Què oferim</p>
+        <h2 class="titol-gran" data-i18n="serveisTitol">Serveis i preus</h2>
+        <p class="nota" data-i18n="serveisNota">Preus amb IVA inclòs. El color sempre comença amb una prova de tolerància, gratis.</p>
+      </div>
+
+      <div class="serveis-grups">
+        <article class="servei">
+          <div class="servei-foto"><img loading="lazy" src="fotos/perruqueria.webp" srcset="fotos/perruqueria-500.webp 500w, fotos/perruqueria.webp 900w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" data-i18n-alt="altPerruqueria" alt="Noia d'esquena tocant-se una melena castanya amb reflexos" width="900" height="601"></div>
+          <h3 data-i18n="grupPerruqueria">Perruqueria</h3>
+          <ul class="preus" data-grup="perruqueria">
+            <li><span>Tall i pentinat, cabell curt</span><b>32 €</b></li>
+            <li><span>Tall i pentinat, cabell llarg</span><b>38 €</b></li>
+            <li><span>Rentar i pentinar</span><b>22 €</b></li>
+            <li><span>Color d'arrel</span><b>39 €</b></li>
+            <li><span>Balayage o reflexos</span><b>des de 85 €</b></li>
+            <li><span>Tractament de keratina</span><b>des de 110 €</b></li>
+            <li><span>Tall infantil (fins a 12 anys)</span><b>16 €</b></li>
+          </ul>
+        </article>
+
+        <article class="servei">
+          <div class="servei-foto"><img loading="lazy" src="fotos/barba.webp" srcset="fotos/barba-500.webp 500w, fotos/barba.webp 900w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" data-i18n-alt="altBarberia" alt="Barber retallant la barba d'un client estirat a la cadira" width="900" height="600"></div>
+          <h3 data-i18n="grupBarberia">Barberia</h3>
+          <ul class="preus" data-grup="barberia">
+            <li><span>Tall d'home</span><b>19 €</b></li>
+            <li><span>Tall i barba</span><b>27 €</b></li>
+            <li><span>Arreglar la barba</span><b>12 €</b></li>
+            <li><span>Afaitat amb tovallola calenta</span><b>18 €</b></li>
+            <li><span>Cobrir cabells blancs</span><b>22 €</b></li>
+          </ul>
+        </article>
+
+        <article class="servei">
+          <div class="servei-foto"><img loading="lazy" src="fotos/maquillatge.webp" srcset="fotos/maquillatge-500.webp 500w, fotos/maquillatge.webp 900w" sizes="(max-width: 700px) 100vw, (max-width: 1000px) 50vw, 33vw" data-i18n-alt="altMaquillatge" alt="Maquilladora pintant els llavis a una noia" width="900" height="600"></div>
+          <h3 data-i18n="grupMaquillatge">Pentinats i maquillatge</h3>
+          <ul class="preus" data-grup="maquillatge">
+            <li><span>Recollit o semirecollit</span><b>45 €</b></li>
+            <li><span>Maquillatge de dia</span><b>35 €</b></li>
+            <li><span>Maquillatge de festa</span><b>50 €</b></li>
+            <li><span>Núvia: prova i dia del casament</span><b>des de 180 €</b></li>
+            <li><span>Celles amb fil</span><b>10 €</b></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== L'EQUIP ===== -->
+    <section class="seccio equip" id="equip">
+      <div class="seccio-cap">
+        <p class="etiqueta" data-i18n="equipEtiqueta">02 · L'equip</p>
+        <h2 class="titol-gran" data-i18n="equipTitol">Tres oficis, un sol lloc</h2>
+      </div>
+      <div class="equip-llista">
+        <figure class="persona">
+          <div class="persona-foto"><img loading="lazy" src="fotos/laia.webp" srcset="fotos/laia-400.webp 400w, fotos/laia.webp 700w" sizes="(max-width: 700px) 42vw, 33vw" alt="Retrat de la Laia, somrient, amb els cabells foscos recollits en un monyo" data-i18n-alt="altLaia" width="700" height="875"></div>
+          <figcaption><b>Laia Comas</b><span data-i18n="laiaRol">Fundadora i colorista</span><p data-i18n="laiaText">Especialista en balayage i en recuperar cabells castigats pel tint.</p></figcaption>
+        </figure>
+        <figure class="persona">
+          <div class="persona-foto"><img loading="lazy" src="fotos/marti.webp" srcset="fotos/marti-400.webp 400w, fotos/marti.webp 700w" sizes="(max-width: 700px) 42vw, 33vw" alt="Retrat d'en Martí, amb un tall degradat i barba curta" data-i18n-alt="altMarti" width="700" height="875"></div>
+          <figcaption><b>Martí Puig</b><span data-i18n="martiRol">Barber</span><p data-i18n="martiText">Talls clàssics, degradats i afaitat a navalla amb tovallola calenta.</p></figcaption>
+        </figure>
+        <figure class="persona">
+          <div class="persona-foto"><img loading="lazy" src="fotos/nuria.webp" srcset="fotos/nuria-400.webp 400w, fotos/nuria.webp 700w" sizes="(max-width: 700px) 42vw, 33vw" alt="Retrat de la Núria, rient, amb els cabells foscos i ondulats" data-i18n-alt="altNuria" width="700" height="875"></div>
+          <figcaption><b>Núria Vila</b><span data-i18n="nuriaRol">Pentinats i maquillatge</span><p data-i18n="nuriaText">Recollits, festes i núvies. Es desplaça al lloc de la cerimònia.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== EL LOCAL ===== -->
+    <section class="banda banda-girada" id="local">
+      <div class="banda-panell">
+        <h2 class="banda-titol" data-i18n="localTitol">El local</h2>
+        <ul class="local-llista">
+          <li><b>6</b><span data-i18n="local1">tocadors amb llum natural</span></li>
+          <li><b>2</b><span data-i18n="local2">rentacaps amb massatge</span></li>
+          <li><b>1</b><span data-i18n="local3">racó de barberia amb cadira clàssica</span></li>
+          <li><b>0</b><span data-i18n="local4">esglaons: hi entra el cotxet i la cadira de rodes</span></li>
+        </ul>
+        <p class="banda-text" data-i18n="localText">A dos minuts de l'estació de Granollers Centre i de la Porxada. Hi ha aparcament públic a la plaça de la Corona.</p>
+      </div>
+      <div class="banda-foto"><img loading="lazy" src="fotos/sala.webp" srcset="fotos/sala-800.webp 800w, fotos/sala.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw" alt="La sala de la perruqueria amb els tocadors i finestrals grans" data-i18n-alt="altSala" width="1200" height="900"></div>
+    </section>
+
+    <!-- ===== RESSENYES ===== -->
+    <section class="seccio ressenyes" aria-labelledby="ressenyes-titol">
+      <h2 class="ocult" id="ressenyes-titol" data-i18n="ressenyesTitol">Què en diuen els clients</h2>
+      <p class="etiqueta"><span class="estrelles" aria-hidden="true">★★★★★</span> <span data-i18n="ressenyesNota">4,8 a Google · 312 ressenyes</span></p>
+      <div class="cites">
+        <figure><blockquote data-i18n="cita1">«La Laia em va treure el taronja de tres tints de casa sense fer-me malbé el cabell. Ara no vaig enlloc més.»</blockquote><figcaption>Marta G.</figcaption></figure>
+        <figure><blockquote data-i18n="cita2">«Tall i barba en mitja hora i surts com nou. En Martí és un crac.»</blockquote><figcaption>Oriol S.</figcaption></figure>
+        <figure><blockquote data-i18n="cita3">«La Núria em va pentinar i maquillar per al casament. Va aguantar perfecte fins a les quatre de la matinada.»</blockquote><figcaption>Anna P.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== DEMANAR CITA (per WhatsApp) ===== -->
+    <section class="seccio cita" id="cita">
+      <div class="seccio-cap">
+        <p class="etiqueta" data-i18n="citaEtiqueta">03 · En un minut</p>
+        <h2 class="titol-gran" data-i18n="citaTitol">Demanar cita</h2>
+        <p class="nota" data-i18n="citaNota">Tria què vols i quan et va bé. T'obrirem el WhatsApp amb el missatge escrit i et confirmarem l'hora de seguida.</p>
+      </div>
+      <form id="form-cita" class="formulari" novalidate>
+        <label class="ample"><span data-i18n="campServei">Servei</span>
+          <select id="c-servei" required aria-describedby="c-durada">
+            <option value="" data-i18n="triaServei">Tria un servei</option>
+          </select>
+        </label>
+        <p class="durada ample" id="c-durada" aria-live="polite"></p>
+        <label><span data-i18n="campPersona">Amb qui?</span>
+          <select id="c-persona"><option value="" data-i18n="igual">M'és igual</option></select>
+        </label>
+        <label><span data-i18n="campDia">Dia</span><input type="date" id="c-dia" required></label>
+        <label><span data-i18n="campHora">Hora</span><select id="c-hora" required><option value="" data-i18n="triaDiaPrimer">Tria primer el dia</option></select></label>
+        <label><span data-i18n="campNom">Nom</span><input type="text" id="c-nom" autocomplete="given-name" required></label>
+        <p class="error ample" id="c-error" role="alert"></p>
+        <button type="submit" class="boto-groc ample"><span data-i18n="enviar">Enviar per WhatsApp</span> <span class="fletxeta" aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <!-- ===== PREGUNTES ===== -->
+    <section class="seccio preguntes" id="preguntes">
+      <div class="seccio-cap">
+        <p class="etiqueta" data-i18n="preguntesEtiqueta">04 · Preguntes</p>
+        <h2 class="titol-gran" data-i18n="preguntesTitol">Abans de venir</h2>
+      </div>
+      <div class="preguntes-llista">
+        <details><summary data-i18n="p1">Cal demanar cita?</summary><p data-i18n="r1">Per al color i els pentinats, sí. Per a la barberia, si tenim un forat t'atenem al moment, però amb cita no esperes.</p></details>
+        <details><summary data-i18n="p2">Quant dura un balayage?</summary><p data-i18n="r2">Entre dues hores i mitja i tres hores, segons la llargada. T'oferim un cafè o un te mentre esperes.</p></details>
+        <details><summary data-i18n="p3">I si no puc venir?</summary><p data-i18n="r3">Avisa'ns amb 24 hores per WhatsApp i canviem l'hora sense cap problema.</p></details>
+        <details><summary data-i18n="p4">Com es pot pagar?</summary><p data-i18n="r4">En efectiu, amb targeta o amb Bizum.</p></details>
+      </div>
+    </section>
+
+    <!-- ===== SALA 4: CONTACTE (foto | panell) ===== -->
+    <section class="banda" id="contacte">
+      <div class="mapa" id="mapa">
+        <button type="button" class="mapa-boto" id="mapa-boto"><span data-i18n="mapaBoto">Veure el mapa</span> <span class="fletxeta" aria-hidden="true">→</span></button>
+        <p class="mapa-nota" data-i18n="mapaNota">En obrir-lo es carrega Google Maps, que pot desar galetes.</p>
+      </div>
+      <div class="banda-panell">
+        <h2 class="banda-titol" data-i18n="contacteTitol">Vine a veure'ns.</h2>
+        <div class="contacte-dades">
+          <a class="adreca" href="https://www.google.com/maps/search/?api=1&query=Carrer+de+Corr%C3%B3+58%2C+Granollers" target="_blank" rel="noopener" data-i18n="adreca"><span class="subratllat">Carrer de Corró, 58</span><br>08401 Granollers (Barcelona)</a>
+          <table class="horari">
+            <tr data-dies="1"><td data-i18n="hDilluns">Dilluns</td><td data-i18n="hTancat">Tancat</td></tr>
+            <tr data-dies="2,3,5"><td data-i18n="hDtDcDv">Dt, dc i dv</td><td>9:30 – 19:30</td></tr>
+            <tr data-dies="4"><td data-i18n="hDijous">Dijous</td><td>9:30 – 20:30</td></tr>
+            <tr data-dies="6"><td data-i18n="hDissabte">Dissabte</td><td>9:00 – 15:00</td></tr>
+            <tr data-dies="0"><td data-i18n="hDiumenge">Diumenge</td><td data-i18n="hTancat">Tancat</td></tr>
+          </table>
+          <div class="contacte-enllacos">
+            <a data-demo="trucada" href="tel:+34930000000">93 000 00 00</a>
+            <a data-demo="correu" href="mailto:hola@arrel.cat">hola@arrel.cat</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PEU (gairebé negre) ===== -->
+  <footer class="peu" id="peu">
+    <div class="peu-dalt">
+      <div>
+        <p class="peu-groc" id="butlleti-titol" data-i18n="butlletiTitol">Dates lliures i novetats, un cop al mes</p>
+        <form class="butlleti" id="form-butlleti" novalidate aria-labelledby="butlleti-titol">
+          <div class="butlleti-fila">
+            <input type="email" id="b-correu" autocomplete="email" placeholder="El teu correu" aria-label="El teu correu" data-i18n-placeholder="butlletiPlaceholder" data-i18n-aria="butlletiPlaceholder" required>
+            <button type="submit" data-i18n="butlletiBoto">Apunta-m'hi</button>
+            <span class="fletxa" aria-hidden="true">→</span>
+          </div>
+          <label class="accepto"><input type="checkbox" id="b-accepto" required> <span data-i18n="butlletiAccepto">Accepto rebre correus d'Arrel i la <a href="#privacitat">política de privacitat</a>.</span></label>
+        </form>
+        <p class="butlleti-estat" id="butlleti-estat" aria-live="polite"></p>
+      </div>
+      <p class="peu-adreca">Carrer de Corró, 58<br>08401 Granollers</p>
+    </div>
+    <nav class="peu-enllacos" aria-label="Peu">
+      <a href="#cita" data-i18n="peuCita">Cita</a>
+      <a href="#serveis" data-i18n="peuServeis">Serveis</a>
+      <a href="#equip" data-i18n="peuEquip">Equip</a>
+      <a href="#preguntes" data-i18n="peuPreguntes">Preguntes</a>
+      <a data-demo="instagram" href="https://www.instagram.com/">Instagram</a>
+    </nav>
+    <details class="privacitat" id="privacitat">
+      <summary data-i18n="privacitatTitol">Privacitat i galetes</summary>
+      <p data-i18n="privacitatText">Aquesta és una web de mostra d'un negoci fictici: no desa cap dada ni fa servir galetes pròpies. El mapa de Google només es carrega si el demanes. En la web d'un negoci real, aquí hi hauria l'avís legal i la política de privacitat completa (qui és el responsable, per a què es fan servir les dades i com exercir els drets).</p>
+    </details>
+    <p class="peu-legal" data-i18n="legal">© Arrel 2026 · Projecte de mostra, negoci fictici<br>Web feta per <a href="../">Genís Olivé</a></p>
+  </footer>
+
+  <!-- Barra fixa al mòbil -->
+  <nav class="barra-mobil" aria-label="Accions ràpides">
+    <a data-demo="trucada" href="tel:+34930000000" data-i18n="barraTrucar">Trucar</a>
+    <a data-demo="whatsapp" href="https://wa.me/34000000000">WhatsApp</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Carrer+de+Corr%C3%B3+58%2C+Granollers" target="_blank" rel="noopener" data-i18n="barraArribar">Arribar</a>
+    <a href="#cita" class="barra-cita" data-i18n="barraCita">Cita</a>
+  </nav>
+
+  <script src="textos.js?v=1"></script>
+  <script src="script.js?v=3"></script>
+</body>
+</html>

@@ -7,9 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <title>Pàgina no trobada · Genís Olivé</title>
+  <meta name="description" content="Aquesta pàgina no existeix. Torna a l'inici de la web de Genís Olivé.">
+  <!-- Precarreguem la lletra i la foto perquè la pàgina no "salti" en carregar -->
+  <link rel="preload" as="font" href="/assets/fonts/geist-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/fondo.webp" type="image/webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="/assets/fondo-movil.webp" type="image/webp" media="(max-width: 760px)">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <style>
+    @font-face { font-family: "Geist"; font-weight: 400 600; font-display: swap; src: url("/assets/fonts/geist-latin.woff2") format("woff2"); }
     * { box-sizing: border-box; margin: 0; }
     body {
       min-height: 100vh;
@@ -22,6 +28,8 @@
       background: #cfd6cf url("/assets/fondo.webp") center 30% / cover no-repeat;
       -webkit-font-smoothing: antialiased;
     }
+    /* Al mòbil, un retall més petit de la mateixa foto (pesa menys) */
+    @media (max-width: 760px) { body { background-image: url("/assets/fondo-movil.webp"); background-position: 43.5% 30%; } }
     .caixa {
       max-width: 460px;
       padding: 40px 28px;

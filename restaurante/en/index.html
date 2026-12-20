@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- PLANTILLA de la Fonda Ermengol. No editis index.html, es/index.html ni en/index.html:
+     es fan sols a partir d'aquest fitxer i de textos.js amb  node restaurante/generar.js
+     Entre dobles claus: un text de textos.js (o, amb @, un tros que fa generar.js) -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3ec">
+  <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real.
+       En una web real, aquesta línia s'esborra. -->
+  <meta name="robots" content="noindex">
+  <title>Fonda Ermengol · Catalan market cooking in Sant Gervasi, Barcelona</title>
+  <meta name="description" content="Catalan market cooking since 1962 in Sant Gervasi, Barcelona. Weekday lunch menu, Grandma Roser's tasting menu and bookings via WhatsApp.">
+  <link rel="canonical" href="https://genisolive.github.io/restaurante/en/">
+  <link rel="alternate" hreflang="ca" href="https://genisolive.github.io/restaurante/">
+  <link rel="alternate" hreflang="es" href="https://genisolive.github.io/restaurante/es/">
+  <link rel="alternate" hreflang="en" href="https://genisolive.github.io/restaurante/en/">
+  <link rel="alternate" hreflang="x-default" href="https://genisolive.github.io/restaurante/">
+  <link rel="icon" href="/restaurante/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/restaurante/apple-touch-icon.png">
+
+  <!-- Com es veu quan algú comparteix l'enllaç -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Fonda Ermengol · Catalan market cooking since 1962">
+  <meta property="og:description" content="Grandma Roser's fonda in Sant Gervasi. Lunch menu, market menu and tasting menu.">
+  <meta property="og:image" content="https://genisolive.github.io/restaurante/fotos/compartir.jpg">
+  <meta property="og:url" content="https://genisolive.github.io/restaurante/en/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fotos: Unsplash (llicència lliure), guardades a fotos/ perquè carreguin ràpid -->
+
+  <!-- Les lletres (Cormorant Garamond i Jost) són dins la carpeta lletres/: no es demanen a Google -->
+  <link rel="preload" href="/restaurante/lletres/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/restaurante/lletres/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/restaurante/fotos/portada.webp" imagesrcset="/restaurante/fotos/portada-600.webp 600w, /restaurante/fotos/portada.webp 1000w" imagesizes="(max-width: 640px) 82vw, 470px" fetchpriority="high">
+  <link rel="stylesheet" href="/restaurante/style.css">
+  <script>
+    // Enllaços antics amb ?lang=es o ?lang=en: els portem a l'adreça bona de cada idioma
+    (function () {
+      var l = new URLSearchParams(location.search).get("lang");
+      var rutes = { ca: "/restaurante/", es: "/restaurante/es/", en: "/restaurante/en/" };
+      if (rutes[l] && location.pathname !== rutes[l]) location.replace(rutes[l] + location.hash);
+    })();
+    // Dins del mòbil dibuixat del portafoli (iframe): la barra de baix deixa marge com en un mòbil de veritat
+    if (window.self !== window.top) document.documentElement.classList.add("dins-marc");
+  </script>
+
+  <!-- Dades del negoci per a Google. Negoci fictici. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Fonda Ermengol",
+    "url": "https://genisolive.github.io/restaurante/en/",
+    "image": "https://genisolive.github.io/restaurante/fotos/compartir.jpg",
+    "telephone": "+34930000000",
+    "servesCuisine": ["Cuina catalana", "Cuina de mercat"],
+    "priceRange": "€€",
+    "foundingDate": "1962",
+    "hasMenu": "https://genisolive.github.io/restaurante/en/#carta",
+    "address": { "@type": "PostalAddress", "addressLocality": "Barcelona", "addressRegion": "Catalunya", "postalCode": "08021", "addressCountry": "ES" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "13:00", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "20:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "13:00", "closes": "16:00" }
+    ],
+    "acceptsReservations": true
+  }
+  </script>
+</head>
+<body>
+  <a href="#carta" class="saltar">Skip to the menu</a>
+
+  <!-- ===== CAPÇALERA ===== -->
+  <header class="capcalera">
+    <a href="#" class="monograma" aria-label="Fonda Ermengol, back to top">F·E<small>1962</small></a>
+    <nav class="seccions" aria-label="Sections">
+      <a href="#carta">Menu</a>
+      <a href="#menus">Set menus</a>
+      <a href="#casa">Our story</a>
+      <a href="#on-som">Find us</a>
+    </nav>
+    <div class="dreta">
+      <nav class="idiomes" aria-label="Language"><a href="/restaurante/" hreflang="ca" lang="ca" title="Català">CA</a><a href="/restaurante/es/" hreflang="es" lang="es" title="Castellano">ES</a><a href="/restaurante/en/" hreflang="en" lang="en" title="English" aria-current="true">EN</a></nav>
+      <a href="#reserva" class="enllac-reserva">Book</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PORTADA: el nom enorme i una foto alta al centre ===== -->
+    <section class="portada">
+      <p class="sobre">Catalan market cooking</p>
+      <h1>Fonda Ermengol</h1>
+      <figure class="portada-foto">
+        <img src="/restaurante/fotos/portada.webp" srcset="/restaurante/fotos/portada-600.webp 600w, /restaurante/fotos/portada.webp 1000w" sizes="(max-width: 640px) 82vw, 470px" width="1000" height="1500" alt="A fish suquet stew in a clay pot, served at the table" fetchpriority="high">
+      </figure>
+      <p class="estat" aria-live="polite"><b id="estat-titol">&nbsp;</b><span id="estat-hores">&nbsp;</span></p>
+      <!-- Segell rodó que gira a poc a poc -->
+      <div class="segell" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><defs><path id="cercle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cercle" textLength="236" lengthAdjust="spacing">SANT GERVASI · BARCELONA · SINCE 1962 ·</textPath></text></svg>
+      </div>
+    </section>
+
+    <!-- ===== LA CASA ===== -->
+    <section id="casa" class="seccio centrat">
+      <p class="sobre">Three generations</p>
+      <h2>Grandma Roser's kitchen</h2>
+      <p class="entrada">Grandma Roser Ermengol opened the fonda in 1962 to feed the local workers. Today her granddaughter, chef Clara, runs it with the same slow-cooked recipes and produce from Galvany Market, four minutes away.</p>
+      <div class="parell">
+        <figure class="targeta-foto">
+          <img loading="lazy" src="/restaurante/fotos/arros.webp" srcset="/restaurante/fotos/arros-600.webp 600w, /restaurante/fotos/arros.webp 1000w" sizes="(max-width: 640px) 90vw, 470px" width="1000" height="1500" alt="A pan of black rice with prawns and a slice of lemon">
+          <figcaption><b>Black rice</b><span>With cuttlefish ink and prawns, made with Pals rice</span></figcaption>
+        </figure>
+        <figure class="targeta-foto">
+          <img loading="lazy" src="/restaurante/fotos/cuina.webp" width="1000" height="760" alt="Hands chopping vegetables on a cutting board">
+          <figcaption><b>Slow cooking</b><span>Stocks, sofregit and stews like grandma's</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== LA CARTA: els plats surten de textos.js ===== -->
+    <section id="carta" class="seccio carta">
+      <div class="centrat">
+        <p class="sobre">Winter menu · it changes with the market</p>
+        <h2>The menu</h2>
+      </div>
+      <div class="carta-grups">
+        <div class="grup">
+          <h3>To start</h3>
+          <ul>
+            <li><span class="plat">Coca bread with tomato and ham</span><span class="punts" aria-hidden="true"></span><span class="preu">€9</span></li>
+            <li><span class="plat">Grandma's roast croquettes<small>each</small></span><span class="punts" aria-hidden="true"></span><span class="preu">€2.50</span></li>
+            <li><span class="plat">Salt cod esqueixada salad</span><span class="punts" aria-hidden="true"></span><span class="preu">€14</span></li>
+            <li><span class="plat">Escalivada with L'Escala anchovies</span><span class="punts" aria-hidden="true"></span><span class="preu">€13</span></li>
+          </ul>
+        </div>
+        <div class="grup">
+          <h3>From the market</h3>
+          <ul>
+            <li><span class="plat">Black rice with cuttlefish and prawns<small>Pals rice, min. 2 people, price per person</small></span><span class="punts" aria-hidden="true"></span><span class="preu">€22</span></li>
+            <li><span class="plat">Roast cannelloni with porcini béchamel</span><span class="punts" aria-hidden="true"></span><span class="preu">€16</span></li>
+            <li><span class="plat">Monkfish and potato suquet stew<small>in a clay pot</small></span><span class="punts" aria-hidden="true"></span><span class="preu">€26</span></li>
+            <li><span class="plat">Veal fricandó with St George's mushrooms</span><span class="punts" aria-hidden="true"></span><span class="preu">€21</span></li>
+          </ul>
+        </div>
+        <div class="grup">
+          <h3>Desserts</h3>
+          <ul>
+            <li><span class="plat">Crema catalana, caramelised to order</span><span class="punts" aria-hidden="true"></span><span class="preu">€7</span></li>
+            <li><span class="plat">Montserrat curd cheese with honey and walnuts</span><span class="punts" aria-hidden="true"></span><span class="preu">€6</span></li>
+            <li><span class="plat">Menjar blanc<small>chilled almond pudding</small></span><span class="punts" aria-hidden="true"></span><span class="preu">€7</span></li>
+          </ul>
+        </div>
+        <div class="grup">
+          <h3>Wines by the glass</h3>
+          <ul>
+            <li><span class="plat">Xarel·lo<small>white · DO Penedès</small></span><span class="punts" aria-hidden="true"></span><span class="preu">€4.50</span></li>
+            <li><span class="plat">White Garnacha<small>white · DO Empordà</small></span><span class="punts" aria-hidden="true"></span><span class="preu">€5</span></li>
+            <li><span class="plat">Garnacha and Carignan<small>red · DO Montsant</small></span><span class="punts" aria-hidden="true"></span><span class="preu">€5</span></li>
+            <li><span class="plat">Priorat red<small>red · DOQ Priorat</small></span><span class="punts" aria-hidden="true"></span><span class="preu">€7.50</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="nota-carta">Ask us about allergens: we'll explain every dish. VAT included.</p>
+    </section>
+
+    <!-- ===== MENÚS: dues caixes rectes ===== -->
+    <section id="menus" class="seccio menus-seccio">
+      <div class="centrat">
+        <p class="sobre">For lunch or to celebrate</p>
+        <h2>Set menus</h2>
+      </div>
+      <div class="menus">
+        <article class="menu-caixa">
+          <p class="sobre">Tuesday to Friday, lunchtime</p>
+          <h3>Lunch menu</h3>
+          <p class="preu-gran">€22</p>
+          <p class="menu-text">Starter, main and dessert that change every day with the market. With bread, water or a glass of wine.</p>
+          <!-- El menú del dia d'avui (o el pròxim) el posa script.js -->
+          <div id="menu-avui" class="menu-avui" aria-live="polite"></div>
+        </article>
+        <article class="menu-caixa">
+          <p class="sobre">Tuesday to Saturday, lunch and dinner · Sunday, lunch</p>
+          <h3>Grandma Roser's menu</h3>
+          <p class="preu-gran">€58</p>
+          <p class="menu-text">Seven courses with the house classics:</p>
+          <ol class="passos">
+            <li>Coca bread with tomato and Les Garrigues olive oil</li>
+            <li>Grandma's roast croquette</li>
+            <li>Salt cod esqueixada</li>
+            <li>Roast cannelloni with porcini béchamel</li>
+            <li>Monkfish and potato suquet</li>
+            <li>Veal fricandó with St George's mushrooms</li>
+            <li>Crema catalana, caramelised to order</li>
+          </ol>
+          <p class="menu-text maridatge">Wine pairing from Priorat, Empordà and Penedès: €24 more.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== BANDA: foto de la sala | text | foto d'un plat ===== -->
+    <section class="banda">
+      <figure><img loading="lazy" src="/restaurante/fotos/sala.webp" width="800" height="1200" alt="The dining room, with white tablecloths, old floor tiles and pictures on the wall"></figure>
+      <div class="banda-text">
+        <h2>A table for you</h2>
+        <p>Business lunches, birthday dinners or Sunday with the family. Book and we'll be waiting.</p>
+        <a href="#reserva" class="boto">Book a table</a>
+      </div>
+      <figure><img loading="lazy" src="/restaurante/fotos/guisat.webp" width="800" height="1199" alt="A bowl of slow-cooked stew with a glass of red wine"></figure>
+    </section>
+
+    <!-- ===== RESSENYES ===== -->
+    <section class="seccio centrat ressenyes">
+      <p class="sobre"><span class="estrelles" aria-hidden="true">★★★★★</span> 4.7 out of 5 on Google · 486 reviews</p>
+      <h2>What guests say</h2>
+      <div class="cites">
+        <figure><blockquote>“The cannelloni are just like my grandmother's. And the rice is even better.”</blockquote><figcaption>Montse R.</figcaption></figure>
+        <figure><blockquote>“Warm, unhurried service. The lunch menu is a gem in Sant Gervasi.”</blockquote><figcaption>Albert C.</figcaption></figure>
+        <figure><blockquote lang="en">“Best Catalan food we had in Barcelona. Book ahead!”</blockquote><figcaption>Emma L.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== RESERVA PER WHATSAPP ===== -->
+    <section id="reserva" class="seccio reserva">
+      <div class="centrat">
+        <p class="sobre">Via WhatsApp, in one minute</p>
+        <h2>Book a table</h2>
+      </div>
+      <form id="form-reserva" class="formulari" novalidate>
+        <label><span>Day</span><input type="date" id="r-dia" required></label>
+        <label><span>Time</span><select id="r-hora" required></select></label>
+        <label><span>People</span><select id="r-persones"></select></label>
+        <label><span>Name</span><input type="text" id="r-nom" autocomplete="name" required></label>
+        <label class="ample"><span>Anything else? (optional)</span><input type="text" id="r-nota" placeholder="Allergies, a celebration..."></label>
+        <p class="error" id="r-error" role="alert"></p>
+        <button type="submit" class="boto boto-ple ample">Send on WhatsApp</button>
+      </form>
+    </section>
+
+    <!-- ===== ON SOM I HORARI ===== -->
+    <section id="on-som" class="seccio on-som">
+      <div class="on-text">
+        <p class="sobre">Sant Gervasi, Barcelona</p>
+        <h2>Find us</h2>
+        <p>Four minutes from Galvany Market<br>and Muntaner FGC station.</p>
+        <table class="horari">
+          <tr data-dies="1"><th scope="row">Monday</th><td>Closed</td></tr>
+          <tr data-dies="2,3,4,5,6"><th scope="row">Tuesday to Saturday</th><td><span class="franja">13–16 h</span> · <span class="franja">20–23 h</span></td></tr>
+          <tr data-dies="0"><th scope="row">Sunday</th><td>13–16 h</td></tr>
+        </table>
+        <ul class="practic">
+          <li>Wheelchair-accessible dining room and toilet</li>
+          <li>Private room for groups of up to 24</li>
+          <li>High chairs and half portions for children</li>
+          <li>Five-table terrace, May to October</li>
+        </ul>
+        <a class="boto" href="https://www.google.com/maps/search/?api=1&amp;query=Mercat+de+Galvany%2C+Barcelona" target="_blank" rel="noopener">Get directions</a>
+      </div>
+      <!-- El mapa de Google no es carrega fins que la persona ho demana (privadesa i velocitat) -->
+      <div class="mapa" id="mapa" data-titol="Map of Galvany Market, Barcelona">
+        <p class="mapa-lloc">Mercat de Galvany</p>
+        <p>The map comes from Google Maps. It only loads if you want to see it.</p>
+        <button type="button" class="boto" id="mapa-boto">Show the map</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="peu">
+    <p class="peu-nom">Fonda Ermengol</p>
+    <p>Sant Gervasi, Barcelona · Sample project, fictional business</p>
+    <p><a href="/restaurante/en/avis-legal/">Legal notice and privacy</a></p>
+    <p>Website by <a href="/en/">Genís Olivé</a></p>
+  </footer>
+
+  <!-- Barra fixa al mòbil -->
+  <nav class="barra-mobil" aria-label="Quick actions">
+    <a href="#carta">Menu</a>
+    <a data-demo="trucada" href="tel:+34930000000">Call</a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Mercat+de+Galvany%2C+Barcelona" target="_blank" rel="noopener">Map</a>
+    <a href="#reserva" class="barra-reserva">Book</a>
+  </nav>
+
+  <script src="/restaurante/textos.js"></script>
+  <script src="/restaurante/script.js"></script>
+</body>
+</html>

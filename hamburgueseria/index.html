@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real -->
+  <meta name="robots" content="noindex">
+  <title>La Mossegada · Hamburgueseria de barri a Llefià, Badalona</title>
+  <meta name="description" content="Hamburgueses de barri a Llefià (Badalona) amb carn picada cada matí a l'antiga carnisseria del pare. Menú de migdia 11,90 €, smash a 5 € els dimarts, per emportar i a domicili.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Com es veu quan algú comparteix l'enllaç -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="La Mossegada · Hamburgueseria de barri a Llefià">
+  <meta property="og:description" content="Carn picada cada matí, preus de barri i futbol a la tele. Reserva o demana per emportar.">
+  <meta property="og:image" content="https://genisolive.github.io/hamburgueseria/fotos/compartir.jpg">
+  <meta property="og:url" content="https://genisolive.github.io/hamburgueseria/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fotos: Unsplash (llicència lliure), guardades a fotos/ perquè carreguin ràpid -->
+
+  <!-- Dues lletres, guardades aquí mateix (lletres/): així la web no demana res a Google -->
+  <link rel="preload" as="font" type="font/woff2" href="lletres/alfa-slab-one-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="lletres/work-sans-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="fotos/portada.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada.webp 1400w" imagesizes="(max-width: 800px) 100vw, 50vw" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=3">
+  <script>
+    // Si la web s'obre dins del mòbil dibuixat del portafoli (iframe), ho marquem
+    if (window.self !== window.top) document.documentElement.classList.add("dins-marc");
+  </script>
+
+  <!-- Dades del negoci per a Google. Negoci fictici. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "La Mossegada",
+    "servesCuisine": "Hamburgueses",
+    "priceRange": "€",
+    "url": "https://genisolive.github.io/hamburgueseria/",
+    "image": "https://genisolive.github.io/hamburgueseria/fotos/compartir.jpg",
+    "telephone": "+34930000000",
+    "email": "hola@lamossegada.cat",
+    "acceptsReservations": true,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Av. de Martí Pujol, 212",
+      "addressLocality": "Badalona",
+      "postalCode": "08914",
+      "addressCountry": "ES"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "12:30", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday"], "opens": "19:30", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "12:30", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "19:30", "closes": "23:59" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:30", "closes": "16:30" }
+    ],
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "reviewCount": "731" }
+  }
+  </script>
+</head>
+<body>
+  <a class="saltar" href="#carta" data-i18n="saltar">Salta a la carta</a>
+
+  <!-- ===== CAPÇALERA: sanefa de rajola + barra verda ===== -->
+  <header class="cap" id="inici">
+    <div class="rajola" aria-hidden="true"></div>
+    <div class="cap-barra">
+      <a class="logo" href="#inici">La Mossegada</a>
+      <nav class="menu" aria-label="Seccions" data-i18n-aria="ariaSeccions">
+        <a href="#carta" data-i18n="menuCarta">Carta</a>
+        <a href="#ofertes" data-i18n="menuOfertes">Ofertes</a>
+        <a href="#casa" data-i18n="menuCasa">La casa</a>
+        <a href="#on-som" data-i18n="menuOnSom">On som</a>
+      </nav>
+      <div class="cap-dreta">
+        <div class="idiomes" role="group" aria-label="Idioma" data-i18n-aria="ariaIdioma">
+          <button type="button" data-idioma="ca" lang="ca" aria-pressed="true" title="Català">CA</button>
+          <button type="button" data-idioma="es" lang="es" aria-pressed="false" title="Castellano">ES</button>
+          <button type="button" data-idioma="en" lang="en" aria-pressed="false" title="English">EN</button>
+        </div>
+        <div class="cap-botons">
+          <a class="boto-linia" href="#reservar" data-i18n="capReservar">Reservar</a>
+          <a class="boto-vermell" href="#emportar" data-i18n="capDemanar">Demanar</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== PORTADA ===== -->
+    <section class="portada">
+      <div class="portada-text">
+        <p class="estat"><span class="punt" aria-hidden="true"></span><span id="estat-text">Llefià · Badalona</span></p>
+        <h1 data-i18n="h1">Bar de barri,<br><em>burgers</em> de veritat.</h1>
+        <p class="entradeta" data-i18n="entradeta">Abans era la carnisseria del pare. Ara hi fem hamburgueses amb la carn picada aquí cada matí, a preus de tota la vida.</p>
+        <div class="botons">
+          <a class="boto-vermell gran" href="#emportar" data-i18n="botoEmportar">Demana per emportar</a>
+          <a class="boto-linia gran" href="#carta" data-i18n="botoCarta">Veure la carta</a>
+        </div>
+        <p class="nota-google"><span class="estrelles" aria-hidden="true">★★★★★</span> <span data-i18n="notaGoogle">4,6 a Google · 731 ressenyes</span></p>
+      </div>
+      <div class="portada-foto">
+        <img src="fotos/portada.webp" srcset="fotos/portada-900.webp 900w, fotos/portada.webp 1400w" sizes="(max-width: 800px) 100vw, 50vw" alt="Hamburguesa doble amb formatge fos i patates tallades a mà sobre una post de fusta" data-i18n-alt="altPortada" width="1400" height="934" fetchpriority="high">
+        <div class="segell" aria-hidden="true"><div><small data-i18n="segell1">Carn picada</small><span data-i18n="segell2">cada<br>matí</span><small data-i18n="segell3">aquí mateix</small></div></div>
+      </div>
+    </section>
+
+    <!-- ===== OFERTES ===== -->
+    <section class="ofertes" id="ofertes" aria-label="Ofertes" data-i18n-aria="menuOfertes">
+      <div><b>11,90 €</b><span data-i18n="of1">Menú de migdia</span><small data-i18n="of1t">De dimarts a divendres. Burger, patates, beguda i cafè o gelat.</small></div>
+      <div><b>5 €</b><span data-i18n="of2">Dimarts de smash</span><small data-i18n="of2t">La Smash a 5 €, tot el dia, cada dimarts.</small></div>
+      <div><b>8 €</b><span data-i18n="of3">Gerra de cervesa</span><small data-i18n="of3t">Els dies de partit del Barça i de la Penya.</small></div>
+      <div><b>7,50 €</b><span data-i18n="of4">Menú infantil</span><small data-i18n="of4t">Mini burger o nuggets, patates, suc i sorpresa.</small></div>
+    </section>
+
+    <!-- ===== SERVEIS (icones, com a Goiko) ===== -->
+    <section class="seccio serveis" aria-labelledby="t-serveis">
+      <h2 id="t-serveis" class="titol" data-i18n="tServeis">Què hi trobaràs</h2>
+      <ul class="serveis-llista">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.2"/></svg><span data-i18n="sv1">Wifi gratis</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M7 21v-6l-2-4h14l-2 4v6M10 21v-4h4v4"/></svg><span data-i18n="sv2">Menú infantil</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="4" r="2"/><path d="M10 7v7h6l3 6M10 10h5"/><path d="M7 11a6 6 0 1 0 8 7"/></svg><span data-i18n="sv3">Entrada sense esglaons</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2.5"/><path d="M3 15h18M4 15v4M20 15v4M9.5 11.5 12 15h6"/></svg><span data-i18n="sv4">Canviador de nadons</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18l-9-5zM12 8v12M7 20h10M5 13h14"/></svg><span data-i18n="sv5">Terrassa (6 taules)</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8M12 8c0-3 2-5 4-5 0 3-2 5-4 5ZM12 8c0-3-2-5-4-5 0 3 2 5 4 5ZM12 13c2-2 5-2 6-1-1 2-4 3-6 1ZM12 13c-2-2-5-2-6-1 1 2 4 3 6 1Z"/><path d="M4 4l16 16"/></svg><span data-i18n="sv6">Pa sense gluten</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="10" r="1.6"/><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="19" cy="10" r="1.6"/><path d="M12 11c-3 0-6 4-6 7 0 2 2 3 3.5 2.3 1.6-.8 3.4-.8 5 0C16 21 18 20 18 18c0-3-3-7-6-7Z"/></svg><span data-i18n="sv7">Gossos a la terrassa</span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19M6 15h4"/></svg><span data-i18n="sv8">Targeta i Bizum</span></li>
+      </ul>
+    </section>
+
+    <!-- ===== CARTA =====
+         Cada plat: data-id (per a la comanda), data-preu (en cèntims), data-sg="1" si es pot menjar sense gluten,
+         data-foto (foto gran de l'ordinador i miniatura del mòbil, a fotos/ i fotos/mini/).
+         Els al·lèrgens van amb data-al: el text el posa script.js en l'idioma triat. -->
+    <section class="seccio carta" id="carta" aria-labelledby="t-carta">
+      <div class="carta-cap">
+        <h2 id="t-carta" class="titol" data-i18n="tCarta">La carta</h2>
+        <p class="nota" data-i18n="notaCarta">Pa del forn del barri i 160 g de carn de vedella i porc del Lluçanès, picada cada matí. Totes les hamburgueses es poden fer amb <b>pa sense gluten (+1 €)</b>. Prem <b>+</b> per afegir un plat a la comanda per emportar.</p>
+        <div class="carta-controls">
+          <div class="pestanyes" role="tablist" aria-label="Parts de la carta" data-i18n-aria="ariaParts">
+            <button role="tab" aria-selected="true" aria-controls="p-burgers" id="b-burgers" data-i18n="tabBurgers">Hamburgueses</button>
+            <button role="tab" aria-selected="false" aria-controls="p-picar" id="b-picar" tabindex="-1" data-i18n="tabPicar">Per picar</button>
+            <button role="tab" aria-selected="false" aria-controls="p-postres" id="b-postres" tabindex="-1" data-i18n="tabPostres">Postres i begudes</button>
+          </div>
+          <label class="interruptor"><input type="checkbox" id="sense-gluten"><span class="pista" aria-hidden="true"></span><span data-i18n="senseGluten">Només sense gluten</span></label>
+        </div>
+      </div>
+
+      <div class="carta-cos">
+        <div class="carta-llistes">
+          <div class="plats" id="p-burgers" role="tabpanel" aria-labelledby="b-burgers">
+            <p class="avis-sg" id="avis-sg" hidden data-i18n="avisSg">Totes les hamburgueses es fan amb <b>pa sense gluten</b> per 1 € més. Digues-ho en demanar.</p>
+            <article class="plat" data-id="classica" data-preu="790" data-sg="1" data-foto="classica">
+              <img class="mini" src="fotos/mini/classica.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom">La Clàssica</span></h3><i aria-hidden="true"></i><strong>7,90 €</strong>
+              <p data-i18n="dClassica">Formatge, enciam, tomàquet, ceba i salsa de la casa.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten-pa">Gluten*</li><li data-al="lactosi">Lactosi</li><li data-al="ou">Ou</li><li data-al="mostassa">Mostassa</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat preferida" data-id="del-pare" data-preu="950" data-sg="1" data-foto="del-pare">
+              <img class="mini" src="fotos/mini/del-pare.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom">La del Pare</span> <span class="xapa" data-i18n="xapaMes">La més demanada</span></h3><i aria-hidden="true"></i><strong>9,50 €</strong>
+              <p data-i18n="dPare">Doble carn, cheddar, bacó i ceba confitada.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten-pa">Gluten*</li><li data-al="lactosi">Lactosi</li><li data-al="ou">Ou</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="smash" data-preu="750" data-sg="1" data-foto="smash">
+              <img class="mini" src="fotos/mini/smash.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom">La Smash</span> <span class="xapa verda" data-i18n="xapaSmash">5 € els dimarts</span></h3><i aria-hidden="true"></i><strong>7,50 €</strong>
+              <p data-i18n="dSmash">Dues carns aixafades a la planxa, cheddar, cogombret i mostassa.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten-pa">Gluten*</li><li data-al="lactosi">Lactosi</li><li data-al="mostassa">Mostassa</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="picantona" data-preu="920" data-sg="1" data-foto="picantona">
+              <img class="mini" src="fotos/mini/picantona.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom">La Picantona</span></h3><i aria-hidden="true"></i><strong>9,20 €</strong>
+              <p data-i18n="dPicantona">Cheddar, jalapenys, pebrot del Padró i salsa brava de la casa. Pica de veritat.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten-pa">Gluten*</li><li data-al="lactosi">Lactosi</li><li data-al="ou">Ou</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="pagesa" data-preu="990" data-sg="1" data-foto="pagesa">
+              <img class="mini" src="fotos/mini/pagesa.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom">La Pagesa</span></h3><i aria-hidden="true"></i><strong>9,90 €</strong>
+              <p data-i18n="dPagesa">Hamburguesa de botifarra, escalivada i allioli suau.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten-pa">Gluten*</li><li data-al="ou">Ou</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="llefia" data-preu="1050" data-sg="1" data-foto="llefia">
+              <img class="mini" src="fotos/mini/llefia.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom">La Llefià</span></h3><i aria-hidden="true"></i><strong>10,50 €</strong>
+              <p data-i18n="dLlefia">Triple carn, ou ferrat, bacó i formatge de cabra. Per a qui ve amb gana.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten-pa">Gluten*</li><li data-al="lactosi">Lactosi</li><li data-al="ou">Ou</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="verda" data-preu="890" data-sg="1" data-foto="verda">
+              <img class="mini" src="fotos/mini/verda.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom">La Verda</span> <span class="xapa verda" data-i18n="xapaVeg">Vegetariana</span></h3><i aria-hidden="true"></i><strong>8,90 €</strong>
+              <p data-i18n="dVerda">Hamburguesa de cigrons i remolatxa amb llavors de sèsam, enciam, tomàquet i salsa de iogurt.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten-pa">Gluten*</li><li data-al="lactosi">Lactosi</li><li data-al="sesam">Sèsam</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <p class="peu-carta" data-i18n="peuCarta">Amb patates de la casa, +2 €. *Gluten: només amb el pa normal.</p>
+          </div>
+
+          <div class="plats" id="p-picar" role="tabpanel" aria-labelledby="b-picar" hidden>
+            <article class="plat" data-id="patates" data-preu="350" data-sg="1" data-foto="patates">
+              <img class="mini" src="fotos/mini/patates.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nPatates">Patates de la casa</span></h3><i aria-hidden="true"></i><strong>3,50 €</strong>
+              <p data-i18n="dPatates">Tallades a mà i fregides en una fregidora només per a elles.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="cap">Sense al·lèrgens</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="braves" data-preu="550" data-sg="1">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nBraves">Braves amb allioli</span></h3><i aria-hidden="true"></i><strong>5,50 €</strong>
+              <p data-i18n="dBraves">La salsa brava de la Vane i allioli fet aquí.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="ou">Ou</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="nuggets" data-preu="600" data-foto="nuggets">
+              <img class="mini" src="fotos/mini/nuggets.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nNuggets">Nuggets casolans</span></h3><i aria-hidden="true"></i><strong>6 €</strong>
+              <p data-i18n="dNuggets">8 unitats de pollastre arrebossat aquí. Els nens en són fans.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten">Gluten</li><li data-al="ou">Ou</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="croquetes" data-preu="650">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nCroquetes">Croquetes de rostit</span></h3><i aria-hidden="true"></i><strong>6,50 €</strong>
+              <p data-i18n="dCroquetes">6 unitats, amb la recepta de l'àvia.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten">Gluten</li><li data-al="lactosi">Lactosi</li><li data-al="ou">Ou</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="anelles" data-preu="450" data-foto="anelles">
+              <img class="mini" src="fotos/mini/anelles.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nAnelles">Anelles de ceba</span></h3><i aria-hidden="true"></i><strong>4,50 €</strong>
+              <p data-i18n="dAnelles">Arrebossades amb cervesa.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten">Gluten</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+          </div>
+
+          <div class="plats" id="p-postres" role="tabpanel" aria-labelledby="b-postres" hidden>
+            <article class="plat" data-id="pastis" data-preu="450" data-foto="pastis">
+              <img class="mini" src="fotos/mini/pastis.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nPastis">Pastís de formatge de la Vane</span></h3><i aria-hidden="true"></i><strong>4,50 €</strong>
+              <p data-i18n="dPastis">Cremós, amb galeta per sota.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten">Gluten</li><li data-al="lactosi">Lactosi</li><li data-al="ou">Ou</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="batut" data-preu="400" data-sg="1" data-foto="batut">
+              <img class="mini" src="fotos/mini/batut.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nBatut">Batut de xocolata o maduixa</span></h3><i aria-hidden="true"></i><strong>4 €</strong>
+              <p data-i18n="dBatut">Fet amb gelat.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="lactosi">Lactosi</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="canya" data-preu="220" data-foto="canya">
+              <img class="mini" src="fotos/mini/canya.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nCanya">Canya</span></h3><i aria-hidden="true"></i><strong>2,20 €</strong>
+              <p data-i18n="dCanya">Els dies de partit, gerra a 8 €.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="gluten">Gluten</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="cervesa-sg" data-preu="280" data-sg="1">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nCervesaSg">Cervesa sense gluten</span></h3><i aria-hidden="true"></i><strong>2,80 €</strong>
+              <p data-i18n="dCervesaSg">Ampolla de 33 cl, ben freda.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="cap">Sense al·lèrgens</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="vermut" data-preu="300" data-sg="1" data-foto="vermut">
+              <img class="mini" src="fotos/mini/vermut.webp" alt="" width="96" height="96" loading="lazy">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nVermut">Vermut de la casa</span></h3><i aria-hidden="true"></i><strong>3 €</strong>
+              <p data-i18n="dVermut">Amb olivada i una rodanxa de taronja.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="sulfits">Sulfits</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="refresc" data-preu="250" data-sg="1">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nRefresc">Refresc</span></h3><i aria-hidden="true"></i><strong>2,50 €</strong>
+              <p data-i18n="dRefresc">Ampolla de vidre, ben freda.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="cap">Sense al·lèrgens</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+            <article class="plat" data-id="aigua" data-preu="180" data-sg="1">
+              <div class="plat-cos"><h3><span class="nom" data-i18n="nAigua">Aigua</span></h3><i aria-hidden="true"></i><strong>1,80 €</strong>
+              <p data-i18n="dAigua">50 cl, natural o amb gas.</p>
+              <ul class="al" aria-label="Al·lèrgens"><li data-al="cap">Sense al·lèrgens</li></ul>
+              <button class="afegir" type="button">+</button></div>
+            </article>
+          </div>
+          <p class="sense-res" id="sense-res" hidden data-i18n="senseRes">En aquesta part no hi ha res apte sense gluten. Pregunta'ns i t'ho adaptem si podem.</p>
+        </div>
+
+        <figure class="carta-foto" aria-hidden="true">
+          <img id="foto-plat" src="fotos/classica.webp" alt="" width="900" height="599" loading="lazy">
+        </figure>
+      </div>
+
+      <details class="alergens">
+        <summary data-i18n="taulaAl">Taula d'al·lèrgens completa</summary>
+        <div class="taula-scroll" tabindex="0" role="region" aria-label="Taula d'al·lèrgens" data-i18n-aria="taulaAl">
+          <table>
+            <thead><tr><th data-i18n="thPlat">Plat</th><th data-al="gluten">Gluten</th><th data-al="lactosi">Lactosi</th><th data-al="ou">Ou</th><th data-al="mostassa">Mostassa</th><th data-al="sesam">Sèsam</th><th data-al="fruits">Fruits secs</th><th data-al="sulfits">Sulfits</th></tr></thead>
+            <tbody>
+              <tr><td>La Clàssica</td><td>●*</td><td>●</td><td>●</td><td>●</td><td></td><td></td><td></td></tr>
+              <tr><td>La del Pare</td><td>●*</td><td>●</td><td>●</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>La Smash</td><td>●*</td><td>●</td><td></td><td>●</td><td></td><td></td><td></td></tr>
+              <tr><td>La Picantona</td><td>●*</td><td>●</td><td>●</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>La Pagesa</td><td>●*</td><td></td><td>●</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>La Llefià</td><td>●*</td><td>●</td><td>●</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>La Verda</td><td>●*</td><td>●</td><td></td><td></td><td>●</td><td></td><td></td></tr>
+              <tr><td data-i18n="nPatates">Patates de la casa</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nBraves">Braves amb allioli</td><td></td><td></td><td>●</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nNuggets">Nuggets casolans</td><td>●</td><td></td><td>●</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nCroquetes">Croquetes de rostit</td><td>●</td><td>●</td><td>●</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nAnelles">Anelles de ceba</td><td>●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nPastis">Pastís de formatge de la Vane</td><td>●</td><td>●</td><td>●</td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nBatut">Batut de xocolata o maduixa</td><td></td><td>●</td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nCanya">Canya</td><td>●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nCervesaSg">Cervesa sense gluten</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td data-i18n="nVermut">Vermut de la casa</td><td></td><td></td><td></td><td></td><td></td><td></td><td>●</td></tr>
+              <tr><td data-i18n="nRefrescAigua">Refresc i aigua</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="nota" data-i18n="notaAl">*Amb pa sense gluten (+1 €) ja no en porta. A la cuina hi ha farina: si ets celíac, avisa'ns en demanar. Cap plat porta peix, crustacis, mol·luscs, cacauets, soja, api ni tramussos.</p>
+      </details>
+    </section>
+
+    <!-- ===== BANDA AMB FRASE REPETIDA (com el «Forever chorreo» de Goiko) ===== -->
+    <div class="cinta" aria-hidden="true"><div class="cinta-moviment">
+      <span data-i18n="cinta1">Carn picada cada matí</span><span data-i18n="cinta2">Preus de barri</span><span data-i18n="cinta3">Futbol a la tele</span><span data-i18n="cinta1">Carn picada cada matí</span><span data-i18n="cinta2">Preus de barri</span><span data-i18n="cinta3">Futbol a la tele</span>
+      <span data-i18n="cinta1">Carn picada cada matí</span><span data-i18n="cinta2">Preus de barri</span><span data-i18n="cinta3">Futbol a la tele</span><span data-i18n="cinta1">Carn picada cada matí</span><span data-i18n="cinta2">Preus de barri</span><span data-i18n="cinta3">Futbol a la tele</span>
+    </div></div>
+
+    <!-- ===== LA CASA (història) ===== -->
+    <section class="casa" id="casa" aria-labelledby="t-casa">
+      <div class="casa-foto"><img src="fotos/colla.webp" srcset="fotos/colla-720.webp 720w, fotos/colla.webp 1200w" sizes="(max-width: 800px) 100vw, 50vw" alt="Una colla d'amics compartint hamburgueses i patates en una taula de rajola" data-i18n-alt="altColla" width="1200" height="900" loading="lazy"></div>
+      <div class="casa-text">
+        <p class="rotul" data-i18n="rotulCasa">Des del 1979</p>
+        <h2 id="t-casa" class="titol" data-i18n="tCasa">De carnisseria a hamburgueseria.</h2>
+        <p data-i18n="casa1">Aquest local va ser la <b>Carnisseria Puig</b> durant 42 anys. Quan el pare, en Josep, es va jubilar el 2021, els seus fills <b>Sergi i Vane</b> no volien que s'apagués el llum del carrer.</p>
+        <p data-i18n="casa2">Van posar-hi taules, una planxa i una tele. La carn la segueixen picant cada matí a la mateixa màquina, i el pare encara hi baixa a esmorzar.</p>
+        <dl class="xifres">
+          <div><dt>1979</dt><dd data-i18n="xifra1">obre la carnisseria</dd></div>
+          <div><dt>160 g</dt><dd data-i18n="xifra2">de carn a cada burger</dd></div>
+          <div><dt>0</dt><dd data-i18n="xifra3">congelats a la planxa</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== RESSENYES ===== -->
+    <section class="seccio ressenyes" aria-labelledby="t-ressenyes">
+      <h2 id="t-ressenyes" class="titol" data-i18n="tRessenyes">Què en diu el barri</h2>
+      <div class="ressenyes-llista">
+        <figure><blockquote data-i18n="res1">«La del Pare és brutal i no et deixes mig sou.»</blockquote><figcaption>Yolanda M. · Google</figcaption></figure>
+        <figure><blockquote data-i18n="res2">«Hi vinc cada dimarts per la smash de 5 €. Tracte de tota la vida.»</blockquote><figcaption>Iván R. · Google</figcaption></figure>
+        <figure><blockquote data-i18n="res3">«Els nens volen venir només pels nuggets. Ja som de la casa.»</blockquote><figcaption>Marta G. · Google</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== RESERVAR I PER EMPORTAR ===== -->
+    <section class="demanar" aria-label="Reservar o demanar" data-i18n-aria="ariaDemanar">
+      <div class="reservar" id="reservar">
+        <h2 class="titol" data-i18n="tReserva">Reserva taula</h2>
+        <p class="nota" data-i18n="notaReserva">T'obrirem el WhatsApp amb el missatge escrit i et confirmem de seguida.</p>
+        <form id="form-reserva" class="formulari" novalidate>
+          <label><span data-i18n="fPersones">Persones</span>
+            <select id="r-persones"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9" data-i18n="fMesDe8">Més de 8</option></select>
+          </label>
+          <label><span data-i18n="fDia">Dia</span><input type="date" id="r-dia" required></label>
+          <label><span data-i18n="fHora">Hora</span><select id="r-hora" required></select></label>
+          <label><span data-i18n="fNom">Nom</span><input type="text" id="r-nom" autocomplete="given-name" required></label>
+          <label class="ample check"><input type="checkbox" id="r-terrassa"> <span data-i18n="fTerrassa">Prefereixo terrassa</span></label>
+          <p class="error ample" id="r-error" role="alert"></p>
+          <button type="submit" class="boto-vermell gran ample" data-i18n="fEnviar">Reservar per WhatsApp</button>
+        </form>
+      </div>
+      <div class="emportar" id="emportar">
+        <h2 class="titol" data-i18n="tEmportar">Per emportar</h2>
+        <ol class="passos">
+          <li data-i18n="pas1"><b>Tria els plats</b> a la carta amb el botó +, o truca'ns.</li>
+          <li data-i18n="pas2"><b>Envia la comanda per WhatsApp</b>: el missatge ja surt escrit.</li>
+          <li data-i18n="pas3"><b>En 15 minuts</b> passa a recollir-ho, o t'ho portem a casa.</li>
+        </ol>
+
+        <!-- La comanda: la omple script.js quan prems + a la carta -->
+        <div class="comanda" id="comanda" aria-live="polite">
+          <p class="comanda-buida" id="comanda-buida" data-i18n="comandaBuida">Encara no has triat res. <a href="#carta">Obre la carta</a> i prem + als plats que vulguis.</p>
+          <ul class="comanda-llista" id="comanda-llista"></ul>
+          <div class="comanda-peu" id="comanda-peu" hidden>
+            <fieldset class="entrega">
+              <legend class="visualment-amagat" data-i18n="entregaLlegenda">Com ho vols?</legend>
+              <label><input type="radio" name="entrega" value="recollir" checked> <span data-i18n="recollir">Passo a recollir-ho</span></label>
+              <label><input type="radio" name="entrega" value="domicili"> <span data-i18n="domicili">A domicili (+2 €)</span></label>
+            </fieldset>
+            <p class="comanda-total"><span data-i18n="total">Total</span> <b id="comanda-total">0 €</b></p>
+            <p class="comanda-avis" id="comanda-avis" role="status"></p>
+            <button type="button" class="boto-crema gran" id="comanda-enviar" data-i18n="enviarComanda">Enviar la comanda per WhatsApp</button>
+          </div>
+        </div>
+
+        <p class="domicili" data-i18n="domiciliText">A domicili a <b>Llefià, Sant Roc i el Gorg</b>. Comanda mínima 15 €, enviament 2 €.</p>
+        <div class="botons">
+          <a class="boto-linia-crema gran" data-demo="trucada" href="tel:+34930000000"><span data-i18n="trucarA">Trucar al</span>&nbsp;930 00 00 00</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PREGUNTES ===== -->
+    <section class="seccio preguntes" aria-labelledby="t-preguntes">
+      <h2 id="t-preguntes" class="titol" data-i18n="tPreguntes">Preguntes</h2>
+      <div class="preguntes-llista">
+        <details><summary data-i18n="q1">Cal reservar?</summary><p data-i18n="r1">Entre setmana normalment hi ha lloc. Divendres al vespre, dissabtes i dies de partit, millor reservar.</p></details>
+        <details><summary data-i18n="q2">Feu menjar per a celíacs?</summary><p data-i18n="r2">Sí: pa sense gluten (+1 €), patates amb fregidora pròpia i cervesa sense gluten. A la cuina hi ha farina, així que avisa'ns en demanar.</p></details>
+        <details><summary data-i18n="q3">Feu festes d'aniversari?</summary><p data-i18n="r3">Sí, per a nens i grans. Menú infantil a 7,50 € i, si portes el pastís, te'l servim sense cost.</p></details>
+        <details><summary data-i18n="q4">Es pot venir amb gos?</summary><p data-i18n="r4">A la terrassa sí, i li portem un bol d'aigua.</p></details>
+        <details><summary data-i18n="q5">Com es pot pagar?</summary><p data-i18n="r5">En efectiu, amb targeta o amb Bizum.</p></details>
+      </div>
+    </section>
+
+    <!-- ===== ON SOM =====
+         El mapa de Google NO es carrega sol (posaria galetes de Google sense permís):
+         només quan la persona prem el botó. -->
+    <section class="on-som" id="on-som" aria-labelledby="t-on-som">
+      <div class="mapa" id="mapa">
+        <div class="mapa-tapa">
+          <svg class="mapa-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-7.2 7-12.5A7 7 0 0 0 5 9.5C5 14.8 12 22 12 22Z"/><circle cx="12" cy="9.5" r="2.6"/></svg>
+          <p class="mapa-adreca">Av. de Martí Pujol, 212 · Badalona</p>
+          <button type="button" class="boto-vermell gran" id="mapa-boto" data-i18n="mapaBoto">Mostrar el mapa</button>
+          <p class="mapa-nota" data-i18n="mapaNota">El mapa és de Google: en mostrar-lo, Google pot desar galetes al teu navegador.</p>
+        </div>
+      </div>
+      <div class="on-som-panell">
+        <h2 id="t-on-som" class="titol" data-i18n="menuOnSom">On som</h2>
+        <a class="adreca" href="https://www.google.com/maps/search/?api=1&query=Avinguda+de+Mart%C3%AD+Pujol+212%2C+Badalona" target="_blank" rel="noopener">Av. de Martí Pujol, 212<br>08914 Badalona (Llefià)</a>
+        <p class="com-arribar" data-i18n="comArribar">Bus B19 i B23 · a 8 minuts del metro Llefià (L10 Nord)</p>
+        <table class="horari">
+          <tr data-dies="1"><td data-i18n="hDl">Dilluns</td><td data-i18n="hTancat">Tancat</td></tr>
+          <tr data-dies="2,3,4"><td data-i18n="hDtDj">Dimarts a dijous</td><td><span>12:30–16:00</span> · <span>19:30–23:00</span></td></tr>
+          <tr data-dies="5,6"><td data-i18n="hDvDs">Divendres i dissabte</td><td><span>12:30–16:00</span> · <span>19:30–00:00</span></td></tr>
+          <tr data-dies="0"><td data-i18n="hDg">Diumenge</td><td><span>12:30–16:30</span></td></tr>
+        </table>
+        <p class="avis-festius" data-i18n="festius">Els festius l'horari pot canviar. Mira-ho a Google abans de venir.</p>
+        <div class="contacte-enllacos">
+          <a data-demo="trucada" href="tel:+34930000000">930 00 00 00</a>
+          <a data-demo="whatsapp" href="https://wa.me/34930000000">WhatsApp</a>
+          <a data-demo="correu" href="mailto:hola@lamossegada.cat">hola@lamossegada.cat</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PEU ===== -->
+  <footer class="peu">
+    <div class="rajola" aria-hidden="true"></div>
+    <div class="peu-dins">
+      <div>
+        <p class="peu-logo">La Mossegada</p>
+        <p data-i18n="peuFrase">Hamburgueses de barri des de la carnisseria del pare.</p>
+      </div>
+      <nav class="peu-enllacos" aria-label="Peu" data-i18n-aria="ariaPeu">
+        <a href="#carta" data-i18n="menuCarta">Carta</a>
+        <a href="#reservar" data-i18n="capReservar">Reservar</a>
+        <a href="#emportar" data-i18n="tEmportar">Per emportar</a>
+        <a data-demo="feina" href="mailto:feina@lamossegada.cat" data-i18n="feina">Treballa amb nosaltres</a>
+      </nav>
+      <nav class="peu-xarxes" aria-label="Xarxes" data-i18n-aria="ariaXarxes">
+        <a data-demo="instagram" href="https://www.instagram.com/">Instagram</a>
+        <a data-demo="tiktok" href="https://www.tiktok.com/">TikTok</a>
+        <a data-demo="google" href="https://www.google.com/maps" data-i18n="ressenyesGoogle">Ressenyes a Google</a>
+      </nav>
+    </div>
+    <p class="peu-legal"><span data-i18n="peuLegal">© La Mossegada 2026 · Projecte de mostra, negoci fictici</span> · <a href="../avis-legal/" id="enllac-legal" data-i18n="avisLegal">Avís legal i galetes</a><br><span data-i18n="feta">Web feta per</span> <a href="../" id="enllac-portafoli">Genís Olivé</a></p>
+  </footer>
+
+  <!-- Barra fixa al mòbil -->
+  <nav class="barra-mobil" aria-label="Accions ràpides" data-i18n-aria="ariaBarra">
+    <a data-demo="trucada" href="tel:+34930000000" data-i18n="bTrucar">Trucar</a>
+    <a data-demo="whatsapp" href="https://wa.me/34930000000">WhatsApp</a>
+    <a href="https://www.google.com/maps/search/?api=1&query=Avinguda+de+Mart%C3%AD+Pujol+212%2C+Badalona" target="_blank" rel="noopener" data-i18n="bArribar">Arribar</a>
+    <a href="#reservar" class="barra-destacat" data-i18n="capReservar">Reservar</a>
+  </nav>
+
+  <script src="textos.js?v=1"></script>
+  <script src="script.js?v=2"></script>
+</body>
+</html>
