@@ -51,7 +51,7 @@ const textos = {
     cifra2: "<strong>7–10 dies</strong><span>i ja tens la teva web</span>",
     cifra3: "<strong>0 €</strong><span>d'allotjament</span>",
     cifra4: "<strong>1 persona</strong><span>que t'atén: jo</span>",
-    fraseClientes: "Una web no és per quedar bé. És perquè qui et troba al mòbil acabi sent client teu: que et truqui, et reservi taula o entri per la porta.",
+    fraseClientes: "Una web no és per a quedar bé. És perquè qui et troba al mòbil acabi sent client teu: que et truqui, et reservi taula o entri per la porta.",
     ctaProyectos: "Vull una web així →",
     ctaComo: "Comencem? La primera xerrada és gratis →",
     // --- Com treballo ---
