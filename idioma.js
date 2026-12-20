@@ -90,6 +90,7 @@ const textos = {
     p1Etiqueta: "Per començar",
     p1Nombre: "Web Bàsica",
     p1Lista: "<li>Una pàgina amb tot: qui sou, serveis, horari i mapa</li><li>Botons de trucar i «Com arribar-hi»</li><li>Perfecta al mòbil</li><li>En un idioma: el que triïs</li><li>Publicada a internet</li><li>2 rondes de canvis</li>",
+    verEjemplo: "Veure un exemple",
     p2Etiqueta: "La més completa",
     p2Nombre: "Web Completa",
     p2Lista: "<li>Tot el de la Bàsica</li><li>Diverses seccions: carta o catàleg, galeria de fotos, ressenyes</li><li>Formulari de contacte o de reserves</li><li>Fins a 3 idiomes (català, castellà, anglès)</li><li>Preparada per sortir a Google (SEO local)</li><li>3 rondes de canvis</li>",
@@ -227,6 +228,7 @@ const textos = {
     p1Etiqueta: "Para empezar",
     p1Nombre: "Web Básica",
     p1Lista: "<li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>En un idioma: el que elijas</li><li>Publicada en internet</li><li>2 rondas de cambios</li>",
+    verEjemplo: "Ver un ejemplo",
     p2Etiqueta: "La más completa",
     p2Nombre: "Web Completa",
     p2Lista: "<li>Todo lo de la Básica</li><li>Varias secciones: carta o catálogo, galería de fotos, reseñas</li><li>Formulario de contacto o de reservas</li><li>Hasta 3 idiomas (catalán, castellano, inglés)</li><li>Preparada para salir en Google (SEO local)</li><li>3 rondas de cambios</li>",
@@ -364,6 +366,7 @@ const textos = {
     p1Etiqueta: "To get started",
     p1Nombre: "Basic Website",
     p1Lista: "<li>One page with everything: who you are, services, opening hours and map</li><li>Call and “Get directions” buttons</li><li>Works perfectly on phones</li><li>In one language of your choice</li><li>Published online</li><li>2 rounds of changes</li>",
+    verEjemplo: "See an example",
     p2Etiqueta: "Most complete",
     p2Nombre: "Complete Website",
     p2Lista: "<li>Everything in Basic</li><li>Several sections: menu or catalogue, photo gallery, reviews</li><li>Contact or booking form</li><li>Up to 3 languages (Catalan, Spanish, English)</li><li>Set up to show on Google (local SEO)</li><li>3 rounds of changes</li>",
@@ -449,6 +452,12 @@ function cambiarIdioma(idioma) {
 
   // Las 4 demos (el enlace y el móvil de dentro) se abren en el idioma elegido.
   // Antes se quedaban en catalán si la página se traducía sola.
+  // L'exemple de la Web Completa (botiga de bicis) també s'obre en l'idioma triat.
+  // El de la Bàsica és només en català, com el pla (1 idioma).
+  document.querySelectorAll('.precio-ejemplo[href^="/bicis/"]').forEach((enlace) => {
+    enlace.href = `/bicis/?lang=${idioma}`;
+  });
+
   document.querySelectorAll(".proyectos-grid a.destacado").forEach((enlace) => {
     const demo = enlace.getAttribute("href").split("?")[0];
     // El restaurant té una adreça per idioma (/restaurante/, /restaurante/es/, /restaurante/en/);

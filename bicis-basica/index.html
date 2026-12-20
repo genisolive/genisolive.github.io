@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <!-- Negoci fictici (exemple de la Web Bàsica del portafoli): que Google no el mostri com si fos real -->
+  <meta name="robots" content="noindex">
+  <title>Radi · Bicis i taller al Poblenou, Barcelona</title>
+  <meta name="description" content="Taller de bicis, bicis noves i de segona mà i lloguer al Poblenou (Barcelona). Truca'ns o vine a veure'ns al carrer de Pujades.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radi · Bicis i taller al Poblenou">
+  <meta property="og:description" content="Taller, bicis i lloguer al carrer de Pujades, Barcelona.">
+  <meta property="og:image" content="https://genisolive.github.io/bicis/fotos/compartir.jpg">
+  <meta property="og:url" content="https://genisolive.github.io/bicis-basica/">
+  <!-- Comparteix les fotos, la lletra i els estils amb la versió Completa (/bicis/) -->
+  <link rel="preload" as="font" type="font/woff2" href="../bicis/lletres/arimo-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="../bicis/fotos/portada.webp" imagesrcset="../bicis/fotos/portada-900.webp 900w, ../bicis/fotos/portada.webp 1600w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="../bicis/style.css?v=1">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BicycleStore",
+    "name": "Radi · Bicis i taller",
+    "url": "https://genisolive.github.io/bicis-basica/",
+    "telephone": "+34 934 862 107",
+    "address": { "@type": "PostalAddress", "streetAddress": "Carrer de Pujades, 112", "postalCode": "08005", "addressLocality": "Barcelona", "addressCountry": "ES" }
+  }
+  </script>
+</head>
+<body>
+  <header class="cap"><div class="c">
+    <a class="marca" href="#">RADI</a>
+    <a class="btn btn-fosc btn-petit" href="#" data-demo="trucada">Truca</a>
+  </div></header>
+
+  <main>
+    <section class="portada">
+      <img src="../bicis/fotos/portada.webp" srcset="../bicis/fotos/portada-900.webp 900w, ../bicis/fotos/portada.webp 1600w" sizes="100vw"
+           alt="Bicicleta de ciutat blanca amb seient i puny de cuir marró, recolzada en una paret fosca" width="1600" height="1067" fetchpriority="high">
+      <div class="portada-text">
+        <h1>Bicis i taller al Poblenou</h1>
+        <div class="portada-botons">
+          <a class="btn btn-clar" href="#" data-demo="trucada">Truca · 93 486 21 07</a>
+          <a class="btn btn-clar" href="#visita">Com arribar-hi</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro"><div class="c">
+      <p>Som l'Arnau i la Júlia. Fa deu anys que arreglem bicis al Poblenou i ens agrada que la gent vagi en bici: per això els preus són clars i et diem sempre què cal arreglar i què no.</p>
+    </div></section>
+
+    <section class="files" aria-label="Què fem"><div class="c">
+      <div class="fila"><h2>Taller de reparació</h2><p>Punxades, frens, canvi i revisions. Normalment la tens a punt en 24 hores.<span class="preu">Revisió des de 39 €</span></p></div>
+      <div class="fila"><h2>Bicis noves i de segona mà</h2><p>Bicis de ciutat noves i de segona mà revisades, amb 6 mesos de garantia.</p></div>
+      <div class="fila"><h2>Lloguer</h2><p>Per dies o setmanes, per si tens visita o la teva bici és al taller.<span class="preu">Des de 12 € al dia</span></p></div>
+    </div></section>
+
+    <section id="visita"><div class="c visita">
+      <div>
+        <h2 class="titol">Vine a veure'ns</h2>
+        <ul class="horari up">
+          <li><span>Dilluns a divendres</span><span>10:00–14:00 · 16:00–20:00</span></li>
+          <li><span>Dissabte</span><span>10:00–14:00</span></li>
+          <li><span>Diumenge</span><span>Tancat</span></li>
+        </ul>
+        <p class="adreca">Carrer de Pujades, 112 · 08005 Barcelona<br><a href="#" data-demo="trucada">93 486 21 07</a></p>
+      </div>
+      <div class="mapa" id="mapa">
+        <button type="button" class="btn btn-fosc" id="veure-mapa">Veure el mapa</button>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="peu up">
+    <div class="c">
+      <span>Radi · Bicis i taller</span>
+      <span>Carrer de Pujades, 112 · Barcelona</span>
+      <span>93 486 21 07</span>
+    </div>
+    <div class="c legal">
+      <span>Negoci inventat: és una web de mostra (exemple de la Web Bàsica).</span>
+      <span><a href="../">Feta per Genís · Veure el portafoli</a> · <a href="../avis-legal/">Avís legal</a></span>
+    </div>
+  </footer>
+
+  <div class="avis" id="avis" role="status"></div>
+
+  <script>
+    // Web de mostra: els botons de trucar ensenyen un avís en lloc de trucar
+    const avis = document.getElementById("avis");
+    let temps;
+    document.querySelectorAll("[data-demo]").forEach((enllac) => {
+      enllac.addEventListener("click", (e) => {
+        e.preventDefault();
+        avis.innerHTML = "<b>Negoci de mostra:</b> aquí es trucaria a la botiga.";
+        avis.classList.add("visible");
+        clearTimeout(temps);
+        temps = setTimeout(() => avis.classList.remove("visible"), 4000);
+      });
+    });
+    avis.addEventListener("click", () => avis.classList.remove("visible"));
+    // El mapa de Google només es carrega quan es demana
+    document.getElementById("veure-mapa").addEventListener("click", () => {
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.google.com/maps?q=Carrer+de+Pujades+112,+08005+Barcelona&output=embed";
+      iframe.title = "Mapa del carrer de Pujades, Barcelona";
+      iframe.loading = "lazy";
+      document.getElementById("mapa").replaceChildren(iframe);
+    });
+  </script>
+</body>
+</html>
