@@ -539,6 +539,9 @@ h2 {
 .precio-cifra span { display: block; font-size: 0.85rem; font-weight: 500; color: var(--suave); letter-spacing: 0; }
 
 /* Lista con marcas finas */
+.precio-ejemplo { display: inline-block; margin-top: 18px; font-size: 0.9rem; font-weight: 600; color: var(--verde); text-decoration: underline; text-underline-offset: 4px; }
+.precio-ejemplo::after { content: " →"; }
+.precio-ejemplo:hover { text-decoration-thickness: 2px; }
 .lista-check { list-style: none; display: grid; gap: 8px; }
 .lista-check li { position: relative; padding-left: 22px; color: #415047; }
 .lista-check li::before { content: "✓"; position: absolute; left: 0; color: var(--verde); font-weight: 600; }
@@ -883,6 +886,7 @@ details[open] summary::after { transform: rotate(45deg); }
   .precio-cifra { margin: 0; font-size: 1.45rem; text-align: right; }
   .precio-cifra span { font-size: 0.75rem; }
   .incluye { grid-column: 1 / -1; margin-top: 12px; gap: 6px; font-size: 0.95rem; }
+  .precio-ejemplo { grid-column: 1 / -1; justify-self: start; margin-top: 10px; padding: 4px 0; }
 
   .motivos, .garantia ul { grid-template-columns: 1fr; }
   .cifras { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }

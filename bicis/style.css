@@ -1,0 +1,258 @@
+/* =========================================================
+   RADI · Bicis i taller (web de mostra del portafoli)
+   Estil «préssec»: blanc, negre i color préssec, lletra Arimo,
+   títols en majúscules petites i botons quadrats amb vora.
+   La versió Bàsica (/bicis-basica/) fa servir aquest mateix fitxer.
+   ========================================================= */
+
+@font-face {
+  font-family: "Arimo";
+  src: url("lletres/arimo-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --blanc: #ffffff;
+  --pressec: #ffdbb3;
+  --negre: #000000;
+  --tinta: #080808;
+  --gris: #5f5f5f;
+  --linia: #777777;
+  --linia-clara: rgba(255, 255, 255, 0.22);
+  --mx: 40px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: "Arimo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--blanc);
+  color: var(--tinta);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.fosc :focus-visible, .portada :focus-visible { outline-color: var(--pressec); }
+
+.saltar { position: absolute; left: -9999px; }
+.saltar:focus { left: 12px; top: 12px; z-index: 50; background: var(--blanc); padding: 10px 14px; }
+
+.c { width: 100%; max-width: 1440px; margin: 0 auto; padding-left: var(--mx); padding-right: var(--mx); }
+.up { font-size: 12px; text-transform: uppercase; letter-spacing: 0.2px; }
+
+/* ---------- Franja d'oferta ---------- */
+.franja { background: var(--pressec); border-bottom: 1px solid var(--tinta); }
+.franja .c { display: flex; justify-content: space-between; gap: 16px; padding-top: 11px; padding-bottom: 11px; }
+
+/* ---------- Capçalera ---------- */
+.cap .c { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+.marca { font-size: 21px; font-weight: 500; letter-spacing: 5px; line-height: 1; }
+.menu { display: flex; align-items: center; gap: 36px; }
+.menu a { position: relative; padding: 2px 0; }
+.menu a::after {
+  content: ""; position: absolute; left: 0; bottom: -2px; width: 100%; height: 1px;
+  background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 180ms ease-out;
+}
+.menu a:hover::after { transform: scaleX(1); }
+.idiomes { display: flex; gap: 2px; }
+.idiomes button {
+  background: none; border: 0; cursor: pointer; padding: 6px 5px; font-size: 12px; color: var(--gris);
+}
+.idiomes button[aria-pressed="true"] { color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Botons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 13px 20px;
+  font-size: 12px; text-transform: uppercase; letter-spacing: 0.2px; line-height: 1;
+  border: 1px solid currentColor; background: transparent; cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-clar { color: var(--blanc); }
+.btn-clar:hover { background: var(--blanc); color: var(--tinta); }
+.btn-fosc { color: var(--tinta); }
+.btn-fosc:hover { background: var(--tinta); color: var(--blanc); }
+.btn-pressec { background: var(--pressec); border-color: var(--pressec); color: var(--tinta); }
+.btn-pressec:hover { background: var(--blanc); border-color: var(--blanc); }
+.btn-petit { min-height: 36px; padding: 9px 16px; }
+.btn-ample { width: 100%; }
+
+/* ---------- Portada ---------- */
+.portada { position: relative; height: 680px; overflow: hidden; color: var(--blanc); background: #1a1a1a; }
+.portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.portada::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.34) 55%, rgba(0,0,0,.42));
+}
+.portada-text {
+  position: relative; z-index: 2; height: 100%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 0 var(--mx);
+}
+.portada h1 { font-size: 46px; font-weight: 400; letter-spacing: -0.7px; line-height: 1.1; }
+.portada-botons { margin-top: 26px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.estat { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; min-height: 18px; }
+.estat::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #9a9a9a; }
+.estat.obert::before { background: #4ade80; }
+.estat:empty { visibility: hidden; }
+
+/* ---------- Bloc foto | panell negre ---------- */
+.dividit { display: grid; grid-template-columns: 1fr 1fr; }
+.dividit > img { width: 100%; height: 640px; object-fit: cover; }
+.panell { background: var(--negre); color: var(--blanc); padding: 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.panell-text { font-size: 15px; line-height: 23px; max-width: 440px; }
+.dades { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--linia-clara); display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; }
+.dades dt { font-size: 12px; text-transform: uppercase; color: var(--pressec); margin-bottom: 5px; }
+.dades dd { font-size: 11px; text-transform: uppercase; }
+
+/* ---------- Qui som + avantatges ---------- */
+.intro { padding: 80px 0 64px; text-align: center; }
+.intro p { font-size: 27px; line-height: 1.2; letter-spacing: -0.7px; max-width: 900px; margin: 0 auto; }
+.files { padding-bottom: 80px; }
+.fila { display: grid; grid-template-columns: 40% 60%; padding: 36px 0; border-top: 1px solid var(--linia); }
+.fila h2, .fila h3 { font-size: 34px; font-weight: 400; letter-spacing: -0.7px; line-height: 1.2; padding-right: 24px; }
+.fila p { font-size: 15px; line-height: 23px; max-width: 420px; }
+.fila .preu { display: block; margin-top: 10px; font-size: 20px; }
+
+/* ---------- Títols de secció ---------- */
+.titol { font-size: 46px; font-weight: 400; letter-spacing: -1px; line-height: 1.1; }
+.centre { text-align: center; }
+
+/* ---------- Bicis ---------- */
+.fosc { background: var(--negre); color: var(--blanc); }
+.bicis { padding: 80px 0 100px; }
+.graella { margin-top: 60px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.bici img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.bici h3 { margin-top: 16px; font-size: 24px; font-weight: 400; letter-spacing: -0.7px; }
+.bici .tipus { margin-top: 6px; color: #bdbdbd; }
+.bici .preu { margin-top: 20px; font-size: 20px; }
+.bici .btn { margin-top: 24px; }
+
+/* ---------- Preus del taller ---------- */
+.taller { background: var(--pressec); padding: 90px 0; }
+.preus { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--tinta); }
+.preus > div { border-right: 1px solid var(--tinta); padding: 0 28px; }
+.preus .import { font-size: 30px; margin: 18px 0 10px; }
+.preus p:last-child { font-size: 14px; line-height: 21px; }
+
+/* ---------- Foto gran ---------- */
+.foto-gran { height: 560px; overflow: hidden; background: #222; }
+.foto-gran img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Opinions ---------- */
+.opinions { padding: 90px 0; }
+.nota { font-size: 64px; letter-spacing: -2px; line-height: 1; }
+.nota-sub { margin-top: 10px; }
+.ressenyes { margin-top: 50px; display: grid; grid-template-columns: repeat(3, 1fr); border-left: 1px solid var(--linia); text-align: left; }
+.ressenyes figure { border-right: 1px solid var(--linia); padding: 0 28px; }
+.ressenyes blockquote { font-size: 15px; line-height: 23px; }
+.ressenyes figcaption { margin-top: 16px; }
+
+/* ---------- Reserva del taller ---------- */
+.reserva { padding: 90px 0; }
+.reserva .c { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.reserva-text { font-size: 15px; line-height: 23px; margin-top: 24px; max-width: 420px; color: #dcdcdc; }
+.formulari { display: grid; gap: 14px; }
+.parella { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.camp { display: grid; gap: 6px; }
+.camp span { font-size: 12px; text-transform: uppercase; }
+.camp input, .camp select, .camp textarea {
+  width: 100%; background: transparent; color: var(--blanc);
+  border: 1px solid rgba(255,255,255,.5); border-radius: 0; padding: 13px 14px; font-size: 16px;
+}
+.camp select option { color: var(--tinta); }
+.camp input:focus, .camp select:focus, .camp textarea:focus { outline: none; border-color: var(--pressec); }
+.camp textarea { resize: vertical; min-height: 84px; }
+.error { color: var(--pressec); font-size: 14px; min-height: 1em; }
+input[type="date"] { color-scheme: dark; }
+
+/* ---------- Horari i mapa ---------- */
+.visita { padding-top: 80px; padding-bottom: 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+.horari { list-style: none; margin-top: 30px; }
+.horari li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linia); }
+.horari li.avui { font-weight: 700; }
+.adreca { margin-top: 24px; font-size: 15px; line-height: 23px; }
+.mapa {
+  position: relative; min-height: 360px; border: 1px solid var(--tinta);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 59px, #ead9c4 59px 60px),
+    repeating-linear-gradient(90deg, transparent 0 59px, #ead9c4 59px 60px),
+    #fbf3ea;
+  display: flex; align-items: center; justify-content: center;
+}
+.mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* ---------- Peu ---------- */
+.peu { background: var(--negre); color: var(--blanc); padding: 40px 0 28px; }
+.peu .c { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.peu .legal { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--linia-clara); color: #aaa; font-size: 11px; }
+.peu .legal a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Avís de «negoci de mostra» ---------- */
+.avis {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px);
+  width: min(560px, calc(100% - 32px)); z-index: 40;
+  background: var(--tinta); color: var(--blanc); padding: 16px 18px; font-size: 14px; line-height: 21px;
+  opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 200ms ease;
+  white-space: pre-line;
+}
+.avis.visible { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+
+/* ---------- Barra fixa del mòbil ---------- */
+.barra { display: none; }
+
+@media (max-width: 1100px) {
+  .graella { gap: 24px; }
+  .fila h2, .fila h3 { font-size: 30px; }
+}
+
+@media (max-width: 700px) {
+  :root { --mx: 20px; }
+  .franja .c span:last-child { display: none; }
+  .menu a { display: none; }
+  .portada { height: 560px; }
+  .portada h1 { font-size: 34px; }
+  .portada-botons { flex-direction: column; width: 100%; }
+  .portada-botons .btn { width: 100%; }
+  .dividit { grid-template-columns: 1fr; }
+  .dividit > img { height: 300px; }
+  .panell { padding: 30px 20px; }
+  .intro { padding: 56px 0 44px; }
+  .intro p { font-size: 22px; line-height: 1.25; }
+  .fila { grid-template-columns: 1fr; gap: 12px; padding: 28px 0; }
+  .fila h2, .fila h3 { font-size: 26px; }
+  .titol { font-size: 34px; }
+  .bicis, .taller, .opinions, .reserva { padding: 60px 0; }
+  .graella { grid-template-columns: 1fr; gap: 44px; margin-top: 40px; }
+  .preus, .ressenyes { grid-template-columns: 1fr; border-left: 0; }
+  .preus > div, .ressenyes figure { border-right: 0; border-top: 1px solid var(--linia); padding: 22px 0; }
+  .preus > div { border-top-color: var(--tinta); }
+  .foto-gran { height: 320px; }
+  .nota { font-size: 48px; }
+  .reserva .c, .parella, .visita { grid-template-columns: 1fr; gap: 30px; }
+  .visita { padding-top: 56px; padding-bottom: 56px; }
+  .mapa { min-height: 280px; }
+  .peu .c { flex-direction: column; gap: 10px; }
+
+  .barra {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+    background: var(--blanc); border-top: 1px solid var(--tinta);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .barra a { padding: 16px 0; text-align: center; border-right: 1px solid var(--tinta); }
+  .barra a:last-child { border-right: 0; }
+  .barra .wa { background: var(--pressec); }
+  body.amb-barra { padding-bottom: 52px; }
+  body.amb-barra .avis { bottom: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .menu a::after, .avis { transition: none; }
+}

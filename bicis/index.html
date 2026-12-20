@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffdbb3">
+  <!-- Negoci fictici (exemple de la Web Completa del portafoli): que Google no el mostri com si fos real -->
+  <meta name="robots" content="noindex">
+  <title>Radi · Bicis i taller al Poblenou, Barcelona</title>
+  <meta name="description" content="Bicis de ciutat noves i de segona mà, taller de reparació en 24 hores i lloguer al Poblenou (Barcelona). Revisió completa per 39 €.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radi · Bicis i taller al Poblenou">
+  <meta property="og:description" content="Bicis noves i de segona mà, taller en 24 hores i lloguer. Reserva el taller per WhatsApp.">
+  <meta property="og:image" content="https://genisolive.github.io/bicis/fotos/compartir.jpg">
+  <meta property="og:url" content="https://genisolive.github.io/bicis/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fotos: Unsplash (llicència lliure), guardades a fotos/ perquè carreguin ràpid -->
+
+  <!-- La lletra és aquí mateix (lletres/): la web no demana res a Google -->
+  <link rel="preload" as="font" type="font/woff2" href="lletres/arimo-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="fotos/portada.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada.webp 1600w" imagesizes="100vw" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=1">
+
+  <!-- Dades del negoci per a Google. Negoci fictici. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BicycleStore",
+    "name": "Radi · Bicis i taller",
+    "url": "https://genisolive.github.io/bicis/",
+    "telephone": "+34 934 862 107",
+    "priceRange": "€€",
+    "address": { "@type": "PostalAddress", "streetAddress": "Carrer de Pujades, 112", "postalCode": "08005", "addressLocality": "Barcelona", "addressCountry": "ES" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "14:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
+    ]
+  }
+  </script>
+</head>
+<body class="amb-barra">
+  <a class="saltar" href="#bicis" data-i18n="saltar">Saltar a les bicis</a>
+
+  <div class="franja up"><div class="c">
+    <span data-i18n="franja">Revisió completa per 39 € fins a final de mes</span>
+    <span>Poblenou · Barcelona</span>
+  </div></div>
+
+  <header class="cap"><div class="c">
+    <a class="marca" href="#">RADI</a>
+    <nav class="menu up" data-i18n-aria="ariaMenu" aria-label="Seccions">
+      <a href="#bicis" data-i18n="menuBicis">Bicis</a>
+      <a href="#taller" data-i18n="menuTaller">Taller</a>
+      <a href="#opinions" data-i18n="menuOpinions">Opinions</a>
+      <a href="#visita" data-i18n="menuVisita">Visita'ns</a>
+      <div class="idiomes" role="group" data-i18n-aria="ariaIdioma" aria-label="Idioma">
+        <button type="button" data-idioma="ca" lang="ca" aria-pressed="true" title="Català">CA</button>
+        <button type="button" data-idioma="es" lang="es" aria-pressed="false" title="Castellano">ES</button>
+        <button type="button" data-idioma="en" lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+    </nav>
+  </div></header>
+
+  <main>
+    <section class="portada">
+      <img src="fotos/portada.webp" srcset="fotos/portada-900.webp 900w, fotos/portada.webp 1600w" sizes="100vw"
+           alt="Bicicleta de ciutat blanca amb seient i puny de cuir marró, recolzada en una paret fosca"
+           data-i18n-alt="altPortada" width="1600" height="1067" fetchpriority="high">
+      <div class="portada-text">
+        <p class="estat up" id="estat" aria-live="polite"></p>
+        <h1 data-i18n="h1">Bicis per moure't per Barcelona</h1>
+        <div class="portada-botons">
+          <a class="btn btn-clar" href="#bicis" data-i18n="botoBicis">Veure les bicis</a>
+          <a class="btn btn-clar" href="#reserva" data-i18n="botoTaller">Reserva el taller</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="dividit" id="taller">
+      <img src="fotos/taller.webp" srcset="fotos/taller-700.webp 700w, fotos/taller.webp 1000w" sizes="(max-width: 700px) 100vw, 50vw"
+           alt="Bicicleta de carretera platejada amb seient de cuir davant d'una paret blanca" data-i18n-alt="altTaller"
+           width="1000" height="667" loading="lazy">
+      <div class="panell">
+        <p class="up" data-i18n="panellCap">El taller del barri, des de 2014</p>
+        <div>
+          <p class="panell-text" data-i18n="panellText">Venem bicis de ciutat noves i de segona mà revisades, i les arreglem al nostre taller del carrer de Pujades. Si la portes al matí, normalment la tens a punt a la tarda.</p>
+          <dl class="dades">
+            <div><dt data-i18n="d1">Reparació</dt><dd data-i18n="d1t">En 24 hores</dd></div>
+            <div><dt data-i18n="d2">Revisió</dt><dd data-i18n="d2t">Des de 39 €</dd></div>
+            <div><dt data-i18n="d3">Segona mà</dt><dd data-i18n="d3t">Amb 6 mesos de garantia</dd></div>
+            <div><dt data-i18n="d4">Lloguer</dt><dd data-i18n="d4t">Des de 12 € al dia</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro"><div class="c">
+      <p data-i18n="intro">Som l'Arnau i la Júlia. Fa deu anys que arreglem bicis al Poblenou i ens agrada que la gent vagi en bici: per això els preus són clars i et diem sempre què cal arreglar i què no.</p>
+    </div></section>
+
+    <section class="files" data-i18n-aria="ariaAvantatges" aria-label="Per què Radi"><div class="c">
+      <div class="fila"><h2 data-i18n="f1">Pressupost abans de tocar res</h2><p data-i18n="f1t">Mirem la bici amb tu i et diem el preu. Si no et convenç, no et cobrem res.</p></div>
+      <div class="fila"><h2 data-i18n="f2">Bicis de segona mà revisades</h2><p data-i18n="f2t">Cada bici passa per 30 punts de revisió al taller abans de sortir a la venda.</p></div>
+      <div class="fila"><h2 data-i18n="f3">Lloguer per dies o setmanes</h2><p data-i18n="f3t">Per si tens visita a casa o la teva bici és al taller.</p></div>
+    </div></section>
+
+    <section class="bicis fosc centre" id="bicis"><div class="c">
+      <h2 class="titol" data-i18n="tBicis">Les nostres bicis</h2>
+      <div class="graella" style="text-align:left">
+        <article class="bici">
+          <img src="fotos/bici-ciutat.webp" alt="Bicicleta negra fotografiada de perfil sobre fons fosc" data-i18n-alt="altB1" width="700" height="494" loading="lazy">
+          <h3>Radi Ciutat</h3>
+          <p class="tipus up" data-i18n="b1">Urbana · 8 velocitats</p>
+          <p class="preu">590 €</p>
+          <a class="btn btn-clar btn-ample" href="#" data-bici="Radi Ciutat" data-i18n="pregunta">Pregunta per WhatsApp</a>
+        </article>
+        <article class="bici">
+          <img src="fotos/bici-rapida.webp" alt="Bicicleta negra i vermella recolzada en una paret amb grafits" data-i18n-alt="altB2" width="700" height="467" loading="lazy">
+          <h3>Radi Ràpida</h3>
+          <p class="tipus up" data-i18n="b2">Una sola marxa · lleugera</p>
+          <p class="preu">480 €</p>
+          <a class="btn btn-clar btn-ample" href="#" data-bici="Radi Ràpida" data-i18n="pregunta">Pregunta per WhatsApp</a>
+        </article>
+        <article class="bici">
+          <img src="fotos/bici-electrica.webp" alt="Bicicleta negra amb rodes altes recolzada en una paret blanca" data-i18n-alt="altB3" width="700" height="972" loading="lazy">
+          <h3 data-i18n="b3n">Radi Elèctrica</h3>
+          <p class="tipus up" data-i18n="b3">Motor central · 70 km</p>
+          <p class="preu">1.690 €</p>
+          <a class="btn btn-clar btn-ample" href="#" data-bici="Radi Elèctrica" data-i18n="pregunta">Pregunta per WhatsApp</a>
+        </article>
+      </div>
+    </div></section>
+
+    <section class="taller centre" aria-labelledby="t-preus"><div class="c">
+      <h2 class="titol" id="t-preus" data-i18n="tPreus">Preus del taller</h2>
+      <div class="preus" style="text-align:left">
+        <div><p class="up" data-i18n="p1">Punxada</p><p class="import">12 €</p><p data-i18n="p1t">Canvi de cambra i revisió de la roda. Al moment.</p></div>
+        <div><p class="up" data-i18n="p2">Revisió completa</p><p class="import">39 €</p><p data-i18n="p2t">Frens, canvi, cadena, pressió i cargols. En 24 hores.</p></div>
+        <div><p class="up" data-i18n="p3">Posada a punt elèctrica</p><p class="import">59 €</p><p data-i18n="p3t">Revisió completa més bateria i motor.</p></div>
+      </div>
+    </div></section>
+
+    <div class="foto-gran">
+      <img src="fotos/carretera.webp" srcset="fotos/carretera-900.webp 900w, fotos/carretera.webp 1600w" sizes="100vw"
+           alt="Bicicleta de ciutat recolzada en una paret de maó pintada de blanc, en blanc i negre" data-i18n-alt="altGran"
+           width="1600" height="1067" loading="lazy">
+    </div>
+
+    <section class="opinions centre" id="opinions"><div class="c">
+      <p class="nota">4,8</p>
+      <p class="nota-sub up"><a href="#" data-demo="google" data-i18n="opinionsGoogle">212 opinions a Google</a></p>
+      <div class="ressenyes">
+        <figure><blockquote data-i18n="r1">«Em van arreglar la bici en un matí i em van explicar què havien fet. Preu just.»</blockquote><figcaption class="up">Laura M.</figcaption></figure>
+        <figure><blockquote data-i18n="r2">«Vaig comprar una bici de segona mà i va com nova. L'Arnau et dona molts bons consells.»</blockquote><figcaption class="up">Oriol P.</figcaption></figure>
+        <figure><blockquote data-i18n="r3">«Vam llogar quatre bicis per a una visita de la família. Tot molt fàcil.»</blockquote><figcaption class="up">Sophie D.</figcaption></figure>
+      </div>
+    </div></section>
+
+    <section class="reserva fosc" id="reserva"><div class="c">
+      <div>
+        <h2 class="titol" data-i18n="tReserva">Reserva el taller</h2>
+        <p class="reserva-text" data-i18n="reservaText">Tria el dia i explica'ns què li passa a la bici. Et confirmem per WhatsApp i et diem el preu abans de tocar res.</p>
+      </div>
+      <form class="formulari" id="formulari" novalidate>
+        <div class="parella">
+          <label class="camp"><span data-i18n="cServei">Servei</span>
+            <select id="servei">
+              <option value="p2" data-i18n="oRevisio">Revisió completa · 39 €</option>
+              <option value="p1" data-i18n="oPunxada">Punxada · 12 €</option>
+              <option value="p3" data-i18n="oElectrica">Posada a punt elèctrica · 59 €</option>
+              <option value="altre" data-i18n="oAltre">Una altra cosa</option>
+            </select>
+          </label>
+          <label class="camp"><span data-i18n="cDia">Dia</span><input type="date" id="dia"></label>
+        </div>
+        <div class="parella">
+          <label class="camp"><span data-i18n="cNom">Nom</span><input type="text" id="nom" autocomplete="given-name"></label>
+          <label class="camp"><span data-i18n="cTelefon">Telèfon (opcional)</span><input type="tel" id="telefon" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <label class="camp"><span data-i18n="cQue">Què li passa a la bici?</span><textarea id="que" rows="3"></textarea></label>
+        <p class="error" id="error" aria-live="polite"></p>
+        <button type="submit" class="btn btn-pressec btn-ample" data-i18n="enviar">Enviar per WhatsApp</button>
+      </form>
+    </div></section>
+
+    <section id="visita"><div class="c visita">
+      <div>
+        <h2 class="titol" data-i18n="tVisita">Vine a veure'ns</h2>
+        <ul class="horari up" id="horari">
+          <li data-dies="1,2,3,4,5"><span data-i18n="h1d">Dilluns a divendres</span><span>10:00–14:00 · 16:00–20:00</span></li>
+          <li data-dies="6"><span data-i18n="h2d">Dissabte</span><span>10:00–14:00</span></li>
+          <li data-dies="0"><span data-i18n="h3d">Diumenge</span><span data-i18n="tancat">Tancat</span></li>
+        </ul>
+        <p class="adreca">Carrer de Pujades, 112 · 08005 Barcelona<br><a href="#" data-demo="trucada">93 486 21 07</a></p>
+      </div>
+      <div class="mapa" id="mapa">
+        <button type="button" class="btn btn-fosc" id="veure-mapa" data-i18n="veureMapa">Veure el mapa</button>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="peu up">
+    <div class="c">
+      <span>Radi · <span data-i18n="peuBicis">Bicis i taller</span></span>
+      <span>Carrer de Pujades, 112 · Barcelona</span>
+      <span><a href="#" data-demo="instagram">Instagram</a> · <a href="#" data-demo="trucada">93 486 21 07</a></span>
+    </div>
+    <div class="c legal">
+      <span data-i18n="peuMostra">Negoci inventat: és una web de mostra (exemple de la Web Completa).</span>
+      <span><a href="../" id="enllac-portafoli" data-i18n="peuPortafoli">Feta per Genís · Veure el portafoli</a> · <a href="../avis-legal/" id="enllac-legal" data-i18n="peuLegal">Avís legal</a></span>
+    </div>
+  </footer>
+
+  <nav class="barra up" data-i18n-aria="ariaBarra" aria-label="Accions ràpides">
+    <a href="#" data-demo="trucada" data-i18n="barraTruca">Truca</a>
+    <a href="#" class="wa" data-demo="whatsapp">WhatsApp</a>
+    <a href="#visita" data-i18n="barraArribar">Arribar</a>
+  </nav>
+
+  <div class="avis" id="avis" role="status"></div>
+
+  <script src="textos.js?v=1"></script>
+  <script src="script.js?v=1"></script>
+</body>
+</html>
