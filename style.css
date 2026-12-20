@@ -552,9 +552,12 @@ h2 {
 .precio-ejemplo img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; display: block; border-bottom: 1px solid rgba(20,32,25,0.10); }
 .ejemplo-texto { display: grid; gap: 2px; padding: 12px 14px 13px; }
 .ejemplo-titulo { font-weight: 600; font-size: 0.98rem; color: #17221b; }
-.ejemplo-titulo::after { content: " →"; color: var(--verde); }
+.ejemplo-titulo::after { content: "\00a0→"; color: var(--verde); }
 .ejemplo-sub { font-size: 0.85rem; color: #415047; }
 .ejemplo-url { font-size: 0.75rem; color: var(--suave); }
+/* Que el títol i la fletxa càpiguen en una línia també amb targetes estretes */
+@media (min-width: 701px) and (max-width: 1100px) { .ejemplo-texto { padding: 10px 11px 11px; } .ejemplo-titulo { font-size: 0.8rem; } }
+@media (max-width: 360px) { .ejemplo-titulo { font-size: 0.9rem; } }
 @media (prefers-reduced-motion: reduce) { .precio-ejemplo { transition: none; } .precio-ejemplo:hover { transform: none; } }
 .lista-check { list-style: none; display: grid; gap: 8px; }
 .lista-check li { position: relative; padding-left: 22px; color: #415047; }
