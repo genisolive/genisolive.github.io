@@ -4,7 +4,7 @@
 // i es pot canviar des de l'avís legal (botó «Canviar la meva tria»).
 //
 // Per canviar de projecte de Clarity, només cal canviar aquest codi:
-const CLARITY_ID = "PENDENT";
+const CLARITY_ID = "zvynenn218";
 
 (function () {
   const CLAU = "cookies";            // "si" o "no" al localStorage
