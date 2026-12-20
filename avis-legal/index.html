@@ -30,6 +30,7 @@
     .actualitzat { font-size: 0.9rem; }
     /* Amb JavaScript, només es veu l'idioma triat. Sense, es veuen tots tres. */
     .js [data-lang]:not(.actiu) { display: none; }
+    .tria-galetes { font: inherit; font-weight: 600; cursor: pointer; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(20,32,25,0.25); background: #fff; color: inherit; }
   </style>
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -47,7 +48,7 @@
     <!-- ==================== CATALÀ ==================== -->
     <article data-lang="ca" lang="ca" id="ca">
       <h1>Avís legal i privacitat</h1>
-      <p class="actualitzat">Última actualització: 16 de desembre de 2026</p>
+      <p class="actualitzat">Última actualització: 20 de desembre de 2026</p>
 
       <h2>Qui hi ha darrere d'aquesta web</h2>
       <ul>
@@ -67,14 +68,16 @@
       <p><strong>Qui més les veu?</strong> El formulari passa pel servei Web3Forms, que me l'envia al correu, i el correu és de Gmail (Google). Només els faig servir per rebre els missatges.</p>
       <p><strong>Quins drets tens?</strong> Pots demanar veure, corregir o esborrar les teves dades, o retirar el permís, escrivint a <a href="mailto:genisolive.webs@gmail.com">genisolive.webs@gmail.com</a>. Si creus que no les tracto bé, pots reclamar a l'Agència Espanyola de Protecció de Dades (<a href="https://www.aepd.es">aepd.es</a>).</p>
 
-      <h2>Galetes (cookies)</h2>
-      <p>Aquesta web <strong>no fa servir galetes</strong> ni eines d'analítica. Només desa al teu navegador l'idioma que tries, perquè la propera vegada surti igual. Les lletres de la web es carreguen des de Google Fonts.</p>
+      <h2 id="galetes">Galetes (cookies)</h2>
+      <p>Si ho acceptes al bàner, faig servir <strong>Microsoft Clarity</strong> (de Microsoft) per veure, de manera anònima, on clica la gent, fins on baixa i com es mou per la web. Així sé què funciona i què he de millorar. Clarity desa unes galetes al teu navegador (<code>_clck</code> i <code>_clsk</code>, d'1 any i 1 dia) i no veu el que escrius als formularis. Més informació a la <a href="https://privacy.microsoft.com/ca-es/privacystatement">declaració de privadesa de Microsoft</a>.</p>
+      <p>Si prems «Rebutjar», Clarity no es carrega. A més, la web desa al teu navegador l'idioma que tries i la teva resposta al bàner, perquè la propera vegada no te la torni a demanar. Les lletres de la web es carreguen des de Google Fonts.</p>
+      <p><button type="button" class="tria-galetes" onclick="obrirGaletes()">Canviar la meva tria</button></p>
     </article>
 
     <!-- ==================== CASTELLANO ==================== -->
     <article data-lang="es" lang="es" id="es">
       <h1>Aviso legal y privacidad</h1>
-      <p class="actualitzat">Última actualización: 16 de diciembre de 2026</p>
+      <p class="actualitzat">Última actualización: 20 de diciembre de 2026</p>
 
       <h2>Quién está detrás de esta web</h2>
       <ul>
@@ -94,14 +97,16 @@
       <p><strong>¿Quién más los ve?</strong> El formulario pasa por el servicio Web3Forms, que me lo envía al correo, y el correo es de Gmail (Google). Solo los uso para recibir los mensajes.</p>
       <p><strong>¿Qué derechos tienes?</strong> Puedes pedir ver, corregir o borrar tus datos, o retirar el permiso, escribiendo a <a href="mailto:genisolive.webs@gmail.com">genisolive.webs@gmail.com</a>. Si crees que no los trato bien, puedes reclamar a la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>).</p>
 
-      <h2>Cookies</h2>
-      <p>Esta web <strong>no usa cookies</strong> ni herramientas de analítica. Solo guarda en tu navegador el idioma que eliges, para que la próxima vez salga igual. Las letras de la web se cargan desde Google Fonts.</p>
+      <h2 id="es-cookies">Cookies</h2>
+      <p>Si lo aceptas en el banner, uso <strong>Microsoft Clarity</strong> (de Microsoft) para ver, de forma anónima, dónde hace clic la gente, hasta dónde baja y cómo se mueve por la web. Así sé qué funciona y qué debo mejorar. Clarity guarda unas cookies en tu navegador (<code>_clck</code> y <code>_clsk</code>, de 1 año y 1 día) y no ve lo que escribes en los formularios. Más información en la <a href="https://privacy.microsoft.com/es-es/privacystatement">declaración de privacidad de Microsoft</a>.</p>
+      <p>Si pulsas «Rechazar», Clarity no se carga. Además, la web guarda en tu navegador el idioma que eliges y tu respuesta al banner, para no volver a preguntártelo. Las letras de la web se cargan desde Google Fonts.</p>
+      <p><button type="button" class="tria-galetes" onclick="obrirGaletes()">Cambiar mi elección</button></p>
     </article>
 
     <!-- ==================== ENGLISH ==================== -->
     <article data-lang="en" lang="en" id="en">
       <h1>Legal notice and privacy</h1>
-      <p class="actualitzat">Last updated: 16 December 2026</p>
+      <p class="actualitzat">Last updated: 20 December 2026</p>
 
       <h2>Who runs this website</h2>
       <ul>
@@ -121,8 +126,10 @@
       <p><strong>Who else sees it?</strong> The form goes through Web3Forms, which forwards it to my email, and my email is Gmail (Google). I only use them to receive messages.</p>
       <p><strong>Your rights:</strong> you can ask to see, correct or delete your data, or withdraw your permission, by emailing <a href="mailto:genisolive.webs@gmail.com">genisolive.webs@gmail.com</a>. If you think I'm not handling it properly, you can complain to the Spanish Data Protection Agency (<a href="https://www.aepd.es">aepd.es</a>).</p>
 
-      <h2>Cookies</h2>
-      <p>This website <strong>doesn't use cookies</strong> or analytics. It only saves the language you choose in your browser, so it's the same next time. The fonts are loaded from Google Fonts.</p>
+      <h2 id="en-cookies">Cookies</h2>
+      <p>If you accept in the banner, I use <strong>Microsoft Clarity</strong> (by Microsoft) to see, anonymously, where people click, how far they scroll and how they move around the site. That way I know what works and what to improve. Clarity stores some cookies in your browser (<code>_clck</code> and <code>_clsk</code>, lasting 1 year and 1 day) and doesn't see what you type in forms. More in <a href="https://privacy.microsoft.com/en-gb/privacystatement">Microsoft's privacy statement</a>.</p>
+      <p>If you press “Reject”, Clarity isn't loaded. The site also saves your chosen language and your answer to the banner in your browser, so it won't ask again. The fonts are loaded from Google Fonts.</p>
+      <p><button type="button" class="tria-galetes" onclick="obrirGaletes()">Change my choice</button></p>
     </article>
   </main>
 
@@ -146,5 +153,6 @@
     window.addEventListener("hashchange", mostrar);
     mostrar();
   </script>
+  <script src="/cookies.js?v=1"></script>
 </body>
 </html>
