@@ -73,6 +73,8 @@ button, input, select { font: inherit; color: inherit; }
   background: var(--groc); color: var(--granat); padding: 8px 12px; font-size: 12px;
 }
 .saltar:focus { top: 12px; }
+/* Invisible del tot si no s'hi arriba amb el tabulador: així no es veu en estirar la pàgina cap avall al mòbil */
+.saltar:not(:focus) { opacity: 0; pointer-events: none; }
 
 :focus-visible { outline: 2px solid var(--groc); outline-offset: 3px; }
 

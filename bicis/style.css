@@ -40,6 +40,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .saltar { position: absolute; left: -9999px; }
 .saltar:focus { left: 12px; top: 12px; z-index: 50; background: var(--blanc); padding: 10px 14px; }
+/* Invisible del tot si no s'hi arriba amb el tabulador: així no es veu en estirar la pàgina cap avall al mòbil */
+.saltar:not(:focus) { opacity: 0; pointer-events: none; }
 
 .c { width: 100%; max-width: 1440px; margin: 0 auto; padding-left: var(--mx); padding-right: var(--mx); }
 .up { font-size: 12px; text-transform: uppercase; letter-spacing: 0.2px; }

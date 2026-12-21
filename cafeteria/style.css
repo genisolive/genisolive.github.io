@@ -108,6 +108,8 @@ h1 em, .logo em, .peu-logo em { font-family: var(--serif); font-weight: 400; fon
   transform: translateY(-160%);
 }
 .saltar:focus { transform: none; }
+/* Invisible del tot si no s'hi arriba amb el tabulador: així no es veu en estirar la pàgina cap avall al mòbil */
+.saltar:not(:focus) { opacity: 0; pointer-events: none; }
 
 /* ============ 2. VIDRE (com el menú del portafoli) ============ */
 .vidre {
