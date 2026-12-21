@@ -326,6 +326,21 @@ a { color: inherit; text-decoration: none; }
   pointer-events: none;
 }
 
+/* 3D: la mateixa foto, pintada amb profunditat i boira que es mou (boira.js).
+   Va entre la foto del CSS i la capa de degradat (::after). Comença transparent
+   i apareix a poc a poc quan ja està dibuixada, així no es nota cap salt. */
+.boira-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.boira-3d.visible { opacity: 1; }
+
 /* Texto de la portada */
 .contenido {
   position: relative;
