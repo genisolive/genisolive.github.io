@@ -68,6 +68,8 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(-160%);
 }
 .saltar:focus { transform: none; }
+/* Invisible del tot si no s'hi arriba amb el tabulador: així no es veu en estirar la pàgina cap avall al mòbil */
+.saltar:not(:focus) { opacity: 0; pointer-events: none; }
 
 /* =========================================================
    2. CABECERA (flota encima de la portada)
