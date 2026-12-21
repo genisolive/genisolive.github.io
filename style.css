@@ -734,9 +734,44 @@ h2 {
 /* Quatre demos: dues i dues (al mòbil, una sota l'altra) */
 .proximos { margin-top: 18px; color: var(--suave); font-size: 0.95rem; }
 
-@media (hover: hover) and (pointer: fine) {
-  .destacado .movil { transition: transform 400ms var(--suave-out); }
-  .destacado:hover .movil { transform: translateY(-6px) rotate(-1deg); }
+/* 3D: el mòbil de les demos s'inclina.
+   - A l'ordinador, cap al ratolí: inclinar.js posa --rx i --ry (els graus) i
+     --llum (on cau el reflex de llum a la pantalla).
+   - Al mòbil, quan baixes la pàgina: el CSS ho fa sol (animation-timeline),
+     sense JavaScript. Els navegadors que no ho saben fer el deixen quiet.
+   Si el mòbil té posat «reduir moviment», no es mou res. */
+@media (prefers-reduced-motion: no-preference) {
+  .destacado .movil {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+    transition: transform 600ms var(--suave-out);
+  }
+  .destacado .movil.seguint { transition-duration: 120ms; }
+  /* El reflex de llum, com un vidre: una franja blanca que es mou amb el ratolí */
+  .pantalla::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%) var(--llum, 50%) 0 / 300% 100% no-repeat;
+    opacity: var(--brill, 0);
+    transition: opacity 400ms ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: none) {
+  @supports (animation-timeline: view()) {
+    .destacado .movil {
+      animation: inclinar-movil linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes inclinar-movil {
+  0%   { transform: perspective(1000px) rotateX(24deg) rotateY(-10deg) scale(0.94); }
+  45%  { transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1); }
+  55%  { transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1); }
+  100% { transform: perspective(1000px) rotateX(-14deg) rotateY(8deg) scale(0.96); }
 }
 
 /* =========================================================

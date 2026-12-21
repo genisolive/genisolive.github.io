@@ -143,7 +143,6 @@ const pestanyes = [...document.querySelectorAll(".pestanyes [role=tab]")];
 const senseGluten = document.getElementById("sense-gluten");
 const senseRes = document.getElementById("sense-res");
 const avisSg = document.getElementById("avis-sg");
-const fotoPlat = document.getElementById("foto-plat");
 
 const panellObert = () => document.getElementById(pestanyes.find((p) => p.getAttribute("aria-selected") === "true").getAttribute("aria-controls"));
 
@@ -186,17 +185,30 @@ senseGluten.addEventListener("change", aplicarFiltre);
 
 // A l'ordinador, la foto del costat ensenya el plat on hi ha el ratolí (o el focus del teclat).
 // Els plats sense foto pròpia (data-foto) no la canvien.
-let fotoActual = "classica";
+// La foto és una targeta de dues cares (#gir-plat): posem la foto nova a la cara
+// que no es veu i girem la targeta. Si mentre gira ja has passat a un altre plat,
+// en acabar de girar es torna a girar cap a l'últim (així no fa tombarelles sense parar).
+const gir = document.getElementById("gir-plat");
+const cares = gir ? [...gir.querySelectorAll("img")] : [];
+let fotoActual = "classica";   // la que es veu ara
+let fotoVolguda = "classica";  // la de l'últim plat que has tocat
+let girant = false;
+
 function canviarFoto(nom) {
-  if (!nom || nom === fotoActual || !fotoPlat) return;
-  fotoActual = nom;
-  fotoPlat.classList.add("canviant");
+  if (!nom || !gir) return;
+  fotoVolguda = nom;
+  if (girant || nom === fotoActual) return;
+  const amagada = cares[gir.classList.contains("girat") ? 0 : 1];
   const nova = new Image();
   nova.src = `fotos/${nom}.webp`;
-  nova.onload = () => {
-    if (fotoActual !== nom) return;
-    fotoPlat.src = nova.src;
-    fotoPlat.classList.remove("canviant");
+  girant = true;
+  nova.onload = nova.onerror = () => {
+    amagada.src = nova.src;
+    fotoActual = nom;
+    gir.classList.toggle("girat");
+    // Amb «reduir moviment» no hi ha transició: el canvi és immediat
+    const temps = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 720;
+    setTimeout(() => { girant = false; canviarFoto(fotoVolguda); }, temps);
   };
 }
 document.querySelectorAll(".plat[data-foto]").forEach((plat) => {
