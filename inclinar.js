@@ -38,3 +38,37 @@ if (ambRatoli && !quiet) {
     });
   });
 }
+
+// ===== Al mòbil: quan el mous amb la mà (giroscopi) =====
+// Només als mòbils que donen el giroscopi sense demanar permís (Android): a l'iPhone,
+// sense permís, simplement no arriba cap moviment i no passa res.
+// A l'iPhone caldria sortir un avís de «permetre accés al moviment», i no ho volem.
+// No fem servir la posició absoluta del mòbil, sinó el CANVI: comparem amb una
+// mitjana que el segueix a poc a poc. Així, si el deixes quiet (de la manera que
+// sigui), les demos tornen al seu lloc.
+if (!ambRatoli && !quiet && "DeviceOrientationEvent" in window) {
+  const moviles = [...document.querySelectorAll(".destacado .movil")];
+  let mitjaB = null, mitjaG = 0, gx = 0, gy = 0, pendent = false;
+  const limit = (n, m) => Math.max(-m, Math.min(m, n));
+
+  function pintar() {
+    pendent = false;
+    moviles.forEach((m) => {
+      m.style.setProperty("--gx", gx.toFixed(2) + "deg");
+      m.style.setProperty("--gy", gy.toFixed(2) + "deg");
+      m.style.setProperty("--gl", (gy * -4).toFixed(1) + "%");
+    });
+  }
+
+  addEventListener("deviceorientation", (e) => {
+    if (e.beta == null || e.gamma == null) return;
+    if (mitjaB === null) { mitjaB = e.beta; mitjaG = e.gamma; }
+    mitjaB += (e.beta - mitjaB) * 0.03;    // la mitjana va darrere, a poc a poc
+    mitjaG += (e.gamma - mitjaG) * 0.03;
+    const nouX = limit((mitjaB - e.beta) * 0.6, 12);
+    const nouY = limit((e.gamma - mitjaG) * 0.6, 12);
+    if (Math.abs(nouX - gx) < 0.05 && Math.abs(nouY - gy) < 0.05) return;   // quiet: no cal repintar
+    gx = nouX; gy = nouY;
+    if (!pendent) { pendent = true; requestAnimationFrame(pintar); }
+  }, { passive: true });
+}

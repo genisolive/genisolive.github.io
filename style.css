@@ -773,20 +773,41 @@ h2 {
     transition: opacity 400ms ease;
   }
 }
+/* Al mòbil (sense ratolí):
+   - En baixar la pàgina, cada demo s'inclina i el reflex de llum li passa per sobre
+     (només CSS: la «línia de temps» --demo va de quan la demo entra a la pantalla
+     fins que en surt).
+   - Si el mòbil té giroscopi (Android), inclinar.js també posa --gx i --gy quan
+     el mous amb la mà: la demo s'inclina una mica més i el reflex es desplaça (--gl). */
 @media (prefers-reduced-motion: no-preference) and (hover: none) {
   @supports (animation-timeline: view()) {
+    .destacado { view-timeline: --demo block; }
     .destacado .movil {
       animation: inclinar-movil linear both;
-      animation-timeline: view();
+      animation-timeline: --demo;
+      animation-range: entry 0% exit 100%;
+    }
+    .destacado .pantalla::after {
+      transition: none;
+      animation: reflex-movil linear both;
+      animation-timeline: --demo;
       animation-range: entry 0% exit 100%;
     }
   }
 }
 @keyframes inclinar-movil {
-  0%   { transform: perspective(1000px) rotateX(24deg) rotateY(-10deg) scale(0.94); }
-  45%  { transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1); }
-  55%  { transform: perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1); }
-  100% { transform: perspective(1000px) rotateX(-14deg) rotateY(8deg) scale(0.96); }
+  0%   { transform: perspective(1000px) rotateX(calc(24deg + var(--gx, 0deg))) rotateY(calc(-10deg + var(--gy, 0deg))) scale(0.94); }
+  45%  { transform: perspective(1000px) rotateX(var(--gx, 0deg)) rotateY(var(--gy, 0deg)) scale(1); }
+  55%  { transform: perspective(1000px) rotateX(var(--gx, 0deg)) rotateY(var(--gy, 0deg)) scale(1); }
+  100% { transform: perspective(1000px) rotateX(calc(-14deg + var(--gx, 0deg))) rotateY(calc(8deg + var(--gy, 0deg))) scale(0.96); }
+}
+/* El reflex: apareix, creua la pantalla de dalt a baix mentre baixes, i s'apaga */
+@keyframes reflex-movil {
+  0%   { opacity: 0; background-position: calc(100% + var(--gl, 0%)) 0; }
+  30%  { opacity: 0.4; }
+  50%  { opacity: 0.75; background-position: calc(50% + var(--gl, 0%)) 0; }
+  70%  { opacity: 0.4; }
+  100% { opacity: 0; background-position: calc(0% + var(--gl, 0%)) 0; }
 }
 
 /* =========================================================
