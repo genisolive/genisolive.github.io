@@ -191,11 +191,28 @@ h1 em { font-style: normal; color: var(--vermell); }
 .avis-sg { margin-bottom: 6px; padding: 12px 16px; background: #fbf5e6; border-left: 5px solid var(--verd); font-size: 15px; }
 .al li { font-size: 12px; font-weight: 600; color: var(--verd); border: 1px solid rgba(31, 77, 58, .45); border-radius: 99px; padding: 1px 9px; }
 .plat.amagat { display: none; }
+/* Al mòbil, les fotos petites dels plats es giren com una carta quan apareixen a la pantalla (només CSS) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .plat .mini { animation: girar-mini linear both; animation-timeline: view(); animation-range: entry 10% entry 90%; }
+  }
+}
+@keyframes girar-mini { from { transform: perspective(300px) rotateY(-100deg); } to { transform: perspective(300px) rotateY(0deg); } }
 .peu-carta { font-size: 14px; color: var(--gris); margin-top: 14px; }
 .sense-res { margin-top: 18px; font-weight: 600; color: var(--vermell); }
 .carta-foto { margin: 0; position: sticky; top: 110px; }
-.carta-foto img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border: 4px solid var(--tinta); box-shadow: 12px 12px 0 var(--verd); transition: opacity .25s; }
-.carta-foto img.canviant { opacity: .2; }
+.carta-foto { perspective: 1400px; }
+.gir { display: grid; transform-style: preserve-3d; transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1); }
+.gir.girat { transform: rotateY(180deg); }
+.carta-foto img {
+  grid-area: 1 / 1;                 /* les dues cares, una sobre l'altra */
+  width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+  border: 4px solid var(--tinta); box-shadow: 12px 12px 0 var(--verd);
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+}
+/* La cara de darrere ja està girada; l'ombra va a l'altre costat perquè, en girar-se, quedi on toca */
+.carta-foto .darrere { transform: rotateY(180deg); box-shadow: -12px 12px 0 var(--verd); }
+@media (prefers-reduced-motion: reduce) { .gir { transition: none; } }
 
 .alergens { margin-top: 44px; border: 3px solid var(--verd); background: #fbf5e6; }
 .alergens summary { cursor: pointer; padding: 16px 20px; font-weight: 800; color: var(--verd); list-style: none; display: flex; justify-content: space-between; }

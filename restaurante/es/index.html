@@ -96,9 +96,17 @@
         <img src="/restaurante/fotos/portada.webp" srcset="/restaurante/fotos/portada-600.webp 600w, /restaurante/fotos/portada.webp 1000w" sizes="(max-width: 640px) 82vw, 470px" width="1000" height="1500" alt="Un suquet de pescado en cazuela de barro, servido en la mesa" fetchpriority="high">
       </figure>
       <p class="estat" aria-live="polite"><b id="estat-titol">&nbsp;</b><span id="estat-hores">&nbsp;</span></p>
-      <!-- Segell rodó que gira a poc a poc -->
+      <!-- Segell rodó: una moneda en 3D (només CSS). La cara té el text que gira
+           a poc a poc; de tant en tant la moneda es gira i ensenya el revers (1962).
+           Els <i> són làmines apilades que fan el gruix del canto. -->
       <div class="segell" aria-hidden="true">
-        <svg viewBox="0 0 100 100"><defs><path id="cercle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cercle" textLength="236" lengthAdjust="spacing">SANT GERVASI · BARCELONA · DESDE 1962 ·</textPath></text></svg>
+        <div class="moneda">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <div class="cara">
+            <svg viewBox="0 0 100 100"><defs><path id="cercle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#cercle" textLength="236" lengthAdjust="spacing">SANT GERVASI · BARCELONA · DESDE 1962 ·</textPath></text></svg>
+          </div>
+          <div class="cara revers"><b>1962</b><span>F · E</span></div>
+        </div>
       </div>
     </section>
 

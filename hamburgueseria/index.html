@@ -23,7 +23,7 @@
   <link rel="preload" as="font" type="font/woff2" href="lletres/alfa-slab-one-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="lletres/work-sans-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="fotos/portada.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada.webp 1400w" imagesizes="(max-width: 800px) 100vw, 50vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <script>
     // Si la web s'obre dins del mòbil dibuixat del portafoli (iframe), ho marquem
     if (window.self !== window.top) document.documentElement.classList.add("dins-marc");
@@ -291,8 +291,13 @@
           <p class="sense-res" id="sense-res" hidden data-i18n="senseRes">En aquesta part no hi ha res apte sense gluten. Pregunta'ns i t'ho adaptem si podem.</p>
         </div>
 
+        <!-- La foto del plat és una targeta de dues cares (3D, només CSS):
+             quan canvies de plat, es gira i la foto nova surt per l'altra cara. -->
         <figure class="carta-foto" aria-hidden="true">
-          <img id="foto-plat" src="fotos/classica.webp" alt="" width="900" height="599" loading="lazy">
+          <div class="gir" id="gir-plat">
+            <img id="foto-plat" class="cara-foto" src="fotos/classica.webp" alt="" width="900" height="599" loading="lazy">
+            <img class="cara-foto darrere" src="fotos/classica.webp" alt="" width="900" height="599" loading="lazy">
+          </div>
         </figure>
       </div>
 
@@ -483,6 +488,6 @@
   </nav>
 
   <script src="textos.js?v=1"></script>
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
