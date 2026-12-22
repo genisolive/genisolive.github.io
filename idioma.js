@@ -85,7 +85,7 @@ const textos = {
     g4: "<strong>La web és teva.</strong> Et dono accés a tot. No depens de mi.",
     // --- Preus ---
     preciosTitulo: "Preus clars. <span class='gris'>Sense sorpreses.</span>",
-    preciosSub: "Pagues un cop i la web és teva. Sense quotes obligatòries. Si vols que m'encarregui jo dels canvis, tens el manteniment per 10 € al mes.",
+    preciosSub: "Pagues un cop i la web és teva. Sense quotes obligatòries. Si vols que m'encarregui jo dels canvis, tens el manteniment per 20 € al mes.",
     precioUnico: "pagament únic",
     p1Etiqueta: "Per començar",
     p1Nombre: "Web Bàsica",
@@ -224,7 +224,7 @@ const textos = {
     g4: "<strong>La web es tuya.</strong> Te doy acceso a todo. No dependes de mí.",
     // --- Precios ---
     preciosTitulo: "Precios claros. <span class='gris'>Sin sorpresas.</span>",
-    preciosSub: "Pagas una vez y la web es tuya. Sin cuotas obligatorias. Si quieres que yo me encargue de los cambios, tienes el mantenimiento por 10 € al mes.",
+    preciosSub: "Pagas una vez y la web es tuya. Sin cuotas obligatorias. Si quieres que yo me encargue de los cambios, tienes el mantenimiento por 20 € al mes.",
     precioUnico: "pago único",
     p1Etiqueta: "Para empezar",
     p1Nombre: "Web Básica",
@@ -363,7 +363,7 @@ const textos = {
     g4: "<strong>The website is yours.</strong> You get access to everything. You don't depend on me.",
     // --- Prices ---
     preciosTitulo: "Clear prices. <span class='gris'>No surprises.</span>",
-    preciosSub: "Pay once and the website is yours. No compulsory fees. If you'd like me to handle changes for you, maintenance is €10 a month.",
+    preciosSub: "Pay once and the website is yours. No compulsory fees. If you'd like me to handle changes for you, maintenance is €20 a month.",
     precioUnico: "one-off payment",
     p1Etiqueta: "To get started",
     p1Nombre: "Basic Website",
