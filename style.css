@@ -566,6 +566,8 @@ h2 {
 
 
 .nota { margin-top: 20px; color: #415047; font-size: 0.95rem; max-width: 70ch; }
+.nota-botiga { margin-top: 10px; font-size: 1.05rem; color: var(--texto); }
+.nota-botiga a { display: inline-block; padding: 6px 0; font-weight: 600; text-underline-offset: 4px; }
 
 /* Oferta: cristal oscuro, como la barra de la portada */
 .oferta {
