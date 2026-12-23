@@ -135,14 +135,39 @@ if (portadaTinte && "IntersectionObserver" in window) {
 // En el iPhone, :active (el botón que se hunde) solo funciona si hay algún "touchstart"
 document.addEventListener("touchstart", () => {}, { passive: true });
 
-// --- 4. Al recargar, la página empieza arriba ---
-// Antes, al tocar un enlace del menú (o «Parlem»), la dirección se quedaba con
-// #contacto, #precios... y al recargar, el navegador saltaba allí directamente.
-// Ahora: el enlace baja a la sección pero la dirección queda limpia, y al recargar
-// siempre empezamos arriba del todo.
+// --- 4. Enlaces a una sección (#precios, #contacto...) ---
+// Los llevamos nosotros en lugar del navegador. Si la dirección se queda con #precios,
+// Safari puede volver a bajar hasta allí él solo mientras aún se cargan las demos.
+// Así la dirección queda siempre limpia y, al recargar, empezamos arriba del todo.
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+const direccionLimpia = () => history.replaceState(null, "", location.pathname + location.search);
+
 document.addEventListener("click", (evento) => {
   const enlace = evento.target.closest('a[href^="#"]');
-  if (!enlace) return;
-  setTimeout(() => history.replaceState(null, "", location.pathname + location.search), 0);
+  if (!enlace || evento.ctrlKey || evento.metaKey || evento.shiftKey) return;
+  const id = enlace.getAttribute("href").slice(1);
+  const destino = id ? document.getElementById(id) : document.documentElement;
+  if (!destino) return;
+  evento.preventDefault();
+  destino.scrollIntoView();
+  // Con el teclado (detail = 0), el tabulador sigue desde la sección, no desde el menú
+  if (evento.detail === 0 && id) {
+    destino.setAttribute("tabindex", "-1");
+    destino.focus({ preventScroll: true });
+  }
 });
+
+// Si alguien entra con un enlace directo a una sección, vamos de golpe (sin recorrer
+// toda la página) y solo una vez más cuando acaba de cargar, si aún no ha tocado nada.
+if (location.hash.length > 1) {
+  const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  direccionLimpia();
+  if (destino) {
+    const ir = () => destino.scrollIntoView({ behavior: "instant" });
+    let tocado = false;
+    ["touchstart", "wheel", "keydown", "pointerdown"].forEach((tipo) =>
+      addEventListener(tipo, () => { tocado = true; }, { once: true, passive: true }));
+    ir();
+    if (document.readyState !== "complete") addEventListener("load", () => { if (!tocado) ir(); }, { once: true });
+  }
+}
