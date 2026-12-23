@@ -101,13 +101,17 @@ const textos = {
     p3Unidad: "al mes",
     p3Lista: "<li>Canvis de preus, horaris, carta o fotos, fins a 10 canvis al mes</li><li>Reviso que tot funcioni</li><li>Sense permanència: ho deixes quan vulguis</li>",
     preciosNota: "El preu te'l dic tancat i per escrit abans de començar. Pagues la meitat quan aproves la primera versió i l'altra meitat a l'entrega, per Bizum o transferència.",
-    botigaNota: "<strong>També faig botigues en línia</strong>, des de 700 €. <a href=\"/rostisseria/?lang=ca\">Mira'n un exemple →</a>",
+    desDe: "des de",
+    p4Etiqueta: "Per vendre per internet",
+    p4Nombre: "Botiga en línia",
+    ejBotiga: "Exemple de botiga en línia",
+    p4Lista: "<li>Tot el de la Completa</li><li>Carrito per triar diversos productes</li><li>Pagament amb targeta o Bizum</li><li>El client tria el dia i l'hora de recollida</li><li>Una pantalla on veus les comandes que entren</li><li>Els diners van directes al teu compte</li>",
     ofertaTitulo: "Oferta per als meus 3 primers clients",
     ofertaTexto: "Web Bàsica a <strong>150 €</strong> (en lloc de 200 €) o Web Completa a <strong>250 €</strong> (en lloc de 300 €), a canvi que em deixis ensenyar la teva web aquí com a exemple.",
     ofertaPlazas: `Queden <strong>${plazas}</strong> places`,
     ofertaBoton: "Vull una plaça",
     noIncluidoTitulo: "Què no hi està inclòs",
-    noIncluidoLista: "<li><strong>Domini propi</strong> (elteunegoci.com): es paga a part, uns 10–15 € l'any. Sense domini, la web funciona igual amb una adreça gratuïta.</li><li><strong>Fotos professionals:</strong> faig servir les fotos que em passis (les del mòbil solen servir).</li><li><strong>Botiga en línia amb pagaments:</strong> la faig a part, des de 700 €. Et dic el preu tancat abans de començar. El servei de pagament (com Stripe) cobra una petita comissió per venda.</li>",
+    noIncluidoLista: "<li><strong>Domini propi</strong> (elteunegoci.com): es paga a part, uns 10–15 € l'any. Sense domini, la web funciona igual amb una adreça gratuïta.</li><li><strong>Fotos professionals:</strong> faig servir les fotos que em passis (les del mòbil solen servir).</li><li><strong>Comissió dels pagaments:</strong> a la botiga en línia, el servei de pagament (com Stripe) es queda una petita part de cada venda.</li>",
     // --- Ressenyes (amagades fins que hi hagi clients) ---
     resenasTitulo: "Què diuen els meus clients",
     // --- Preguntes freqüents (6: la resta ja es respon a dalt) ---
@@ -242,13 +246,17 @@ const textos = {
     p3Unidad: "al mes",
     p3Lista: "<li>Cambios de precios, horarios, carta o fotos, hasta 10 cambios al mes</li><li>Reviso que todo funcione</li><li>Sin permanencia: lo dejas cuando quieras</li>",
     preciosNota: "El precio te lo digo cerrado y por escrito antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar, por Bizum o transferencia.",
-    botigaNota: "<strong>También hago tiendas online</strong>, desde 700 €. <a href=\"/rostisseria/?lang=es\">Mira un ejemplo →</a>",
+    desDe: "desde",
+    p4Etiqueta: "Para vender por internet",
+    p4Nombre: "Tienda online",
+    ejBotiga: "Ejemplo de tienda online",
+    p4Lista: "<li>Todo lo de la Completa</li><li>Carrito para elegir varios productos</li><li>Pago con tarjeta o Bizum</li><li>El cliente elige el día y la hora de recogida</li><li>Una pantalla donde ves los pedidos que entran</li><li>El dinero va directo a tu cuenta</li>",
     ofertaTitulo: "Oferta para mis 3 primeros clientes",
     ofertaTexto: "Web Básica a <strong>150 €</strong> (en vez de 200 €) o Web Completa a <strong>250 €</strong> (en vez de 300 €), a cambio de que me dejes enseñar tu web aquí como ejemplo.",
     ofertaPlazas: `Quedan <strong>${plazas}</strong> plazas`,
     ofertaBoton: "Quiero una plaza",
     noIncluidoTitulo: "Qué no va incluido",
-    noIncluidoLista: "<li><strong>Dominio propio</strong> (tunegocio.com): se paga aparte, unos 10–15 € al año. Sin dominio, la web funciona igual con una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las fotos que me pases (las del móvil suelen servir).</li><li><strong>Tienda online con pagos:</strong> la hago aparte, desde 700 €. Te digo el precio cerrado antes de empezar. El servicio de pago (como Stripe) cobra una pequeña comisión por venta.</li>",
+    noIncluidoLista: "<li><strong>Dominio propio</strong> (tunegocio.com): se paga aparte, unos 10–15 € al año. Sin dominio, la web funciona igual con una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las fotos que me pases (las del móvil suelen servir).</li><li><strong>Comisión de los pagos:</strong> en la tienda online, el servicio de pago (como Stripe) se queda una pequeña parte de cada venta.</li>",
     // --- Reseñas (ocultas hasta que haya clientes) ---
     resenasTitulo: "Lo que dicen mis clientes",
     // --- Preguntas frecuentes ---
@@ -383,13 +391,17 @@ const textos = {
     p3Unidad: "per month",
     p3Lista: "<li>Updates to prices, hours, menu or photos, up to 10 a month</li><li>I check that everything works</li><li>No contract: stop whenever you like</li>",
     preciosNota: "I give you a fixed price in writing before I start. You pay half when you approve the first version and the rest on delivery, by Bizum or bank transfer.",
-    botigaNota: "<strong>I also build online shops</strong>, from €700. <a href=\"/rostisseria/?lang=en\">See an example →</a>",
+    desDe: "from",
+    p4Etiqueta: "To sell online",
+    p4Nombre: "Online shop",
+    ejBotiga: "Online shop example",
+    p4Lista: "<li>Everything in Complete</li><li>A basket for several products</li><li>Payment by card or Bizum</li><li>Customers choose the pick-up day and time</li><li>A screen where you see orders come in</li><li>The money goes straight to your account</li>",
     ofertaTitulo: "Offer for my first 3 clients",
     ofertaTexto: "Basic Website for <strong>€150</strong> (instead of €200) or Complete Website for <strong>€250</strong> (instead of €300), in return for letting me show your website here as an example.",
     ofertaPlazas: `<strong>${plazas}</strong> spots left`,
     ofertaBoton: "I want a spot",
     noIncluidoTitulo: "What's not included",
-    noIncluidoLista: "<li><strong>Your own domain</strong> (yourbusiness.com): paid separately, about €10–15 a year. Without one, the website works the same on a free address.</li><li><strong>Professional photos:</strong> I use the photos you send me (phone photos are usually fine).</li><li><strong>Online shop with payments:</strong> I build it separately, from €700. I give you a fixed price before starting. The payment service (such as Stripe) takes a small fee per sale.</li>",
+    noIncluidoLista: "<li><strong>Your own domain</strong> (yourbusiness.com): paid separately, about €10–15 a year. Without one, the website works the same on a free address.</li><li><strong>Professional photos:</strong> I use the photos you send me (phone photos are usually fine).</li><li><strong>Payment fees:</strong> with the online shop, the payment service (such as Stripe) keeps a small part of each sale.</li>",
     // --- Reviews (hidden until there are clients) ---
     resenasTitulo: "What my clients say",
     // --- FAQ ---
@@ -461,10 +473,10 @@ function cambiarIdioma(idioma) {
 
   // Las 5 demos (el enlace y el móvil de dentro) se abren en el idioma elegido.
   // Antes se quedaban en catalán si la página se traducía sola.
-  // L'exemple de la Web Completa (botiga de bicis) també s'obre en l'idioma triat.
+  // Els exemples de la Web Completa (bicis) i de la botiga (rostisseria) també s'obren en l'idioma triat.
   // El de la Bàsica és només en català, com el pla (1 idioma).
-  document.querySelectorAll('.precio-ejemplo[href^="/bicis/"]').forEach((enlace) => {
-    enlace.href = `/bicis/?lang=${idioma}`;
+  document.querySelectorAll('.precio-ejemplo:not([href^="/bicis-basica/"])').forEach((enlace) => {
+    enlace.href = `${enlace.getAttribute("href").split("?")[0]}?lang=${idioma}`;
   });
 
   document.querySelectorAll(".proyectos-grid a.destacado").forEach((enlace) => {
