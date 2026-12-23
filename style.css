@@ -658,6 +658,8 @@ h2 {
   transform-origin: 0 0;
   pointer-events: none;   /* el clic lo recibe el enlace, no la web de dentro */
 }
+/* En el móvil, una foto en lugar de la web de verdad (ver demos.js) */
+.demo-foto { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 /* 2. Las 4 esquinas de fuera, del color de la tarjeta (blanco) */
 .movil::after {
   content: "";
@@ -1233,8 +1235,6 @@ footer p + p { margin-top: 6px; }
     will-change: transform;    /* capa aparte: el móvil la pinta una vez y ya */
     pointer-events: none;
   }
-  /* El iPhone con la cafetería, también en su propia capa */
-  .movil { will-change: transform; }
   .oferta {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;

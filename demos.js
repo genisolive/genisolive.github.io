@@ -1,15 +1,33 @@
-// ===== Los móviles de las demos: se cargan cuando llegas a ellos =====
-// Cada móvil lleva dentro la web de verdad (un iframe). Son 5 webs enteras
-// con fotos: si se cargaran todas al abrir la página, pesaría casi 3 MB.
-// Por eso el iframe lleva la dirección en "data-src" y aquí se la ponemos
-// solo cuando el móvil está a punto de aparecer en la pantalla.
-const moviles = document.querySelectorAll(".movil iframe[data-src]");
+// ===== Los móviles de las demos =====
+// En el ORDENADOR, cada móvil lleva dentro la web de verdad (un iframe). Son 5 webs
+// enteras, así que solo se cargan cuando el móvil está a punto de aparecer: el iframe
+// lleva la dirección en "data-src" y aquí se la ponemos.
+//
+// En el MÓVIL y la tableta ponemos una FOTO de cada web (assets/demos/). Cinco webs
+// abiertas a la vez dentro de la página gastan demasiada memoria: el iPhone se queda
+// sin y recarga la página sola, y vuelves al principio. Las fotos se hacen con
+// generar-fotos-demos.js.
+const marcos = document.querySelectorAll(".movil iframe[data-src]");
 
-function cargarMovil(iframe) {
-  if (!iframe.getAttribute("src")) iframe.src = iframe.dataset.src;
-}
-
-if ("IntersectionObserver" in window) {
+if (matchMedia("(hover: none), (max-width: 900px)").matches) {
+  const fotos = [...marcos].map((iframe) => {
+    const demo = iframe.dataset.src.split("/")[1];   // "/cafeteria/?lang=es" → "cafeteria"
+    const foto = new Image(732, 1565);
+    foto.className = "demo-foto";
+    foto.alt = "";
+    foto.loading = "lazy";
+    foto.decoding = "async";
+    iframe.replaceWith(foto);
+    return { demo, foto };
+  });
+  const ponerFotos = () => fotos.forEach(({ demo, foto }) => {
+    foto.src = `/assets/demos/${demo}-${document.documentElement.lang}.webp`;
+  });
+  ponerFotos();
+  // Si cambian de idioma, cambia también la foto
+  new MutationObserver(ponerFotos).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+} else {
+  const cargarMovil = (iframe) => { if (!iframe.getAttribute("src")) iframe.src = iframe.dataset.src; };
   const observador = new IntersectionObserver((entradas) => {
     entradas.forEach((e) => {
       if (!e.isIntersecting) return;
@@ -17,7 +35,5 @@ if ("IntersectionObserver" in window) {
       observador.unobserve(e.target);
     });
   }, { rootMargin: "300px 0px" });   // un poco antes de que se vea
-  moviles.forEach((iframe) => observador.observe(iframe));
-} else {
-  moviles.forEach(cargarMovil);
+  marcos.forEach((iframe) => observador.observe(iframe));
 }
