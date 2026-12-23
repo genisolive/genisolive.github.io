@@ -1,6 +1,6 @@
 // =========================================================
 // CA LA FLAMA · Rostisseria (web de mostra)
-// 1. Idiomes  2. Carta i carrito  3. Dia i hora  4. Pagament simulat
+// 1. Idiomes  2. Carta i carrito  3. Dia i hora  4. Animacions  5. Historial  6. Pagament simulat
 // Els productes i l'horari són a carta.js; els textos, a textos.js
 // =========================================================
 const $ = (id) => document.getElementById(id);
@@ -41,6 +41,7 @@ function posarIdioma(nou) {
   pintarCarta();
   pintarComanda();
   pintarRecollida();
+  pintarHistorial();
 }
 document.querySelectorAll("[data-idioma]").forEach((b) => b.addEventListener("click", () => {
   guardar("flama-idioma", b.dataset.idioma);
@@ -82,7 +83,7 @@ document.querySelectorAll("[data-grup]").forEach((b) => b.addEventListener("clic
 
 function pintarComanda() {
   $("linies").innerHTML = [...comanda.keys()].map(producte).map((p) => `
-    <li><img src="fotos/${p.gran ? "pollastre-mini" : p.foto}.webp" alt="" width="62" height="62">
+    <li data-linia="${p.id}"><img src="fotos/${p.gran ? "pollastre-mini" : p.foto}.webp" alt="" width="62" height="62">
     <div><p class="nom">${nom(p)}</p>${passos(p, true).replace(" ple", "")}</div>
     <b>${euros(p.preu * comanda.get(p.id))}</b></li>`).join("");
   document.querySelectorAll("[data-passos]").forEach((el) => { el.innerHTML = passos(producte(el.dataset.passos)); });
@@ -92,15 +93,18 @@ function pintarComanda() {
   $("barra-mobil").hidden = buida;
   $("total").textContent = $("total-mobil").textContent = $("import").textContent = euros(total());
   $("pagar-targeta").textContent = f().pagar(euros(total()));
-  document.querySelector(".compte").textContent = quants();
+  document.querySelectorAll(".compte").forEach((el) => { el.textContent = quants(); });
   guardar("flama-comanda", JSON.stringify([...comanda]));
 }
 
 function canviar(id, quantitat) {
-  const q = Math.min(20, (comanda.get(id) || 0) + quantitat);
+  const abans = comanda.get(id) || 0;
+  const totalAbans = total();
+  const q = Math.min(20, abans + quantitat);
   if (q > 0) comanda.set(id, q); else comanda.delete(id);
   pintarComanda();
   $("veu").textContent = f().quantitat(Math.max(0, q), nom(producte(id)));
+  animarCanvi(id, abans, Math.max(0, q), totalAbans);
 }
 document.addEventListener("click", (e) => {
   const boto = e.target.closest("[data-canvi]");
@@ -112,7 +116,14 @@ document.addEventListener("click", (e) => {
   const igual = (c) => document.querySelector(`${zona} [data-id="${id}"][data-canvi="${c}"]`);
   (igual(canvi) || igual(1) || $("comanda")).focus({ preventScroll: true });
 });
-$("afegir-menu").addEventListener("click", () => canviar("menu", 1));
+let avisMenu;
+$("afegir-menu").addEventListener("click", () => {
+  canviar("menu", 1);
+  // Aquí la comanda pot quedar fora de la pantalla: el mateix botó confirma que s'ha afegit
+  $("afegir-menu").textContent = f().afegit;
+  clearTimeout(avisMenu);
+  avisMenu = setTimeout(() => { $("afegir-menu").textContent = textos[idioma].menuBoto; }, 1600);
+});
 
 // ---------- 3. DIA I HORA ----------
 // Els 3 propers dies oberts. En una botiga de veritat, el servidor diria quines hores són plenes;
@@ -145,6 +156,12 @@ function nomDia(d, llarg) {
   const text = new Intl.DateTimeFormat(idioma === "en" ? "en-GB" : idioma, { weekday: llarg ? "long" : "short", day: "numeric" }).format(d.data).replace(",", "");
   return text[0].toUpperCase() + text.slice(1);
 }
+// El dia dins d'una frase: «t'esperem avui», «te esperamos el domingo 27», «see you Sunday 27»
+function quinDia(d) {
+  const text = nomDia(d, true);
+  if (d.i > 1 && idioma === "en") return text;
+  return (d.i > 1 && idioma === "es" ? "el " : "") + text.toLowerCase();
+}
 function pintarRecollida() {
   horaBona();
   $("dies").innerHTML = dies.map((d, i) => `<button type="button" data-dia="${i}" aria-pressed="${i === dia}">${nomDia(d)}</button>`).join("");
@@ -169,15 +186,176 @@ $("hores").addEventListener("click", (e) => {
 $("dia-portada").addEventListener("change", (e) => { dia = Number(e.target.value); pintarRecollida(); });
 $("hora-portada").addEventListener("change", (e) => { hora = e.target.value; pintarRecollida(); });
 
-// ---------- 4. PAGAMENT SIMULAT ----------
+// ---------- 4. ANIMACIONS ----------
+// En afegir un plat: la foto vola fins a la comanda, el botó s'obre, el número gira i el total puja.
+// Qui té «reduir el moviment» activat al seu aparell no en veu cap.
+const quiet = matchMedia("(prefers-reduced-motion: reduce)");
+const REBOT = "cubic-bezier(.34, 1.56, .64, 1)";
+const VOL = 620; // mil·lisegons que triga la foto a arribar
+
+function esVeu(el) {
+  if (!el || !el.checkVisibility({ visibilityProperty: true })) return false;
+  const r = el.getBoundingClientRect();
+  const x = r.left + r.width / 2, y = r.top + r.height / 2;
+  return x > 0 && x < innerWidth && y > 0 && y < innerHeight;
+}
+
+function volar(id, desti) {
+  const foto = document.querySelector(`#graella [data-passos="${id}"]`)?.closest(".plat-foto").querySelector("img");
+  const origen = foto || $("afegir-menu");
+  if (!esVeu(origen)) return false;
+  const a = origen.getBoundingClientRect(), b = desti.getBoundingClientRect();
+  const mida = Math.min(150, a.height);
+  const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+  // Dues capes: una es mou de costat i l'altra puja i baixa. Juntes dibuixen la corba.
+  const capa = document.createElement("div");
+  capa.className = "vol";
+  capa.setAttribute("aria-hidden", "true");
+  capa.style.cssText = `left:${a.left + a.width / 2 - mida / 2}px;top:${a.top + a.height / 2 - mida / 2}px;width:${mida}px;height:${mida}px`;
+  const copia = document.createElement("img");
+  copia.src = foto ? foto.currentSrc || foto.src : `fotos/${producte(id).foto}.webp`;
+  copia.alt = "";
+  capa.append(copia);
+  document.body.append(capa);
+  const cim = Math.min(0, dy) - 70;
+  const final = Math.max(.16, b.height / mida);
+  copia.animate([
+    { transform: "translateY(0) scale(.6)", opacity: 0, easing: "ease-out" },
+    { transform: `translateY(${cim * .35}px) scale(1)`, opacity: 1, offset: .22, easing: "ease-out" },
+    { transform: `translateY(${cim}px) scale(.8)`, offset: .5, easing: "ease-in" },
+    { transform: `translateY(${dy}px) scale(${final})`, opacity: 1 },
+  ], { duration: VOL, fill: "forwards" });
+  capa.animate([{ transform: "none" }, { transform: `translateX(${dx}px)` }], { duration: VOL, easing: "cubic-bezier(.5, 0, .6, 1)", fill: "forwards" })
+    .finished.finally(() => capa.remove());
+  return true;
+}
+
+let comptador = 0;
+function pujarTotal(de, a) {
+  const torn = ++comptador;
+  const inici = performance.now();
+  const pas = (ara) => {
+    if (torn !== comptador) return; // hi ha hagut un altre canvi: aquest ja no compta
+    const t = Math.min(1, Math.max(0, (ara - inici) / 450));
+    $("total").textContent = $("total-mobil").textContent = euros(Math.round(de + (a - de) * (1 - (1 - t) ** 3)));
+    if (t < 1) requestAnimationFrame(pas);
+  };
+  requestAnimationFrame(pas);
+}
+
+function animarCanvi(id, abans, ara, totalAbans) {
+  comptador++;
+  if (quiet.matches || abans === ara) return;
+  const puja = ara > abans;
+  const linia = document.querySelector(`[data-linia="${id}"]`);
+  const boto = document.querySelector(`#graella [data-passos="${id}"] .passos`);
+
+  // El botó + s'obre (o es tanca) i el número gira cap amunt o cap avall
+  if (boto && (!abans || !ara)) boto.animate([{ clipPath: abans ? "none" : "inset(0 0 0 65% round 99px)", transform: "scale(.94)" }, { clipPath: "inset(0 0 0 0 round 99px)", transform: "none" }], { duration: 320, easing: "cubic-bezier(.2, .8, .2, 1)" });
+  [boto, linia].forEach((el) => el?.querySelector(".passos span, :scope > span")?.animate([{ transform: `translateY(${puja ? 14 : -14}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "ease-out" }));
+  pujarTotal(totalAbans, total());
+  if (!puja) return;
+
+  const barra = $("barra-mobil");
+  const miniatura = linia?.querySelector("img");
+  const compteBarra = barra.querySelector(".compte");
+  const ambBarra = barra.checkVisibility({ visibilityProperty: true }) && !barra.classList.contains("fora");
+  const desti = ambBarra ? compteBarra : [miniatura, document.querySelector(".boto-comanda .compte")].find(esVeu);
+  const vola = desti && volar(id, desti);
+  // Amb el primer plat, la barra puja des de baix (després de mesurar on ha d'arribar la foto)
+  if (ambBarra && comanda.size === 1 && !abans) barra.animate([{ transform: "translateY(110px)" }, { transform: "none" }], { duration: 420, easing: REBOT });
+  const espera = vola ? VOL - 60 : 0;
+
+  // Quan arriba, tot el que ha canviat fa un petit rebot
+  const rebot = { duration: 420, delay: espera, easing: REBOT, fill: "backwards" };
+  if (abans === 0) {
+    linia?.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 300, delay: Math.max(0, espera - 200), easing: "ease-out", fill: "backwards" });
+    miniatura?.animate([{ transform: "scale(0)" }, { transform: "none" }], rebot);
+  } else miniatura?.animate([{ transform: "none" }, { transform: "scale(1.18)" }, { transform: "none" }], { duration: 360, delay: espera, easing: "ease-out" });
+  document.querySelectorAll(".compte").forEach((el) => el.animate([
+    { transform: "none", boxShadow: "0 0 0 0 #ff5a1fb0" },
+    { transform: "scale(1.35)", offset: .35 },
+    { transform: "none", boxShadow: "0 0 0 16px #ff5a1f00" },
+  ], { duration: 480, delay: espera, easing: "ease-out" }));
+}
+
+// ---------- 5. HISTORIAL DE COMANDES ----------
+// Es guarda al navegador (localStorage) perquè hi sigui quan tornis. Sense nom ni telèfon.
+// En una botiga de veritat el guardaria el servidor, i es podria veure des de qualsevol aparell.
+const CLAU_HISTORIAL = "flama-historial";
+const MAX_HISTORIAL = 20;
+let historial = [];
+try {
+  const desat = JSON.parse(localStorage.getItem(CLAU_HISTORIAL) || "[]");
+  historial = desat.filter((o) => Number.isInteger(o.numero) && Number.isFinite(o.pagada) && Number.isFinite(o.recollida)
+    && ["bizum", "targeta"].includes(o.metode) && Array.isArray(o.linies) && o.linies.length
+    && o.linies.every(([id, q, preu]) => producte(id) && Number.isInteger(q) && q > 0 && Number.isInteger(preu)));
+} catch (e) { /* dades trencades o navegació privada: comencem de zero */ }
+
+function desarHistorial() {
+  try { localStorage.setItem(CLAU_HISTORIAL, JSON.stringify(historial)); } catch (e) { /* res */ }
+  pintarHistorial();
+}
+
+const dataHora = (ms) => new Intl.DateTimeFormat(idioma === "en" ? "en-GB" : idioma, { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }).format(ms);
+// El preu és el que es va pagar aquell dia, encara que després canviï a carta.js
+const pagatEn = (o) => o.linies.reduce((suma, [, q, preu]) => suma + q * preu, 0);
+const tiquet = (o) => `
+  <ul class="tiquet-linies">${o.linies.map(([id, q, preu]) => `<li><span>${q} × ${nom(producte(id))}</span><span>${euros(q * preu)}</span></li>`).join("")}</ul>
+  <p class="tiquet-total"><span>${f().metode[o.metode]}</span><b>${euros(pagatEn(o))}</b></p>`;
+
+function pintarHistorial() {
+  document.querySelectorAll("[data-historial]").forEach((b) => { b.hidden = !historial.length; });
+  $("quantes").textContent = historial.length;
+  $("esborrar").hidden = !historial.length;
+  $("historial").innerHTML = historial.map((o, i) => {
+    const pendent = o.recollida > Date.now();
+    return `<article class="tiquet">
+      <div class="tiquet-cap"><h3>${f().numero(o.numero)}</h3><span class="estat${pendent ? " pendent" : ""}">${pendent ? f().perRecollir : f().passada}</span></div>
+      <p>${f().recollida}: ${dataHora(o.recollida)}<br>${f().pagada}: ${dataHora(o.pagada)}</p>
+      ${tiquet(o)}
+      <button type="button" class="boto ample" data-repetir="${i}" aria-label="${f().repetir}, ${f().numero(o.numero)}">${f().repetir}</button>
+    </article>`;
+  }).join("") || `<p>${f().capComanda}</p>`;
+}
+
+document.querySelectorAll("[data-historial]").forEach((b) => b.addEventListener("click", () => {
+  pintarHistorial(); // potser alguna ja ha passat d'hora
+  if (!finestra.open) finestra.showModal();
+  pas("pas-historial");
+}));
+$("historial").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-repetir]");
+  if (!b) return;
+  // Torna a posar els mateixos plats, amb els preus d'avui
+  historial[b.dataset.repetir].linies.forEach(([id, q]) => comanda.set(id, Math.min(20, (comanda.get(id) || 0) + q)));
+  comptador++;
+  pintarComanda();
+  finestra.close();
+  $("comanda").scrollIntoView();
+  $("comanda").focus({ preventScroll: true });
+});
+// Esborrar demana un segon clic, perquè no es pugui fer sense voler
+let segur = false;
+const calmar = () => { segur = false; $("esborrar").textContent = textos[idioma].esborrar; };
+$("esborrar").addEventListener("click", () => {
+  if (!segur) { segur = true; $("esborrar").textContent = f().segurEsborrar; return; }
+  calmar();
+  historial = [];
+  desarHistorial();
+  pas("pas-historial");
+});
+
+// ---------- 6. PAGAMENT SIMULAT ----------
 // En una botiga de veritat, aquí s'enviaria la comanda (ids i quantitats, mai els preus) a un
 // servidor, que calcularia el total i obriria la pàgina de Stripe. El nom i el telèfon d'aquesta
 // mostra no s'envien ni es guarden enlloc.
 const finestra = $("pagament");
-const PASSOS = ["pas-nom", "pas-pagar", "pas-fet"];
+const PASSOS = ["pas-nom", "pas-pagar", "pas-fet", "pas-historial"];
 function pas(id) {
   PASSOS.forEach((p) => { $(p).hidden = p !== id; });
   finestra.classList.toggle("fet", id === "pas-fet");
+  calmar();
   finestra.setAttribute("aria-label", $(id).querySelector("h2").textContent);
   finestra.removeAttribute("aria-labelledby");
   finestra.scrollTop = 0;
@@ -217,9 +395,20 @@ document.querySelectorAll("[data-pagar]").forEach((b) => b.addEventListener("cli
   setTimeout(() => {
     botons.forEach((x) => { x.disabled = false; });
     if (!finestra.open || $("pas-pagar").hidden) return; // ha tancat mentre «pagava»
-    $("fet-dia").textContent = f().aLes(nomDia(dies[dia], true).toLowerCase(), "").trim();
+    $("fet-dia").textContent = f().aLes(quinDia(dies[dia]), "").trim();
     $("fet-hora").textContent = hora;
-    $("fet-numero").textContent = 20 + Math.floor(Math.random() * 60);
+    const [hh, mm] = hora.split(":").map(Number);
+    const nova = {
+      numero: 20 + Math.floor(Math.random() * 60),
+      pagada: Date.now(),
+      recollida: new Date(dies[dia].data).setHours(hh, mm),
+      metode: b.id === "pagar-targeta" ? "targeta" : "bizum",
+      linies: [...comanda].map(([id, q]) => [id, q, producte(id).preu]),
+    };
+    historial = [nova, ...historial].slice(0, MAX_HISTORIAL);
+    desarHistorial();
+    $("fet-numero").textContent = nova.numero;
+    $("fet-tiquet").innerHTML = tiquet(nova);
     $("fet-nom").textContent = f().aNomDe($("nom").value.trim());
     comanda.clear();
     pas("pas-fet");

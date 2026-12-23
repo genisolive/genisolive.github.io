@@ -46,8 +46,8 @@ h2 { font-size: clamp(33px, 4vw, 48px); }
 .barra { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 22px; }
 .logo { font: 700 28px/1 var(--titols); letter-spacing: -.02em; text-decoration: none; }
 .menu { display: flex; gap: 32px; }
-.menu a { text-decoration: none; font-weight: 500; padding: 10px 0; }
-.menu a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.menu a, .menu button { text-decoration: none; font-weight: 500; padding: 10px 0; }
+.menu a:hover, .menu button:hover { text-decoration: underline; text-underline-offset: 6px; }
 .barra-dreta { display: flex; justify-content: flex-end; align-items: center; gap: 16px; }
 .idiomes { display: flex; }
 .idiomes button { min-width: 38px; min-height: 44px; color: #ffffffc7; font-weight: 500; }
@@ -107,6 +107,14 @@ h1 { font-size: clamp(42px, 7vw, 100px); grid-column: 1 / -1; max-width: 11em; }
 .total b { font: 600 38px/1 var(--titols); }
 #comanda .petit { text-align: center; margin-top: 12px; color: #ffffffc7; }
 
+.obrir-historial { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 50px; margin-top: 18px; padding: 8px 10px 8px 22px; border: 1px solid #ffffff52; border-radius: 99px; font-weight: 600; }
+.obrir-historial:hover { border-color: #fff; }
+.obrir-historial b { display: grid; place-items: center; min-width: 30px; height: 30px; border-radius: 99px; background: #fff; color: var(--carbo); font-size: 15px; }
+
+/* La foto que vola del plat a la comanda (el moviment és a script.js) */
+.vol { position: fixed; z-index: 15; pointer-events: none; }
+.vol img { width: 100%; height: 100%; border-radius: 50%; border: 4px solid #fff; box-shadow: 0 10px 30px #0006; }
+
 /* ===== MENÚ DE DIUMENGE ===== */
 .menu-dg { background: var(--brasa); }
 .menu-dg .c { display: grid; grid-template-columns: 1fr auto auto; gap: 24px 56px; align-items: center; padding-block: 56px; }
@@ -135,7 +143,8 @@ dialog > form, #pas-pagar { padding: 34px 28px 28px; }
 dialog h2 { font-size: 34px; outline: 0; }
 #pas-nom h2 { padding-right: 52px; }
 dialog h2 small { display: block; font: 500 17px/1.4 "Instrument Sans", sans-serif; letter-spacing: 0; }
-.tancar { position: absolute; right: 14px; top: 14px; z-index: 2; width: 46px; height: 46px; border-radius: 50%; font-size: 28px; line-height: 1; background: var(--clar); color: var(--carbo); }
+/* Es queda a dalt encara que baixis per l'historial */
+.tancar { position: sticky; float: right; top: 14px; margin: 14px 14px -60px 0; z-index: 2; width: 46px; height: 46px; border-radius: 50%; font-size: 28px; line-height: 1; background: #fff; color: var(--carbo); box-shadow: 0 2px 12px #0003; }
 dialog label { display: block; font-weight: 600; margin: 20px 0 6px; }
 dialog input { width: 100%; min-height: 52px; border: 1.5px solid #8d817a; border-radius: 16px; padding: 10px 16px; font-size: 17px; background: #fff; }
 .error { color: #b3261e; font-size: 15px; font-weight: 600; }
@@ -159,7 +168,36 @@ dialog.fet { background: var(--carbo); color: #fff; }
 #fet-hora { display: block; font-size: 112px; line-height: 1; letter-spacing: -.04em; }
 #pas-fet h2 small { font-size: 19px; }
 #pas-fet p { font-size: 18px; margin: 8px 0 22px; overflow-wrap: anywhere; }
-#pas-fet img { width: 100%; height: 300px; border-radius: 28px; margin-bottom: 18px; }
+#pas-fet .enrere { margin: 8px 0 -8px; text-decoration: underline; text-underline-offset: 5px; }
+.tic { margin-bottom: 14px; fill: none; stroke: var(--brasa); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 190; animation: dibuixar .7s ease-out both; }
+.tic path { stroke-dasharray: 40; animation: dibuixar-tic .35s .45s ease-out both; }
+@keyframes dibuixar { from { stroke-dashoffset: 190; } }
+@keyframes dibuixar-tic { from { stroke-dashoffset: 40; } }
+#fet-hora, #fet-tiquet { animation: pujar .5s .25s cubic-bezier(.2, .8, .2, 1) both; }
+#fet-tiquet { animation-delay: .4s; }
+@keyframes pujar { from { opacity: 0; transform: translateY(24px); } }
+
+/* ===== HISTORIAL I TIQUETS ===== */
+#fet-tiquet, .tiquet { background: var(--clar); color: var(--carbo); border-radius: 26px; padding: 18px 20px; text-align: left; }
+#fet-tiquet { margin-bottom: 18px; }
+.tiquet-linies li, .tiquet-total { display: flex; justify-content: space-between; gap: 16px; }
+.tiquet-linies li { padding: 4px 0; }
+.tiquet-linies span:last-child { flex: none; }
+#pas-fet .tiquet-total, .tiquet .tiquet-total { align-items: baseline; margin: 10px 0 0; padding-top: 12px; border-top: 2px dashed #cfc4bb; font-size: 16px; color: var(--carbo); }
+.tiquet-total b { font: 600 26px/1 var(--titols); }
+#pas-historial { padding: 34px 20px 16px; }
+#pas-historial h2 { padding: 0 52px 0 8px; }
+#pas-historial > .petit { margin: 8px 8px 20px; color: var(--gris); }
+#historial { display: grid; gap: 14px; }
+#historial > p { padding: 0 8px 20px; }
+.tiquet-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 12px; margin-bottom: 6px; }
+.tiquet h3 { font-size: 24px; }
+.tiquet p { font-size: 15px; color: var(--gris); }
+.tiquet-linies { margin-top: 12px; }
+.tiquet .boto { margin-top: 16px; min-height: 50px; }
+.estat { border-radius: 99px; padding: 4px 13px; font-size: 14px; font-weight: 600; background: #e5ddd6; }
+.estat.pendent { background: var(--brasa); }
+#esborrar { display: block; margin: 10px auto 0; text-decoration: underline; text-underline-offset: 5px; }
 
 /* ===== PANTALLES PETITES ===== */
 @media (max-width: 1180px) {
@@ -183,6 +221,8 @@ dialog.fet { background: var(--carbo); color: #fff; }
   .menu-dg .boto { justify-self: start; }
   .com { padding-block: 64px; }
   .barra-mobil { display: flex; position: fixed; z-index: 5; left: 14px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); justify-content: space-between; min-height: 58px; box-shadow: 0 6px 24px #0005; transition: transform .25s, visibility .25s; }
+  .barra-mobil .compte { background: var(--carbo); color: #fff; min-width: 32px; width: auto; height: 32px; font-size: 16px; margin-left: -12px; }
+  .barra-mobil > span { margin-right: auto; margin-left: 12px; }
   .barra-mobil.fora { transform: translateY(120px); visibility: hidden; }
 }
 @media (max-width: 560px) {
@@ -211,4 +251,4 @@ dialog.fet { background: var(--carbo); color: #fff; }
   .plat-text p { font-size: 15px; }
   dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--rodo) var(--rodo) 0 0; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

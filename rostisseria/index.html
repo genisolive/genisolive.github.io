@@ -18,7 +18,7 @@
   <!-- Fotos: Unsplash (llicència lliure). Lletres: Gabarito i Instrument Sans, guardades a lletres/ -->
   <link rel="preload" as="font" type="font/woff2" href="lletres/gabarito-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="lletres/instrument-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
   <a class="saltar" href="#carta" data-i18n="saltar">Salta a la carta</a>
@@ -35,6 +35,7 @@
         <a href="#carta" data-i18n="menuCarta">La carta</a>
         <a href="#com" data-i18n="menuCom">Com funciona</a>
         <a href="#on" data-i18n="menuOn">On som</a>
+        <button type="button" data-historial data-i18n="meves" hidden>Les meves comandes</button>
       </nav>
       <div class="barra-dreta">
         <div class="idiomes" role="group" aria-label="Idioma" data-i18n-aria="ariaIdioma">
@@ -84,6 +85,7 @@
           <button type="button" class="boto ample" id="obrir-pagament" data-i18n="pagar">Pagar la comanda</button>
           <p class="petit" data-i18n="segur">Targeta o Bizum. Pagament simulat.</p>
         </div>
+        <button type="button" class="obrir-historial" data-historial hidden><span data-i18n="meves">Les meves comandes</span> <b id="quantes"></b></button>
       </aside>
     </div>
 
@@ -114,7 +116,7 @@
       </div>
     </section>
     <!-- Botó fix de baix, només al mòbil i quan hi ha alguna cosa a la comanda -->
-    <a class="boto barra-mobil" id="barra-mobil" href="#comanda" hidden><span data-i18n="veure">Veure la comanda</span><b id="total-mobil"></b></a>
+    <a class="boto barra-mobil" id="barra-mobil" href="#comanda" hidden><b class="compte" aria-hidden="true">0</b><span data-i18n="veure">Veure la comanda</span><b id="total-mobil"></b></a>
   </main>
 
   <footer class="peu">
@@ -126,7 +128,7 @@
 
   <p class="nomes-veu" id="veu" role="status"></p>
 
-  <!-- ===== PAGAMENT (simulat): 1. nom  2. pagar  3. fet ===== -->
+  <!-- ===== PAGAMENT (simulat): 1. nom  2. pagar  3. fet  ·  i l'historial de comandes ===== -->
   <dialog id="pagament" aria-labelledby="t-pagament">
     <button type="button" class="tancar" id="tancar" aria-label="Tancar" data-i18n-aria="tancar">×</button>
 
@@ -157,15 +159,24 @@
     </div>
 
     <div id="pas-fet" hidden>
+      <svg class="tic" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="32" r="29"/><path d="M20 33l8.5 8.5L45 25"/></svg>
       <h2 tabindex="-1"><small><span data-i18n="pagat">Pagat. T'esperem</span> <span id="fet-dia"></span></small><span id="fet-hora"></span></h2>
       <p><span data-i18n="numero">Comanda número</span> <b id="fet-numero"></b><span id="fet-nom"></span></p>
-      <img src="fotos/portada-900.webp" alt="" width="860" height="940" loading="lazy">
+      <div id="fet-tiquet"></div>
       <button type="button" class="boto ample" id="nova" data-i18n="nova">Fer una altra comanda</button>
+      <button type="button" class="enrere" data-historial data-i18n="veureMeves">Veure totes les meves comandes</button>
+    </div>
+
+    <div id="pas-historial" hidden>
+      <h2 tabindex="-1" data-i18n="meves">Les meves comandes</h2>
+      <p class="petit" data-i18n="onEsGuarda">Comandes de prova. Només es guarden en aquest navegador, sense el teu nom ni el telèfon.</p>
+      <div id="historial"></div>
+      <button type="button" class="enrere" id="esborrar" data-i18n="esborrar">Esborrar l'historial</button>
     </div>
   </dialog>
 
-  <script src="carta.js?v=1"></script>
-  <script src="textos.js?v=1"></script>
-  <script src="script.js?v=1"></script>
+  <script src="carta.js?v=2"></script>
+  <script src="textos.js?v=2"></script>
+  <script src="script.js?v=2"></script>
 </body>
 </html>

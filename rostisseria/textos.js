@@ -25,6 +25,8 @@ const textos = {
     simulat: "Pago de prueba. No se cobra nada y no hace falta ninguna tarjeta. En una tienda real, esta pantalla sería la de Stripe.",
     aPagar: "Total a pagar", bizum: "Paga con Bizum", oTargeta: "o con tarjeta", numTargeta: "Tarjeta de prueba", caducitat: "Caducidad",
     pagat: "Pagado. Te esperamos", numero: "Pedido número", nova: "Hacer otro pedido",
+    meves: "Mis pedidos", veureMeves: "Ver todos mis pedidos", esborrar: "Borrar el historial",
+    onEsGuarda: "Pedidos de prueba. Solo se guardan en este navegador, sin tu nombre ni tu teléfono.",
     altPortada: "Pollo asado entero en una sartén de hierro, con hojas de perejil",
   },
   en: {
@@ -49,6 +51,8 @@ const textos = {
     simulat: "Test payment. Nothing is charged and you don't need a card. In a real shop, this would be Stripe's screen.",
     aPagar: "Total to pay", bizum: "Pay with Bizum", oTargeta: "or by card", numTargeta: "Test card", caducitat: "Expiry",
     pagat: "Paid. See you", numero: "Order number", nova: "Start another order",
+    meves: "My orders", veureMeves: "See all my orders", esborrar: "Clear history",
+    onEsGuarda: "Test orders. They are only saved in this browser, without your name or phone number.",
     altPortada: "Whole roast chicken in an iron pan with parsley leaves",
   },
 };
@@ -56,11 +60,17 @@ const textos = {
 const frases = {
   ca: { avui: "Avui", dema: "Demà", ple: "ple", afegir: (n) => `Afegir ${n}`, treure: (n) => `Treure ${n}`, quantitat: (q, n) => `${q} de ${n} a la comanda`,
     al: "Conté", sense: "Sense al·lèrgens principals", noms: { gluten: "gluten", lactosi: "lactosi", ou: "ou", crustacis: "crustacis" },
-    pagar: (e) => `Pagar ${e}`, aLes: (d, h) => `${d} a les ${h}`, errNom: "Escriu el nom de qui vindrà.", errTel: "Escriu un telèfon de 9 xifres.", aNomDe: (n) => `, a nom de ${n}` },
+    pagar: (e) => `Pagar ${e}`, aLes: (d, h) => `${d} a les ${h}`, errNom: "Escriu el nom de qui vindrà.", errTel: "Escriu un telèfon de 9 xifres.", aNomDe: (n) => `, a nom de ${n}`,
+    afegit: "Afegit ✓", numero: (n) => `Comanda ${n}`, perRecollir: "Per recollir", passada: "Passada", recollida: "Recollida", pagada: "Pagada", repetir: "Tornar a demanar",
+    metode: { bizum: "Pagat amb Bizum", targeta: "Pagat amb targeta" }, capComanda: "Encara no tens cap comanda pagada.", segurEsborrar: "Segur? Torna a prémer per esborrar" },
   es: { avui: "Hoy", dema: "Mañana", ple: "lleno", afegir: (n) => `Añadir ${n}`, treure: (n) => `Quitar ${n}`, quantitat: (q, n) => `${q} de ${n} en el pedido`,
     al: "Contiene", sense: "Sin alérgenos principales", noms: { gluten: "gluten", lactosi: "lactosa", ou: "huevo", crustacis: "crustáceos" },
-    pagar: (e) => `Pagar ${e}`, aLes: (d, h) => `${d} a las ${h}`, errNom: "Escribe el nombre de quien vendrá.", errTel: "Escribe un teléfono de 9 cifras.", aNomDe: (n) => `, a nombre de ${n}` },
+    pagar: (e) => `Pagar ${e}`, aLes: (d, h) => `${d} a las ${h}`, errNom: "Escribe el nombre de quien vendrá.", errTel: "Escribe un teléfono de 9 cifras.", aNomDe: (n) => `, a nombre de ${n}`,
+    afegit: "Añadido ✓", numero: (n) => `Pedido ${n}`, perRecollir: "Por recoger", passada: "Pasado", recollida: "Recogida", pagada: "Pagado", repetir: "Volver a pedir",
+    metode: { bizum: "Pagado con Bizum", targeta: "Pagado con tarjeta" }, capComanda: "Todavía no tienes ningún pedido pagado.", segurEsborrar: "¿Seguro? Pulsa otra vez para borrar" },
   en: { avui: "Today", dema: "Tomorrow", ple: "full", afegir: (n) => `Add ${n}`, treure: (n) => `Remove ${n}`, quantitat: (q, n) => `${q} × ${n} in your order`,
     al: "Contains", sense: "No main allergens", noms: { gluten: "gluten", lactosi: "lactose", ou: "egg", crustacis: "crustaceans" },
-    pagar: (e) => `Pay ${e}`, aLes: (d, h) => `${d} at ${h}`, errNom: "Enter the name of the person collecting.", errTel: "Enter a 9-digit phone number.", aNomDe: (n) => `, for ${n}` },
+    pagar: (e) => `Pay ${e}`, aLes: (d, h) => `${d} at ${h}`, errNom: "Enter the name of the person collecting.", errTel: "Enter a 9-digit phone number.", aNomDe: (n) => `, for ${n}`,
+    afegit: "Added ✓", numero: (n) => `Order ${n}`, perRecollir: "To collect", passada: "Past", recollida: "Pick-up", pagada: "Paid", repetir: "Order again",
+    metode: { bizum: "Paid with Bizum", targeta: "Paid by card" }, capComanda: "You don't have any paid orders yet.", segurEsborrar: "Sure? Press again to clear" },
 };
