@@ -228,6 +228,7 @@ dialog.fet { background: var(--carbo); color: #fff; }
 @media (max-width: 560px) {
   .portada { min-height: min(690px, 94svh); }
   .barra { padding-block: 14px; }
+  .dins-mobil .barra { padding-top: 46px; }
   .barra-dreta { gap: 6px; }
   .logo { font-size: 24px; }
   .idiomes button { min-width: 34px; }

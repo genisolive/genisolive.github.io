@@ -36,6 +36,7 @@ const textos = {
     verWeb: "Veure la demo →",
     perruTexto: "Perruqueria i barberia a Granollers. Serveis i preus, l'equip, cita per WhatsApp i un horari que et diu si és obert ara.",
     burgerTexto: "Hamburgueseria de barri a Llefià, Badalona. Carta amb filtre sense gluten i al·lèrgens, reserva per WhatsApp, per emportar i un horari que et diu si és obert ara.",
+    flamaTexto: "Rostisseria amb botiga en línia. Carrito, dia i hora de recollida, pagament de prova i historial de comandes, en 3 idiomes.",
     // --- Sobre mi + per què jo ---
     sobreTitulo: "Hola, soc en Genís.",
     sobreTexto: "Tinc 17 anys, visc a Barcelona i faig webs per a petits negocis. Si el teu local és a prop, passo a conèixer-te i t'ensenyo les demos al mòbil, en persona.",
@@ -175,6 +176,7 @@ const textos = {
     verWeb: "Ver demo →",
     perruTexto: "Peluquería y barbería en Granollers. Servicios y precios, el equipo, cita por WhatsApp y un horario que te dice si está abierto ahora.",
     burgerTexto: "Hamburguesería de barrio en Llefià, Badalona. Carta con filtro sin gluten y alérgenos, reserva por WhatsApp, para llevar y un horario que te dice si está abierto ahora.",
+    flamaTexto: "Rostisería con tienda online. Carrito, día y hora de recogida, pago de prueba e historial de pedidos, en 3 idiomas.",
     // --- Sobre mí + por qué yo ---
     sobreTitulo: "Hola, soy Genís.",
     sobreTexto: "Tengo 17 años, vivo en Barcelona y hago webs para pequeños negocios. Si tu local está cerca, me paso a conocerte y te enseño las demos en el móvil, en persona.",
@@ -314,6 +316,7 @@ const textos = {
     verWeb: "View demo →",
     perruTexto: "Hair salon and barber in Granollers. Services and prices, the team, booking by WhatsApp and opening hours that tell you if it's open now.",
     burgerTexto: "A neighbourhood burger bar in Llefià, Badalona. Menu with a gluten-free filter and allergens, booking by WhatsApp, takeaway and opening hours that tell you if it's open now.",
+    flamaTexto: "A rotisserie with an online shop. Basket, pick-up day and time, a test payment and order history, in 3 languages.",
     // --- About me + why me ---
     sobreTitulo: "Hi, I'm Genís.",
     sobreTexto: "I'm 17, I live in Barcelona and I build websites for small businesses. If you're nearby, I'll come by to meet you and show you the demos on my phone.",
@@ -453,7 +456,7 @@ function cambiarIdioma(idioma) {
     enlace.href = `mailto:${enlace.dataset.correo}?subject=${encodeURIComponent(t.asuntoCorreo)}`;
   });
 
-  // Las 4 demos (el enlace y el móvil de dentro) se abren en el idioma elegido.
+  // Las 5 demos (el enlace y el móvil de dentro) se abren en el idioma elegido.
   // Antes se quedaban en catalán si la página se traducía sola.
   // L'exemple de la Web Completa (botiga de bicis) també s'obre en l'idioma triat.
   // El de la Bàsica és només en català, com el pla (1 idioma).
