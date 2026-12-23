@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <!-- Negoci fictici (exemple de la Web Bàsica del portafoli): que Google no el mostri com si fos real -->
   <meta name="robots" content="noindex">
+  <!-- Des d'una altra pàgina, aquesta apareix suaument (l'animació és al CSS; això ho activa des del primer moment) -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>Radi · Bicis i taller al Poblenou, Barcelona</title>
   <meta name="description" content="Taller de bicis, bicis noves i de segona mà i lloguer al Poblenou (Barcelona). Truca'ns o vine a veure'ns al carrer de Pujades.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -17,7 +19,7 @@
   <!-- Comparteix les fotos, la lletra i els estils amb la versió Completa (/bicis/) -->
   <link rel="preload" as="font" type="font/woff2" href="../bicis/lletres/arimo-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="../bicis/fotos/portada.webp" imagesrcset="../bicis/fotos/portada-900.webp 900w, ../bicis/fotos/portada.webp 1600w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="../bicis/style.css?v=2">
+  <link rel="stylesheet" href="../bicis/style.css?v=3">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

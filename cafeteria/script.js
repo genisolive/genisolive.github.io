@@ -139,6 +139,8 @@ botonsPestanya.forEach((boto, n) => {
   boto.addEventListener("click", () => {
     pestanya = boto.dataset.tab;
     pintarCarta();
+    // Els plats nous apareixen suaument, no de cop
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) llista.animate({ opacity: [0, 1], transform: ["translateY(8px)", "none"] }, { duration: 380, easing: "ease-out" });
   });
   boto.addEventListener("keydown", (e) => {
     const salts = { ArrowRight: 1, ArrowLeft: -1, Home: -n, End: botonsPestanya.length - 1 - n };
