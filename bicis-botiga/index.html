@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffdbb3">
+  <!-- Negoci fictici (exemple de la Botiga en línia del portafoli): que Google no el mostri com si fos real -->
+  <meta name="robots" content="noindex">
+  <title>Radi · Botiga de bicis en línia, Barcelona</title>
+  <meta name="description" content="Compra la teva bici o la revisió en línia, tria el dia i l'hora i passa a buscar-la al Poblenou (Barcelona). Web de mostra.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Radi · Botiga de bicis en línia">
+  <meta property="og:description" content="Tria la bici, paga en línia i passa a buscar-la. Web de mostra.">
+  <meta property="og:image" content="https://genisolive.github.io/bicis/fotos/compartir.jpg">
+  <meta property="og:url" content="https://genisolive.github.io/bicis-botiga/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fotos: Unsplash (llicència lliure), guardades a fotos/ perquè carreguin ràpid -->
+
+  <!-- La lletra és aquí mateix (lletres/): la web no demana res a Google -->
+  <link rel="preload" as="font" type="font/woff2" href="../bicis/lletres/arimo-latin.woff2" crossorigin>
+  <link rel="preload" as="image" href="../bicis/fotos/portada.webp" imagesrcset="../bicis/fotos/portada-900.webp 900w, ../bicis/fotos/portada.webp 1600w" imagesizes="100vw" fetchpriority="high">
+  <!-- L'estil base, les fotos i la lletra són els mateixos que a la Completa (/bicis/). Aquí només hi ha el que és de la botiga -->
+  <link rel="stylesheet" href="../bicis/style.css?v=2">
+  <link rel="stylesheet" href="botiga.css?v=1">
+
+  <!-- Dades del negoci per a Google. Negoci fictici. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BicycleStore",
+    "name": "Radi · Bicis i taller",
+    "url": "https://genisolive.github.io/bicis-botiga/",
+    "telephone": "+34 934 862 107",
+    "priceRange": "€€",
+    "address": { "@type": "PostalAddress", "streetAddress": "Carrer de Pujades, 112", "postalCode": "08005", "addressLocality": "Barcelona", "addressCountry": "ES" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "14:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:00", "closes": "20:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
+    ]
+  }
+  </script>
+</head>
+<body class="amb-barra">
+  <a class="saltar" href="#bicis" data-i18n="saltar">Saltar a les bicis</a>
+
+  <aside class="franja up"><div class="c">
+    <span data-i18n="franjaB">Compra en línia i recull-la al Poblenou</span>
+    <span data-i18n="franjaB2">Pagament amb targeta o Bizum</span>
+  </div></aside>
+
+  <header class="cap"><div class="c">
+    <a class="marca" href="#">RADI</a>
+    <nav class="menu up" data-i18n-aria="ariaMenu" aria-label="Seccions">
+      <a href="#bicis" data-i18n="menuBicis">Bicis</a>
+      <a href="#taller" data-i18n="menuTaller">Taller</a>
+      <a href="#opinions" data-i18n="menuOpinions">Opinions</a>
+      <a href="#visita" data-i18n="menuVisita">Visita'ns</a>
+      <div class="idiomes" role="group" data-i18n-aria="ariaIdioma" aria-label="Idioma">
+        <button type="button" data-idioma="ca" lang="ca" aria-pressed="true" title="Català">CA</button>
+        <button type="button" data-idioma="es" lang="es" aria-pressed="false" title="Castellano">ES</button>
+        <button type="button" data-idioma="en" lang="en" aria-pressed="false" title="English">EN</button>
+      </div>
+      <button type="button" class="btn btn-petit boto-cistella" data-obre="pas-cistella"><span data-i18n="cistella">Cistella</span> <b class="compte">0</b></button>
+    </nav>
+  </div></header>
+
+  <main>
+    <section class="portada">
+      <img src="../bicis/fotos/portada.webp" srcset="../bicis/fotos/portada-900.webp 900w, ../bicis/fotos/portada.webp 1600w" sizes="100vw"
+           alt="Bicicleta de ciutat blanca amb seient i puny de cuir marró, recolzada en una paret fosca"
+           data-i18n-alt="altPortada" width="1600" height="1067" fetchpriority="high">
+      <div class="portada-text">
+        <p class="estat up" id="estat" aria-live="polite"></p>
+        <h1 data-i18n="h1b">Tria la bici, paga i passa a buscar-la</h1>
+        <div class="portada-botons">
+          <a class="btn btn-pressec" href="#bicis" data-i18n="botoComprar">Comprar una bici</a>
+          <a class="btn btn-clar" href="#reserva" data-i18n="botoTaller">Reserva el taller</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== BOTIGA (els productes i els preus són a cataleg.js) ===== -->
+    <section class="bicis fosc" id="bicis"><div class="c">
+      <div class="botiga-cap">
+        <h2 class="titol" data-i18n="tBicis">Les nostres bicis</h2>
+        <div class="filtre up" role="group" data-i18n-aria="ariaFiltre" aria-label="Filtrar les bicis">
+          <button type="button" data-grup="tot" aria-pressed="true" data-i18n="fTot">Totes</button>
+          <button type="button" data-grup="nova" aria-pressed="false" data-i18n="fNoves">Noves</button>
+          <button type="button" data-grup="usada" aria-pressed="false" data-i18n="fUsades">Segona mà</button>
+        </div>
+      </div>
+      <div class="graella" id="graella"></div>
+    </div></section>
+
+    <section class="taller" aria-labelledby="t-preus"><div class="c">
+      <h2 class="titol centre" id="t-preus" data-i18n="tPreusB">Paga el taller i porta la bici</h2>
+      <div class="preus" id="serveis"></div>
+    </div></section>
+
+    <section class="files com"><div class="c">
+      <div class="fila"><h2 data-i18n="c1">1. Tria i paga</h2><p data-i18n="c1t">Afegeix a la cistella les bicis i els serveis que vulguis. Pagues amb targeta o Bizum.</p></div>
+      <div class="fila"><h2 data-i18n="c2">2. Digues quan vens</h2><p data-i18n="c2t">Tries el dia i l'hora. Si has comprat una bici, la tindrem muntada i a punt.</p></div>
+      <div class="fila"><h2 data-i18n="c3">3. Prova-la a la botiga</h2><p data-i18n="c3t">T'ajustem el seient i en fas una volta. Si no et va bé, et tornem els diners.</p></div>
+    </div></section>
+
+    <section class="dividit" id="taller">
+      <img src="../bicis/fotos/taller.webp" srcset="../bicis/fotos/taller-700.webp 700w, ../bicis/fotos/taller.webp 1000w" sizes="(max-width: 700px) 100vw, 50vw"
+           alt="Bicicleta de carretera platejada amb seient de cuir davant d'una paret blanca" data-i18n-alt="altTaller"
+           width="1000" height="667" loading="lazy">
+      <div class="panell">
+        <p class="up" data-i18n="panellCap">El taller del barri, des de 2014</p>
+        <div>
+          <p class="panell-text" data-i18n="panellText">Venem bicis de ciutat noves i de segona mà revisades, i les arreglem al nostre taller del carrer de Pujades. Si la portes al matí, normalment la tens a punt a la tarda.</p>
+          <dl class="dades">
+            <div><dt data-i18n="d1">Reparació</dt><dd data-i18n="d1t">En 24 hores</dd></div>
+            <div><dt data-i18n="d2">Revisió</dt><dd data-i18n="d2t">Des de 39 €</dd></div>
+            <div><dt data-i18n="d3">Segona mà</dt><dd data-i18n="d3t">Amb 6 mesos de garantia</dd></div>
+            <div><dt data-i18n="d4">Lloguer</dt><dd data-i18n="d4t">Des de 12 € al dia</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro"><div class="c">
+      <p data-i18n="intro">Som l'Arnau i la Júlia. Fa deu anys que arreglem bicis al Poblenou i ens agrada que la gent vagi en bici: per això els preus són clars i et diem sempre què cal arreglar i què no.</p>
+    </div></section>
+
+    <section class="files" data-i18n-aria="ariaAvantatges" aria-label="Per què Radi"><div class="c">
+      <div class="fila"><h2 data-i18n="f1">Pressupost abans de tocar res</h2><p data-i18n="f1t">Mirem la bici amb tu i et diem el preu. Si no et convenç, no et cobrem res.</p></div>
+      <div class="fila"><h2 data-i18n="f2">Bicis de segona mà revisades</h2><p data-i18n="f2t">Cada bici passa per 30 punts de revisió al taller abans de sortir a la venda.</p></div>
+      <div class="fila"><h2 data-i18n="f3">Lloguer per dies o setmanes</h2><p data-i18n="f3t">Per si tens visita a casa o la teva bici és al taller.</p></div>
+    </div></section>
+
+    <div class="foto-gran">
+      <img src="../bicis/fotos/carretera.webp" srcset="../bicis/fotos/carretera-900.webp 900w, ../bicis/fotos/carretera.webp 1600w" sizes="100vw"
+           alt="Bicicleta de ciutat recolzada en una paret de maó pintada de blanc, en blanc i negre" data-i18n-alt="altGran"
+           width="1600" height="1067" loading="lazy">
+    </div>
+
+    <section class="opinions centre" id="opinions"><div class="c">
+      <p class="nota">4,8</p>
+      <p class="nota-sub up"><a href="#" data-demo="google" data-i18n="opinionsGoogle">212 opinions a Google</a></p>
+      <div class="ressenyes">
+        <figure><blockquote data-i18n="r1">«Em van arreglar la bici en un matí i em van explicar què havien fet. Preu just.»</blockquote><figcaption class="up">Laura M.</figcaption></figure>
+        <figure><blockquote data-i18n="r2">«Vaig comprar una bici de segona mà i va com nova. L'Arnau et dona molts bons consells.»</blockquote><figcaption class="up">Oriol P.</figcaption></figure>
+        <figure><blockquote data-i18n="r3">«Vam llogar quatre bicis per a una visita de la família. Tot molt fàcil.»</blockquote><figcaption class="up">Sophie D.</figcaption></figure>
+      </div>
+    </div></section>
+
+    <section class="reserva fosc" id="reserva"><div class="c">
+      <div>
+        <h2 class="titol" data-i18n="tReserva">Reserva el taller</h2>
+        <p class="reserva-text" data-i18n="reservaText">Tria el dia i explica'ns què li passa a la bici. Et confirmem per WhatsApp i et diem el preu abans de tocar res.</p>
+      </div>
+      <form class="formulari" id="formulari" novalidate>
+        <div class="parella">
+          <label class="camp"><span data-i18n="cServei">Servei</span>
+            <select id="servei">
+              <option value="p2" data-i18n="oRevisio">Revisió completa · 39 €</option>
+              <option value="p1" data-i18n="oPunxada">Punxada · 12 €</option>
+              <option value="p3" data-i18n="oElectrica">Posada a punt elèctrica · 59 €</option>
+              <option value="altre" data-i18n="oAltre">Una altra cosa</option>
+            </select>
+          </label>
+          <label class="camp"><span data-i18n="cDia">Dia</span><input type="date" id="dia"></label>
+        </div>
+        <div class="parella">
+          <label class="camp"><span data-i18n="cNom">Nom</span><input type="text" id="nom" autocomplete="given-name"></label>
+          <label class="camp"><span data-i18n="cTelefon">Telèfon (opcional)</span><input type="tel" id="telefon" autocomplete="tel" inputmode="tel"></label>
+        </div>
+        <label class="camp"><span data-i18n="cQue">Què li passa a la bici?</span><textarea id="que" rows="3"></textarea></label>
+        <p class="error" id="error" aria-live="polite"></p>
+        <button type="submit" class="btn btn-pressec btn-ample" data-i18n="enviar">Enviar per WhatsApp</button>
+      </form>
+    </div></section>
+
+    <section id="visita"><div class="c visita">
+      <div>
+        <h2 class="titol" data-i18n="tVisita">Vine a veure'ns</h2>
+        <ul class="horari up" id="horari">
+          <li data-dies="1,2,3,4,5"><span data-i18n="h1d">Dilluns a divendres</span><span>10:00–14:00 · 16:00–20:00</span></li>
+          <li data-dies="6"><span data-i18n="h2d">Dissabte</span><span>10:00–14:00</span></li>
+          <li data-dies="0"><span data-i18n="h3d">Diumenge</span><span data-i18n="tancat">Tancat</span></li>
+        </ul>
+        <p class="adreca">Carrer de Pujades, 112 · 08005 Barcelona<br><a href="#" data-demo="trucada">93 486 21 07</a></p>
+      </div>
+      <div class="mapa" id="mapa">
+        <button type="button" class="btn btn-fosc" id="veure-mapa" data-i18n="veureMapa">Veure el mapa</button>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="peu up">
+    <div class="c">
+      <span>Radi · <span data-i18n="peuBicis">Bicis i taller</span></span>
+      <span>Carrer de Pujades, 112 · Barcelona</span>
+      <span><a href="#" data-demo="instagram">Instagram</a> · <a href="#" data-demo="trucada">93 486 21 07</a></span>
+    </div>
+    <div class="c legal">
+      <span data-i18n="peuMostraB">Negoci inventat: és una web de mostra (exemple de la botiga en línia).</span>
+      <span><a href="../" id="enllac-portafoli" data-i18n="peuPortafoli">Feta per Genís · Veure el portafoli</a> · <a href="../avis-legal/" id="enllac-legal" data-i18n="peuLegal">Avís legal</a></span>
+    </div>
+  </footer>
+
+  <nav class="barra barra-botiga up" data-i18n-aria="ariaBarra" aria-label="Accions ràpides">
+    <a href="#visita" data-i18n="barraArribar">Arribar</a>
+    <button type="button" class="wa" data-obre="pas-cistella"><span data-i18n="cistella">Cistella</span> <b class="compte">0</b> <span class="barra-total"></span></button>
+  </nav>
+
+  <!-- ===== CISTELLA I PAGAMENT (simulat): un calaix amb 5 passos ===== -->
+  <dialog id="calaix" aria-labelledby="t-cistella">
+    <button type="button" class="tancar" id="tancar" data-i18n-aria="tancarB" aria-label="Tancar">×</button>
+
+    <div id="pas-cistella" class="pas">
+      <h2 id="t-cistella" tabindex="-1" data-i18n="tCistella">La teva cistella</h2>
+      <p id="buida" data-i18n="buida">Encara no hi ha res. Tria una bici o un servei del taller.</p>
+      <ul id="linies"></ul>
+      <div id="cistella-peu">
+        <h3 class="up" data-i18n="quan">Quan vens a la botiga?</h3>
+        <div class="opcions" id="dies" role="group" data-i18n-aria="ariaDia" aria-label="Dia"></div>
+        <div class="opcions dues" id="hores" role="group" data-i18n-aria="ariaHora" aria-label="Hora"></div>
+        <p class="total"><span data-i18n="total">Total</span><b id="total"></b></p>
+        <button type="button" class="btn btn-negre btn-ample" id="anar-dades" data-i18n="continuar">Continuar</button>
+      </div>
+      <button type="button" class="btn btn-fosc btn-ample" data-obre="pas-historial" data-historial hidden><span data-i18n="meves">Les meves compres</span> <b id="quantes"></b></button>
+    </div>
+
+    <form id="pas-dades" class="pas" novalidate hidden>
+      <button type="button" class="enrere up" data-obre="pas-cistella" data-i18n="enrere">← Tornar a la cistella</button>
+      <h2 tabindex="-1" data-i18n="aNom">A nom de qui?</h2>
+      <label class="up" for="b-nom" data-i18n="nomB">Nom</label>
+      <input id="b-nom" autocomplete="given-name" aria-describedby="err-nom">
+      <p class="err" id="err-nom"></p>
+      <label class="up" for="b-telefon" data-i18n="telefonB">Telèfon</label>
+      <input id="b-telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-tel">
+      <p class="err" id="err-tel"></p>
+      <button class="btn btn-negre btn-ample" data-i18n="aPagament">Continuar al pagament</button>
+    </form>
+
+    <div id="pas-pagar" class="pas" hidden>
+      <button type="button" class="enrere up" data-obre="pas-dades" data-i18n="enrere2">← Tornar enrere</button>
+      <h2 tabindex="-1"><small class="up" data-i18n="aPagar">Total a pagar</small><span id="import"></span></h2>
+      <p class="prova" data-i18n="simulat">Pagament de prova. No es cobra res i no cal cap targeta. En una botiga de veritat, aquesta pantalla seria la de Stripe.</p>
+      <button type="button" class="btn btn-bizum btn-ample" data-pagar="bizum" data-i18n="bizum">Paga amb Bizum</button>
+      <p class="o" data-i18n="oTargeta">o amb targeta</p>
+      <dl class="targeta">
+        <div><dt data-i18n="numTargeta">Targeta de prova</dt><dd>4242 4242 4242 4242</dd></div>
+        <div><dt data-i18n="caducitat">Caducitat</dt><dd>08 / 29</dd></div>
+        <div><dt>CVC</dt><dd>123</dd></div>
+      </dl>
+      <button type="button" class="btn btn-negre btn-ample" data-pagar="targeta" id="pagar-targeta"></button>
+    </div>
+
+    <div id="pas-fet" class="pas" hidden>
+      <svg class="roda" viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M25 41l10 10 20-22"/></svg>
+      <h2 tabindex="-1" data-i18n="pagat">Pagat. Fins aviat!</h2>
+      <p id="fet-text"></p>
+      <div id="fet-tiquet" class="tiquet"></div>
+      <button type="button" class="btn btn-negre btn-ample" id="seguir" data-i18n="seguir">Seguir mirant</button>
+      <button type="button" class="btn btn-fosc btn-ample" data-obre="pas-historial" data-i18n="meves">Les meves compres</button>
+    </div>
+
+    <div id="pas-historial" class="pas" hidden>
+      <button type="button" class="enrere up" data-obre="pas-cistella" data-i18n="enrere">← Tornar a la cistella</button>
+      <h2 tabindex="-1" data-i18n="meves">Les meves compres</h2>
+      <p class="petit" data-i18n="onEsGuarda">Compres de prova. Només es guarden en aquest navegador, sense el teu nom ni el telèfon.</p>
+      <div id="historial"></div>
+      <button type="button" class="enrere up" id="esborrar" data-i18n="esborrar">Esborrar l'historial</button>
+    </div>
+  </dialog>
+  <p class="nomes-veu" id="veu" role="status"></p>
+
+  <div class="avis" id="avis" role="status"></div>
+
+  <!-- Textos i funcions de la Completa + els de la botiga -->
+  <script src="../bicis/textos.js?v=1"></script>
+  <script src="textos-botiga.js?v=1"></script>
+  <script src="cataleg.js?v=1"></script>
+  <script src="../bicis/script.js?v=2"></script>
+  <script src="botiga.js?v=1"></script>
+</body>
+</html>

@@ -44,6 +44,7 @@ function posarIdioma(nou) {
   if (mapa) mapa.title = f().mapaTitol;
   document.getElementById("error").textContent = "";
   actualitzarEstat();
+  document.dispatchEvent(new Event("idioma"));   // la botiga (/bicis-botiga/) repinta els seus textos
 }
 
 document.querySelectorAll("[data-idioma]").forEach((boto) => {

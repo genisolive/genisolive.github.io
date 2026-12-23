@@ -473,7 +473,7 @@ function cambiarIdioma(idioma) {
 
   // Las 5 demos (el enlace y el móvil de dentro) se abren en el idioma elegido.
   // Antes se quedaban en catalán si la página se traducía sola.
-  // Els exemples de la Web Completa (bicis) i de la botiga (rostisseria) també s'obren en l'idioma triat.
+  // Els exemples de la Web Completa (bicis) i de la botiga (bicis-botiga) també s'obren en l'idioma triat.
   // El de la Bàsica és només en català, com el pla (1 idioma).
   document.querySelectorAll('.precio-ejemplo:not([href^="/bicis-basica/"])').forEach((enlace) => {
     enlace.href = `${enlace.getAttribute("href").split("?")[0]}?lang=${idioma}`;
