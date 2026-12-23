@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1c1613">
+  <!-- Negoci fictici (web de mostra): que Google no el mostri com si fos real -->
+  <meta name="robots" content="noindex">
+  <title>Ca la Flama · Pollastre a l'ast per emportar</title>
+  <meta name="description" content="Web de mostra d'una rostisseria: tria els plats, digues a quina hora véns i paga des del mòbil.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ca la Flama · Pollastre a l'ast per emportar">
+  <meta property="og:description" content="Tria, paga des del mòbil i passa a buscar-ho. Web de mostra.">
+  <meta property="og:image" content="https://genisolive.github.io/rostisseria/fotos/compartir.jpg">
+  <meta property="og:url" content="https://genisolive.github.io/rostisseria/">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Fotos: Unsplash (llicència lliure). Lletres: Gabarito i Instrument Sans, guardades a lletres/ -->
+  <link rel="preload" as="font" type="font/woff2" href="lletres/gabarito-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="lletres/instrument-sans-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <a class="saltar" href="#carta" data-i18n="saltar">Salta a la carta</a>
+
+  <!-- ===== PORTADA ===== -->
+  <header class="portada" id="inici">
+    <picture>
+      <source media="(max-width: 700px)" srcset="fotos/portada-900.webp">
+      <img class="portada-foto" src="fotos/portada.webp" width="1800" height="1150" fetchpriority="high" alt="Pollastre rostit sencer en una paella de ferro, amb fulles de julivert" data-i18n-alt="altPortada">
+    </picture>
+    <div class="barra c">
+      <a class="logo" href="#inici">Ca la Flama</a>
+      <nav class="menu" aria-label="Seccions" data-i18n-aria="ariaMenu">
+        <a href="#carta" data-i18n="menuCarta">La carta</a>
+        <a href="#com" data-i18n="menuCom">Com funciona</a>
+        <a href="#on" data-i18n="menuOn">On som</a>
+      </nav>
+      <div class="barra-dreta">
+        <div class="idiomes" role="group" aria-label="Idioma" data-i18n-aria="ariaIdioma">
+          <button type="button" data-idioma="ca" lang="ca">CA</button>
+          <button type="button" data-idioma="es" lang="es">ES</button>
+          <button type="button" data-idioma="en" lang="en">EN</button>
+        </div>
+        <a class="boto-comanda" href="#comanda"><span data-i18n="comanda">Comanda</span> <b class="compte">0</b></a>
+      </div>
+    </div>
+    <div class="portada-text c">
+      <h1 data-i18n="h1">Pollastre a l'ast, a punt quan arribes</h1>
+      <p data-i18n="entradeta">Tria, paga des del mòbil i passa a buscar-ho a l'hora que et vagi bé. Sense cues.</p>
+      <div class="tria-hora">
+        <label><span data-i18n="recollida">Recollida</span><select id="dia-portada"></select></label>
+        <label><span data-i18n="hora">Hora</span><select id="hora-portada"></select></label>
+        <a class="boto" href="#carta" data-i18n="ferComanda">Fer la comanda</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== CARTA + COMANDA (els productes són a carta.js) ===== -->
+    <div class="botiga c">
+      <section id="carta" aria-labelledby="t-carta">
+        <div class="carta-cap">
+          <h2 id="t-carta" data-i18n="tCarta">Què et ve de gust?</h2>
+          <div class="filtre" role="group" aria-label="Filtrar la carta" data-i18n-aria="ariaFiltre">
+            <button type="button" data-grup="tot" aria-pressed="true" data-i18n="tabTot">Tot</button>
+            <button type="button" data-grup="ast" aria-pressed="false" data-i18n="tabAst">A l'ast</button>
+            <button type="button" data-grup="plats" aria-pressed="false" data-i18n="tabPlats">Plats cuinats</button>
+            <button type="button" data-grup="acompanyar" aria-pressed="false" data-i18n="tabAcomp">Per acompanyar</button>
+          </div>
+        </div>
+        <div class="graella" id="graella"></div>
+      </section>
+
+      <aside id="comanda" aria-labelledby="t-comanda" tabindex="-1">
+        <h2 id="t-comanda" data-i18n="tComanda">La teva comanda</h2>
+        <p id="buida" data-i18n="buida">Encara no has triat res. Prem + en un plat per afegir-lo.</p>
+        <ul id="linies"></ul>
+        <div id="comanda-peu" hidden>
+          <h3 data-i18n="quan">Quan la vens a buscar?</h3>
+          <div class="opcions" id="dies" role="group" aria-label="Dia"></div>
+          <div class="opcions" id="hores" role="group" aria-label="Hora"></div>
+          <p class="total"><span data-i18n="total">Total</span><b id="total"></b></p>
+          <button type="button" class="boto ample" id="obrir-pagament" data-i18n="pagar">Pagar la comanda</button>
+          <p class="petit" data-i18n="segur">Targeta o Bizum. Pagament simulat.</p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ===== MENÚ DE DIUMENGE ===== -->
+    <section class="menu-dg">
+      <div class="c">
+        <h2 data-i18n="menuTitol">Dinar de diumenge, resolt</h2>
+        <p><span data-i18n="menuText">Pollastre, patates i amanida per a quatre</span><b id="preu-menu"></b></p>
+        <button type="button" class="boto fosc" id="afegir-menu" data-i18n="menuBoto">Afegir el menú</button>
+      </div>
+    </section>
+
+    <!-- ===== COM FUNCIONA ===== -->
+    <section class="com c" id="com">
+      <h2 data-i18n="tCom">Ni cues ni trucades</h2>
+      <ol>
+        <li><h3 data-i18n="c1">Tria</h3><p data-i18n="c1t">Afegeix tot el que vulguis a la comanda i mira el total abans de pagar.</p></li>
+        <li><h3 data-i18n="c2">Digues l'hora</h3><p data-i18n="c2t">Escull el dia i l'hora. Si una hora és plena, no es pot triar.</p></li>
+        <li><h3 data-i18n="c3">Recull-ho</h3><p data-i18n="c3t">Digues el teu número al taulell i emporta-t'ho calent.</p></li>
+      </ol>
+    </section>
+
+    <!-- ===== ON SOM ===== -->
+    <section class="on" id="on">
+      <div class="c">
+        <div><h2 data-i18n="tOn">Vine a buscar-ho</h2><p><span data-i18n="adreca">Carrer inventat, 12</span><br><span data-i18n="horari">De divendres a diumenge, de 12:30 a 15:30</span></p></div>
+        <div><h2 data-i18n="tCanvi">T'ha sortit un imprevist?</h2><p data-i18n="canvi">Pots anul·lar la comanda fins a dues hores abans i et tornem els diners.</p></div>
+      </div>
+    </section>
+    <!-- Botó fix de baix, només al mòbil i quan hi ha alguna cosa a la comanda -->
+    <a class="boto barra-mobil" id="barra-mobil" href="#comanda" hidden><span data-i18n="veure">Veure la comanda</span><b id="total-mobil"></b></a>
+  </main>
+
+  <footer class="peu">
+    <div class="c">
+      <span data-i18n="peuMostra">Negoci inventat: és una web de mostra.</span>
+      <span><a href="../" id="enllac-portafoli" data-i18n="peuPortafoli">Feta per Genís · Veure el portafoli</a> · <a href="../avis-legal/" id="enllac-legal" data-i18n="peuLegal">Avís legal</a></span>
+    </div>
+  </footer>
+
+  <p class="nomes-veu" id="veu" role="status"></p>
+
+  <!-- ===== PAGAMENT (simulat): 1. nom  2. pagar  3. fet ===== -->
+  <dialog id="pagament" aria-labelledby="t-pagament">
+    <button type="button" class="tancar" id="tancar" aria-label="Tancar" data-i18n-aria="tancar">×</button>
+
+    <form id="pas-nom" novalidate>
+      <h2 id="t-pagament" tabindex="-1" data-i18n="aNom">A nom de qui?</h2>
+      <label for="nom" data-i18n="nom">Nom</label>
+      <input id="nom" autocomplete="given-name" aria-describedby="err-nom">
+      <p class="error" id="err-nom"></p>
+      <label for="telefon" data-i18n="telefon">Telèfon</label>
+      <input id="telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-tel ajuda-tel">
+      <p class="error" id="err-tel"></p>
+      <p class="petit" id="ajuda-tel" data-i18n="telAjuda">Només per si hi ha algun problema amb la comanda.</p>
+      <button class="boto ample" data-i18n="continuar">Continuar al pagament</button>
+    </form>
+
+    <div id="pas-pagar" hidden>
+      <button type="button" class="enrere" id="enrere"><span aria-hidden="true">←</span> <span data-i18n="enrere">Tornar a la comanda</span></button>
+      <h2 class="import" tabindex="-1"><small data-i18n="aPagar">Total a pagar</small><span id="import"></span></h2>
+      <p class="prova" data-i18n="simulat">Pagament de prova. No es cobra res i no cal cap targeta. En una botiga de veritat, aquesta pantalla seria la de Stripe.</p>
+      <button type="button" class="bizum" data-pagar data-i18n="bizum">Paga amb Bizum</button>
+      <p class="o" data-i18n="oTargeta">o amb targeta</p>
+      <dl class="targeta">
+        <div><dt data-i18n="numTargeta">Targeta de prova</dt><dd>4242 4242 4242 4242</dd></div>
+        <div><dt data-i18n="caducitat">Caducitat</dt><dd>08 / 29</dd></div>
+        <div><dt>CVC</dt><dd>123</dd></div>
+      </dl>
+      <button type="button" class="pagar" data-pagar id="pagar-targeta"></button>
+    </div>
+
+    <div id="pas-fet" hidden>
+      <h2 tabindex="-1"><small><span data-i18n="pagat">Pagat. T'esperem</span> <span id="fet-dia"></span></small><span id="fet-hora"></span></h2>
+      <p><span data-i18n="numero">Comanda número</span> <b id="fet-numero"></b><span id="fet-nom"></span></p>
+      <img src="fotos/portada-900.webp" alt="" width="860" height="940" loading="lazy">
+      <button type="button" class="boto ample" id="nova" data-i18n="nova">Fer una altra comanda</button>
+    </div>
+  </dialog>
+
+  <script src="carta.js?v=1"></script>
+  <script src="textos.js?v=1"></script>
+  <script src="script.js?v=1"></script>
+</body>
+</html>

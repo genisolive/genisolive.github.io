@@ -9,6 +9,7 @@ Web publicada en **https://genisolive.github.io**
 | `/peluqueria` | 3. Peluquería «Arrel» (Granollers, estilo granate) | ✅ |
 | `/restaurante` | 4. Restaurante «Fonda Ermengol» (estética Boutique, una dirección por idioma: `/restaurante/es/`, `/restaurante/en/`) | ✅ |
 | `/hamburgueseria` | 5. Hamburguesería «La Mossegada» (Llefià, estilo bar de toda la vida) | ✅ |
+| `/rostisseria` | Botiga de mostra «Ca la Flama»: carrito, hora de recollida i pagament simulat (productes, preus i horari a `carta.js`) | ✅ |
 | `/tienda` | 6. Tienda local | ⏳ |
 
 Hecho con HTML y CSS, sin frameworks, y alojado gratis en GitHub Pages.
