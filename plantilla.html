@@ -11,6 +11,8 @@
   <meta name="theme-color" content="#98a29e">
   <!-- Prueba para Google Search Console de que la web es de Genís (no es secreta) -->
   <meta name="google-site-verification" content="FbtsOtwoCuVvWGDYqyPLXzWi3mdy3aNZqjP9JnxZ2cI">
+  <!-- Al llegar desde otra página, esta aparece suave (la animación está en el CSS; esto la activa desde el primer momento) -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>{{titulo}}</title>
   <meta name="description" content="{{descripcion}}">
   <!-- La lletra (Geist) és dins la web, a assets/fonts (ver style.css). La precarreguem. -->
@@ -68,7 +70,7 @@
     "priceRange": "150–700 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=36">
+  <link rel="stylesheet" href="/style.css?v=37">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -485,7 +487,7 @@
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=2"></script>
   <script src="/pastillas.js?v=13"></script>
-  <script src="/desplegables.js?v=13"></script>
+  <script src="/desplegables.js?v=14"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
   <script src="/contacto.js?v=9"></script>

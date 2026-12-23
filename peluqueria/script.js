@@ -343,7 +343,7 @@ if ("IntersectionObserver" in window) {
 }
 
 // ===== 11. PREGUNTES: s'obren i es tanquen lliscant (no de cop) =====
-document.querySelectorAll(".preguntes details").forEach((pregunta) => {
+document.querySelectorAll(".preguntes details, .privacitat").forEach((pregunta) => {
   const titol = pregunta.querySelector("summary");
   const resposta = pregunta.querySelector("p");
   let animacio = null;

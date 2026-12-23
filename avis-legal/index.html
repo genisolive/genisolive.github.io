@@ -33,6 +33,13 @@
     /* Amb JavaScript, només es veu l'idioma triat. Sense, es veuen tots tres. */
     .js [data-lang]:not(.actiu) { display: none; }
     .tria-galetes { font: inherit; font-weight: 600; cursor: pointer; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(20,32,25,0.25); background: #fff; color: inherit; }
+    /* ===== Passar d'una pàgina a l'altra: la nova apareix suaument sobre l'anterior ===== */
+    @media (prefers-reduced-motion: no-preference) {
+      @view-transition { navigation: auto; }
+      ::view-transition-old(root) { animation: none; }
+      ::view-transition-new(root) { animation: pagina-entra 420ms cubic-bezier(0.22, 1, 0.36, 1) both; mix-blend-mode: normal; }
+    }
+    @keyframes pagina-entra { from { opacity: 0; transform: translateY(24px); } }
   </style>
   <script>document.documentElement.classList.add("js");</script>
 </head>

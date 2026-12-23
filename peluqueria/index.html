@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#230605">
   <!-- Negoci fictici (demo del portafoli): que Google no el mostri com si fos real -->
   <meta name="robots" content="noindex">
+  <!-- Des d'una altra pàgina, aquesta apareix suaument (l'animació és al CSS; això ho activa des del primer moment) -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>Arrel · Perruqueria i barberia a Granollers</title>
   <meta name="description" content="Perruqueria, barberia i maquillatge al centre de Granollers des de 2017. Color, talls, pentinats de núvia i cita per WhatsApp.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -24,7 +26,7 @@
   <link rel="preload" as="font" href="lletres/bebas-neue-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="lletres/roboto-mono-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="fotos/portada.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada.webp 1800w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <!-- Si la web s'obre dins del mòbil dibuixat del portafoli (iframe), ho marquem -->
   <script>if (window.self !== window.top) document.documentElement.classList.add("dins-marc");</script>
 
@@ -311,6 +313,6 @@
   </nav>
 
   <script src="textos.js?v=1"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

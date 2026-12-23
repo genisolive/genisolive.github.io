@@ -50,9 +50,17 @@ section[id] { scroll-margin-top: 62px; }
 
 /* ---------- Calaix de la cistella ---------- */
 #calaix { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(460px, 100%); height: 100dvh; max-width: none; max-height: none; border: 0; background: var(--blanc); color: var(--tinta); overflow-y: auto; overscroll-behavior: contain; }
-#calaix[open] { animation: entrar 260ms cubic-bezier(.2, .8, .2, 1); }
-#calaix::backdrop { background: #000000a6; }
-@keyframes entrar { from { transform: translateX(60px); opacity: 0; } }
+/* S'obre i es tanca lliscant des de la dreta; el fons s'enfosqueix a poc a poc */
+#calaix[open] { animation: entrar 420ms cubic-bezier(.22, 1, .36, 1); }
+#calaix.tancant { animation: sortir 240ms ease-in forwards; }
+#calaix::backdrop { background: #000000a6; animation: fons 420ms ease-out; }
+#calaix.tancant::backdrop { animation: fons-fora 240ms ease-in forwards; }
+.pas:not([hidden]) { animation: pas-entra 380ms ease-out; }
+@keyframes entrar { from { transform: translateX(100%); } }
+@keyframes sortir { to { transform: translateX(100%); } }
+@keyframes fons { from { opacity: 0; } }
+@keyframes fons-fora { to { opacity: 0; } }
+@keyframes pas-entra { from { opacity: 0; transform: translateY(10px); } }
 .pas { padding: 28px 28px calc(28px + env(safe-area-inset-bottom)); }
 .pas > .btn-ample + .btn-ample { margin-top: 10px; }
 .pas h2 { font-size: 32px; font-weight: 400; letter-spacing: -0.8px; line-height: 1.12; padding-right: 48px; outline: 0; }
@@ -139,4 +147,4 @@ section[id] { scroll-margin-top: 62px; }
   .barra-total:not(:empty) { padding-left: 9px; border-left: 1px solid var(--tinta); }
   .pas { padding-inline: 20px; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, #calaix::backdrop { animation: none !important; transition: none !important; } }

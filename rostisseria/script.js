@@ -331,9 +331,10 @@ $("historial").addEventListener("click", (e) => {
   historial[b.dataset.repetir].linies.forEach(([id, q]) => comanda.set(id, Math.min(20, (comanda.get(id) || 0) + q)));
   comptador++;
   pintarComanda();
-  finestra.close();
-  $("comanda").scrollIntoView();
-  $("comanda").focus({ preventScroll: true });
+  tancarFinestra(() => {
+    $("comanda").scrollIntoView();
+    $("comanda").focus({ preventScroll: true });
+  });
 });
 // Esborrar demana un segon clic, perquè no es pugui fer sense voler
 let segur = false;
@@ -351,6 +352,19 @@ $("esborrar").addEventListener("click", () => {
 // servidor, que calcularia el total i obriria la pàgina de Stripe. El nom i el telèfon d'aquesta
 // mostra no s'envien ni es guarden enlloc.
 const finestra = $("pagament");
+// Tanca la finestra suaument: primer es fa l'animació (classe «tancant» al CSS) i després es tanca
+function tancarFinestra(despres) {
+  if (!finestra.open || finestra.classList.contains("tancant")) return;
+  const acabar = () => {
+    finestra.classList.remove("tancant");
+    finestra.close();
+    if (despres) despres();
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return acabar();
+  finestra.classList.add("tancant");
+  setTimeout(acabar, 240);
+}
+finestra.addEventListener("cancel", (e) => { e.preventDefault(); tancarFinestra(); }); // tecla Escape
 const PASSOS = ["pas-nom", "pas-pagar", "pas-fet", "pas-historial"];
 function pas(id) {
   PASSOS.forEach((p) => { $(p).hidden = p !== id; });
@@ -372,9 +386,9 @@ $("obrir-pagament").addEventListener("click", () => {
   finestra.showModal();
   pas("pas-nom");
 });
-$("tancar").addEventListener("click", () => finestra.close());
-$("enrere").addEventListener("click", () => finestra.close());
-finestra.addEventListener("click", (e) => { if (e.target === finestra) finestra.close(); });
+$("tancar").addEventListener("click", () => tancarFinestra());
+$("enrere").addEventListener("click", () => tancarFinestra());
+finestra.addEventListener("click", (e) => { if (e.target === finestra) tancarFinestra(); });
 
 $("pas-nom").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -394,7 +408,7 @@ document.querySelectorAll("[data-pagar]").forEach((b) => b.addEventListener("cli
   botons.forEach((x) => { x.disabled = true; });
   setTimeout(() => {
     botons.forEach((x) => { x.disabled = false; });
-    if (!finestra.open || $("pas-pagar").hidden) return; // ha tancat mentre «pagava»
+    if (!finestra.open || finestra.classList.contains("tancant") || $("pas-pagar").hidden) return; // ha tancat mentre «pagava»
     $("fet-dia").textContent = f().aLes(quinDia(dies[dia]), "").trim();
     $("fet-hora").textContent = hora;
     const [hh, mm] = hora.split(":").map(Number);
@@ -415,7 +429,7 @@ document.querySelectorAll("[data-pagar]").forEach((b) => b.addEventListener("cli
     pintarComanda();
   }, 900);
 }));
-$("nova").addEventListener("click", () => { finestra.close(); $("pas-nom").reset(); $("carta").scrollIntoView(); });
+$("nova").addEventListener("click", () => tancarFinestra(() => { $("pas-nom").reset(); $("carta").scrollIntoView(); }));
 
 // Al mòbil, el botó de baix s'amaga quan la comanda ja es veu
 new IntersectionObserver(([e]) => $("barra-mobil").classList.toggle("fora", e.isIntersecting), { threshold: 0, rootMargin: "0px 0px -25% 0px" }).observe($("comanda"));

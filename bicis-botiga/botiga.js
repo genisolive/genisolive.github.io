@@ -181,6 +181,19 @@ $("cistella-peu").addEventListener("click", (e) => {
 // En una botiga de veritat, la cistella (ids i quantitats, mai els preus) s'enviaria a un servidor,
 // que calcularia el total i obriria Stripe. Aquí el nom i el telèfon no s'envien ni es guarden enlloc.
 const calaix = $("calaix");
+// Tanca el calaix suaument: primer es fa l'animació (classe «tancant» al CSS) i després es tanca
+function tancarCalaix(despres) {
+  if (!calaix.open || calaix.classList.contains("tancant")) return;
+  const acabar = () => {
+    calaix.classList.remove("tancant");
+    calaix.close();
+    if (despres) despres();
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return acabar();
+  calaix.classList.add("tancant");
+  setTimeout(acabar, 240);
+}
+calaix.addEventListener("cancel", (e) => { e.preventDefault(); tancarCalaix(); }); // tecla Escape
 function pas(id) {
   calaix.querySelectorAll(".pas").forEach((p) => { p.hidden = p.id !== id; });
   calmar();
@@ -195,9 +208,9 @@ document.querySelectorAll("[data-obre]").forEach((boto) => boto.addEventListener
   if (boto.dataset.obre === "pas-historial") pintarHistorial(); // potser alguna ja ha passat d'hora
   pas(boto.dataset.obre);
 }));
-$("tancar").addEventListener("click", () => calaix.close());
-$("seguir").addEventListener("click", () => calaix.close());
-calaix.addEventListener("click", (e) => { if (e.target === calaix) calaix.close(); });
+$("tancar").addEventListener("click", () => tancarCalaix());
+$("seguir").addEventListener("click", () => tancarCalaix());
+calaix.addEventListener("click", (e) => { if (e.target === calaix) tancarCalaix(); });
 
 $("anar-dades").addEventListener("click", () => {
   // Si la pàgina fa estona que és oberta, potser l'hora triada ja ha passat: la tornem a ensenyar
@@ -222,7 +235,7 @@ botonsPagar.forEach((boto) => boto.addEventListener("click", () => {
   botonsPagar.forEach((x) => { x.disabled = true; });
   setTimeout(() => {
     botonsPagar.forEach((x) => { x.disabled = false; });
-    if (!calaix.open || $("pas-pagar").hidden) return; // ha tancat mentre «pagava»
+    if (!calaix.open || calaix.classList.contains("tancant") || $("pas-pagar").hidden) return; // ha tancat mentre «pagava»
     const d = dies[dia];
     const compra = {
       numero: 1040 + historial.length + Math.floor(Math.random() * 50),

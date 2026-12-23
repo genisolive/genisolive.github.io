@@ -138,7 +138,17 @@ h1 { font-size: clamp(42px, 7vw, 100px); grid-column: 1 / -1; max-width: 11em; }
 
 /* ===== PAGAMENT ===== */
 dialog { width: min(440px, 100%); max-height: 100dvh; margin: auto; border: 0; padding: 0; border-radius: var(--rodo); color: var(--carbo); overflow-y: auto; }
-dialog::backdrop { background: #0d0a09c9; }
+dialog::backdrop { background: #0d0a09c9; animation: fons 420ms ease-out; }
+/* S'obre i es tanca suaument (la classe «tancant» la posa script.js) */
+dialog[open] { animation: finestra-entra 420ms cubic-bezier(.22, 1, .36, 1); }
+dialog.tancant { animation: finestra-surt 240ms ease-in forwards; }
+dialog.tancant::backdrop { animation: fons-fora 240ms ease-in forwards; }
+dialog > :is(form, div):not([hidden]) { animation: pas-entra 380ms ease-out; }
+@keyframes finestra-entra { from { opacity: 0; transform: translateY(56px) scale(.98); } }
+@keyframes finestra-surt { to { opacity: 0; transform: translateY(40px) scale(.98); } }
+@keyframes fons { from { opacity: 0; } }
+@keyframes fons-fora { to { opacity: 0; } }
+@keyframes pas-entra { from { opacity: 0; transform: translateY(10px); } }
 dialog > form, #pas-pagar { padding: 34px 28px 28px; }
 dialog h2 { font-size: 34px; outline: 0; }
 #pas-nom h2 { padding-right: 52px; }
@@ -252,4 +262,11 @@ dialog.fet { background: var(--carbo); color: #fff; }
   .plat-text p { font-size: 15px; }
   dialog { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--rodo) var(--rodo) 0 0; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after, dialog::backdrop { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ===== Passar d'una pàgina a l'altra: la nova apareix suaument sobre l'anterior ===== */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: pagina-entra 420ms cubic-bezier(0.22, 1, 0.36, 1) both; mix-blend-mode: normal; }
+}
+@keyframes pagina-entra { from { opacity: 0; transform: translateY(24px); } }

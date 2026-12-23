@@ -494,3 +494,14 @@ div.mapa .boto { background: var(--blanc); }
 .dins-marc { scrollbar-width: none; }
 .dins-marc::-webkit-scrollbar { display: none; }
 .dins-marc .barra-mobil { left: 18px; right: 18px; bottom: 28px; padding-bottom: 0; border: 1px solid var(--tinta); }
+
+/* ===== Passar d'una pàgina a l'altra: la nova apareix suaument sobre l'anterior ===== */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) { animation: none; }
+  ::view-transition-new(root) { animation: pagina-entra 420ms cubic-bezier(0.22, 1, 0.36, 1) both; mix-blend-mode: normal; }
+}
+@keyframes pagina-entra { from { opacity: 0; transform: translateY(24px); } }
+
+/* El mapa apareix a poc a poc quan el demanen */
+@media (prefers-reduced-motion: no-preference) { iframe.mapa { animation: mapa-entra 600ms ease-out both; } }
+@keyframes mapa-entra { from { opacity: 0; } }

@@ -27,6 +27,7 @@ document.querySelectorAll("details").forEach((desplegable) => {
 
     const abrir = cerrando || altoInicio <= altoCerrado + 1;
     cerrando = !abrir;
+    desplegable.classList.toggle("cerrando", cerrando);   // el «+» gira a la vez que se cierra
     const altoFinal = abrir ? altoAbierto : altoCerrado;
 
     // El contenido aparece y desaparece con un fundido.
@@ -55,6 +56,7 @@ document.querySelectorAll("details").forEach((desplegable) => {
       desplegable.style.willChange = "";
       animacion = null;
       cerrando = false;
+      desplegable.classList.remove("cerrando");
     };
   });
 });

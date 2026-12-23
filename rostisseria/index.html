@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#1c1613">
   <!-- Negoci fictici (web de mostra): que Google no el mostri com si fos real -->
   <meta name="robots" content="noindex">
+  <!-- Des d'una altra pàgina, aquesta apareix suaument (l'animació és al CSS; això ho activa des del primer moment) -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>Ca la Flama · Pollastre a l'ast per emportar</title>
   <meta name="description" content="Web de mostra d'una rostisseria: tria els plats, digues a quina hora véns i paga des del mòbil.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -18,7 +20,7 @@
   <!-- Fotos: Unsplash (llicència lliure). Lletres: Gabarito i Instrument Sans, guardades a lletres/ -->
   <link rel="preload" as="font" type="font/woff2" href="lletres/gabarito-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="lletres/instrument-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <!-- Dins del mòbil del portafoli, la capçalera baixa una mica perquè la càmera no la tapi -->
   <script>if (window.self !== window.top) document.documentElement.classList.add("dins-mobil");</script>
 </head>
@@ -179,6 +181,6 @@
 
   <script src="carta.js?v=3"></script>
   <script src="textos.js?v=3"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
