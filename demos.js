@@ -1,5 +1,5 @@
 // ===== Los móviles de las demos: se cargan cuando llegas a ellos =====
-// Cada móvil lleva dentro la web de verdad (un iframe). Son 4 webs enteras
+// Cada móvil lleva dentro la web de verdad (un iframe). Son 5 webs enteras
 // con fotos: si se cargaran todas al abrir la página, pesaría casi 3 MB.
 // Por eso el iframe lleva la dirección en "data-src" y aquí se la ponemos
 // solo cuando el móvil está a punto de aparecer en la pantalla.

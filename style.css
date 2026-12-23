@@ -732,7 +732,20 @@ h2 {
 .movil-restaurante { background: #f7f3ec; }
 .movil-perruqueria { background: #230605; }
 .movil-hamburgueseria { background: #1f4d3a; }
-/* Quatre demos: dues i dues (al mòbil, una sota l'altra) */
+.movil-rostisseria { background: #1c1613; }
+/* Cinc demos: dues i dues, i la cinquena ocupa tota la fila, amb el mòbil al costat
+   del text (al mòbil, una sota l'altra) */
+@media (min-width: 901px) {
+  .destacado-ample {
+    grid-column: 1 / -1;
+    grid-template-columns: auto minmax(0, 24rem);
+    justify-content: center;
+    align-items: center;
+    gap: 72px;
+    text-align: left;
+  }
+  .destacado-ample p { margin-inline: 0; }
+}
 .proximos { margin-top: 18px; color: var(--suave); font-size: 0.95rem; }
 
 /* 3D: el mòbil de les demos s'inclina.

@@ -65,7 +65,7 @@
     "priceRange": "150–300 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=32">
+  <link rel="stylesheet" href="/style.css?v=33">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -134,7 +134,7 @@
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="proyectosTitulo">Proyectos. <span class='gris'>Webs que puedes probar.</span></h2>
         <p class="entradilla" data-i18n="proyectosSub">Pruébalas en tu móvil u ordenador. Son negocios inventados, hechos para enseñarte lo que puedo hacer por el tuyo.</p>
-        <!-- En el ordenador, las cuatro demos van de dos en dos -->
+        <!-- En el ordenador, las demos van de dos en dos, y la quinta (la tienda) ocupa toda la fila -->
         <div class="proyectos-grid">
           <a href="/cafeteria/?lang=es" class="destacado">
             <!-- El móvil enseña la web real de la cafetería (iframe), reducida -->
@@ -190,6 +190,20 @@
               <span class="etiqueta-muestra" data-i18n="muestra">Proyecto de muestra</span>
               <h3>La Mossegada</h3>
               <p data-i18n="burgerTexto">Hamburguesería de barrio en Llefià, Badalona. Carta con filtro sin gluten y alérgenos, reserva por WhatsApp, para llevar y un horario que te dice si está abierto ahora.</p>
+              <span class="ver" data-i18n="verWeb">Ver demo →</span>
+            </div>
+          </a>
+          <a href="/rostisseria/?lang=es" class="destacado destacado-ample">
+            <div class="movil movil-rostisseria" aria-hidden="true">
+              <div class="pantalla">
+                <iframe data-src="/rostisseria/?lang=es" scrolling="no" tabindex="-1" title="Ca la Flama"></iframe>
+              </div>
+              <span class="marc"></span>
+            </div>
+            <div class="destacado-texto">
+              <span class="etiqueta-muestra" data-i18n="muestra">Proyecto de muestra</span>
+              <h3>Ca la Flama</h3>
+              <p data-i18n="flamaTexto">Rostisería con tienda online. Carrito, día y hora de recogida, pago de prueba e historial de pedidos, en 3 idiomas.</p>
               <span class="ver" data-i18n="verWeb">Ver demo →</span>
             </div>
           </a>
@@ -447,7 +461,7 @@
     <p><a href="/avis-legal/#es" class="enlace-legal" data-i18n="avisLegal">Aviso legal y privacidad</a></p>
   </footer>
 
-  <script src="/idioma.js?v=30"></script>
+  <script src="/idioma.js?v=31"></script>
   <script src="/demos.js?v=1"></script>
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=1"></script>
