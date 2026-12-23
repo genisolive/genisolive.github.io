@@ -13,7 +13,8 @@
 //         mouen molt a poc a poc, més espessos a la vall que a l'herba de davant.
 //  3. Si el mòbil té «reduir moviment», o no sap fer WebGL, no es fa res:
 //     es queda la foto de sempre.
-//  4. Només dibuixa mentre la portada es veu: quan baixes, s'atura (bateria).
+//  4. Només dibuixa mentre la portada es veu: quan baixes, s'atura (bateria) i, al mòbil,
+//     es tanca del tot (memòria).
 (() => {
   const portada = document.querySelector(".portada");
   if (!portada) return;
@@ -234,7 +235,15 @@
       requestAnimationFrame(dibuixar);
     }
 
-    const observador = new IntersectionObserver(([e]) => { visible = e.isIntersecting; engegar(); });
+    // Al mòbil, quan la portada ja no es veu, tanquem el 3D del tot perquè no ocupi memòria
+    // (a sota hi ha la mateixa foto). Si tornes a dalt, es torna a engegar.
+    let tancar;
+    const observador = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      engegar();
+      clearTimeout(tancar);
+      if (mobil && !visible) tancar = setTimeout(() => { aturar(); esperarPortada(); }, 1000);
+    });
     observador.observe(portada);
     document.addEventListener("visibilitychange", engegar);
 
@@ -254,12 +263,23 @@
       removeEventListener("pointermove", enMoure);
       removeEventListener("resize", enCanviarMida);
       document.removeEventListener("visibilitychange", engegar);
+      clearTimeout(tancar);
       canvas.remove();
+      gl.getExtension("WEBGL_lose_context")?.loseContext();   // allibera la targeta gràfica ara mateix
     };
-    canvas.addEventListener("webglcontextlost", () => aturar());
+    canvas.addEventListener("webglcontextlost", () => { if (canvas.isConnected) aturar(); });
 
     portada.prepend(canvas);
     engegar();
+  }
+
+  function esperarPortada() {
+    const torna = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      torna.disconnect();
+      iniciar();
+    });
+    torna.observe(portada);
   }
 
   // Comencem quan la pàgina ja ha carregat del tot i el navegador està lliure,

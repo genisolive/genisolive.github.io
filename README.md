@@ -36,3 +36,7 @@ Cada idioma tiene su propia dirección (así Google los encuentra todos):
 1. Cambia `restaurante/textos.js` (textos de los 3 idiomas, carta, menús y vinos) o `restaurante/plantilla.html` (la estructura).
 2. En la Terminal, dentro de esta carpeta: `node restaurante/generar.js`
 3. Se crean solos `restaurante/index.html`, `restaurante/es/index.html`, `restaurante/en/index.html` y el aviso legal. No los edites a mano.
+
+## Fotos de les demos (mòbil)
+
+Al mòbil, el portafoli ensenya una foto de cada demo (`assets/demos/`) en lloc de la web de verdad, perquè no es quedi sense memòria. Si canvies la portada d'una demo, torna a fer les fotos amb `node generar-fotos-demos.js` (les instruccions són a dalt del fitxer).
