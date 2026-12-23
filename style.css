@@ -54,22 +54,6 @@ main, footer { background: var(--niebla); }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; border-radius: 8px; }
 
-/* «Salta al contingut»: escondido hasta que alguien pulsa Tab */
-.saltar {
-  position: absolute;
-  top: 12px; left: 12px;
-  z-index: 100;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: #fff;
-  color: var(--texto);
-  font-weight: 600;
-  box-shadow: 0 4px 14px rgba(0,0,0,0.15);
-  transform: translateY(-160%);
-}
-.saltar:focus { transform: none; }
-/* Invisible del tot si no s'hi arriba amb el tabulador: així no es veu en estirar la pàgina cap avall al mòbil */
-.saltar:not(:focus) { opacity: 0; pointer-events: none; }
 
 /* =========================================================
    2. CABECERA (flota encima de la portada)
