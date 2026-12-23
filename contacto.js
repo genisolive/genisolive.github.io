@@ -61,6 +61,7 @@ if (formulario) {
       subject: d._subject,
       from_name: d.nom ? `${d.nom} (web)` : "Web",
       nom: d.nom, negoci: d.negoci, telefon: d.telefon, email: d.email,
+      idioma: document.documentElement.lang,   // para contestarle en su idioma
       missatge: d.missatge, privacitat: d.privacitat,
       botcheck: false,
     };
