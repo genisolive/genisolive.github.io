@@ -62,10 +62,10 @@
     "serviceType": ["Disseny web", "Diseño web", "Web design"],
     "email": "genisolive.webs@gmail.com",
     "knowsLanguage": ["ca", "es", "en"],
-    "priceRange": "150–300 €"
+    "priceRange": "150–700 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=34">
+  <link rel="stylesheet" href="/style.css?v=35">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -336,6 +336,22 @@
           </article>
           <article class="precio cristal">
             <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p4Etiqueta">To sell online</p>
+              <h3 data-i18n="p4Nombre">Online shop</h3>
+            </div>
+            <p class="precio-cifra"><small data-i18n="desDe">from</small> 700 € <span data-i18n="precioUnico">one-off payment</span></p>
+            <ul class="lista-check incluye" data-i18n="p4Lista"><li>Everything in Complete</li><li>A basket for several products</li><li>Payment by card or Bizum</li><li>Customers choose the pick-up day and time</li><li>A screen where you see orders come in</li><li>The money goes straight to your account</li></ul>
+            <a class="precio-ejemplo" href="/rostisseria/?lang=en">
+              <img src="/assets/exemple-botiga-600.webp" srcset="/assets/exemple-botiga-600.webp 600w, /assets/exemple-botiga.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
+              <span class="ejemplo-texto">
+                <span class="ejemplo-titulo" data-i18n="ejBotiga">Online shop example</span>
+                <span class="ejemplo-sub">Ca la Flama · Rostisseria</span>
+                <span class="ejemplo-url">genisolive.github.io/rostisseria</span>
+              </span>
+            </a>
+          </article>
+          <article class="precio cristal precio-ancho">
+            <div class="precio-cabeza">
               <p class="precio-etiqueta" data-i18n="p3Etiqueta">Optional</p>
               <h3 data-i18n="p3Nombre">Maintenance</h3>
             </div>
@@ -344,7 +360,6 @@
           </article>
         </div>
         <p class="nota" data-i18n="preciosNota">I give you a fixed price in writing before I start. You pay half when you approve the first version and the rest on delivery, by Bizum or bank transfer.</p>
-        <p class="nota nota-botiga" data-i18n="botigaNota"><strong>I also build online shops</strong>, from €700. <a href="/rostisseria/?lang=en">See an example →</a></p>
 
         <!-- OFERTA DE LANZAMIENTO (cristal oscuro).
              Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
@@ -362,7 +377,7 @@
 
         <details class="no-incluido">
           <summary data-i18n="noIncluidoTitulo">What's not included</summary>
-          <ul data-i18n="noIncluidoLista"><li><strong>Your own domain</strong> (yourbusiness.com): paid separately, about €10–15 a year. Without one, the website works the same on a free address.</li><li><strong>Professional photos:</strong> I use the photos you send me (phone photos are usually fine).</li><li><strong>Online shop with payments:</strong> I build it separately, from €700. I give you a fixed price before starting. The payment service (such as Stripe) takes a small fee per sale.</li></ul>
+          <ul data-i18n="noIncluidoLista"><li><strong>Your own domain</strong> (yourbusiness.com): paid separately, about €10–15 a year. Without one, the website works the same on a free address.</li><li><strong>Professional photos:</strong> I use the photos you send me (phone photos are usually fine).</li><li><strong>Payment fees:</strong> with the online shop, the payment service (such as Stripe) keeps a small part of each sale.</li></ul>
         </details>
       </div>
     </section>
@@ -462,7 +477,7 @@
     <p><a href="/avis-legal/#en" class="enlace-legal" data-i18n="avisLegal">Legal notice and privacy</a></p>
   </footer>
 
-  <script src="/idioma.js?v=32"></script>
+  <script src="/idioma.js?v=33"></script>
   <script src="/demos.js?v=1"></script>
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=1"></script>

@@ -541,6 +541,14 @@ h2 {
 .precio-cifra { margin: 10px 0 18px; font-size: 2.1rem; font-weight: 500; letter-spacing: -0.03em; }
 .precio-cifra span { display: block; font-size: 0.85rem; font-weight: 500; color: var(--suave); letter-spacing: 0; }
 
+.precio-cifra small { font-size: 1.05rem; font-weight: 500; letter-spacing: 0; }
+/* A l'ordinador, els 3 plans de web van en fila i el manteniment, a sota, a tot l'ample */
+@media (min-width: 960px) {
+  .precios { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .precio-ancho { grid-column: 1 / -1; display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: 24px 56px; }
+  .precio-ancho .precio-cifra, .precio .incluye:last-child { margin: 0; }
+}
+
 /* Lista con marcas finas */
 /* Targeta amb la captura de la web d'exemple (com la vista prèvia de WhatsApp) */
 .precio-ejemplo {
@@ -566,8 +574,6 @@ h2 {
 
 
 .nota { margin-top: 20px; color: #415047; font-size: 0.95rem; max-width: 70ch; }
-.nota-botiga { margin-top: 10px; font-size: 1.05rem; color: var(--texto); }
-.nota-botiga a { display: inline-block; padding: 6px 0; font-weight: 600; text-underline-offset: 4px; }
 
 /* Oferta: cristal oscuro, como la barra de la portada */
 .oferta {
@@ -960,7 +966,7 @@ details[open] summary::after { transform: rotate(45deg); }
   /* Que al abrir la web no asome el título de la sección siguiente */
   #proyectos { padding-top: 72px; }
 
-  /* Precios: los 3 planes compactos; la lista de cada uno, siempre a la vista */
+  /* Precios: los planes compactos; la lista de cada uno, siempre a la vista */
   .precios { margin-top: 28px; gap: 10px; }
   .precio {
     display: grid;
