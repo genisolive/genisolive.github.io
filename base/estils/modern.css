@@ -1,0 +1,53 @@
+/* MODERN: lletra gran i neta, foto de banda a banda, línies fines. Tot alineat a l'esquerra. */
+:root { --lletra: "Instrument Sans"; --titols: "Instrument Sans"; }
+h1 { font-size: clamp(42px, 8.4vw, 124px); font-weight: 600; line-height: .98; letter-spacing: -.045em; }
+h2 { font-size: clamp(32px, 4.6vw, 60px); font-weight: 600; line-height: 1.04; letter-spacing: -.035em; }
+h3 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.marca { font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.menu { font-size: 16px; }
+.portada-text { padding: 28px 20px 32px; }
+.estat { font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.entrada { margin-top: 20px; font-size: 19px; line-height: 1.5; max-width: 44ch; }
+.portada-foto img { height: 62vw; min-height: 300px; max-height: 760px; }
+.destacats { background: var(--principal); color: var(--sobre-principal); display: grid; }
+.destacats li { padding: 22px 20px; }
+.destacats strong { display: block; font-size: 21px; line-height: 1.3; }
+.sobre { display: grid; gap: 32px; }
+.sobre h2 { margin-bottom: 20px; }
+.sobre p + p { margin-top: 14px; }
+.sobre p { font-size: 19px; max-width: 46ch; }
+.sobre img { aspect-ratio: 4 / 3; }
+.carta .nota { margin-top: 12px; }
+.grups { margin-top: 36px; }
+.grup { border-top: 2px solid var(--tinta); padding: 18px 0 36px; }
+.grup li { padding: 13px 0; border-bottom: 1px solid var(--vora); }
+.fotos { display: grid; gap: 10px; margin-top: 32px; }
+.fotos img { aspect-ratio: 4 / 3; }
+.frases { margin-top: 32px; display: grid; gap: 28px; }
+blockquote { font-size: 23px; line-height: 1.35; letter-spacing: -.015em; }
+figcaption { margin-top: 10px; color: var(--suau); }
+.formulari form { margin-top: 32px; }
+.on-som { display: grid; gap: 36px; }
+.on-som h3 { margin-bottom: 12px; }
+@media (min-width: 821px) {
+  .portada-text { padding: 56px 40px 56px; display: grid; grid-template-columns: 2.4fr 1fr; column-gap: 48px; align-items: end; }
+  .estat { grid-column: 1 / -1; }
+  .portada-text h1 { grid-row: 2 / span 2; }
+  .entrada { margin: 0; align-self: end; }
+  .destacats { grid-auto-flow: column; grid-auto-columns: 1fr; padding: 0 20px; }
+  .destacats li { padding: 32px 20px; }
+  .sobre:not(.sense-foto) { grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+  .grup { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+  .grup li:first-child { padding-top: 2px; }
+  .fotos { grid-template-columns: repeat(6, 1fr); }
+  .fotos li { grid-column: span 3; }
+  .fotos.n1 li { grid-column: 1 / -1; }
+  .fotos.n3 li, .fotos.n5 li:nth-child(n+3) { grid-column: span 2; }
+  .frases { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; }
+  .formulari { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
+  .formulari form { margin-top: 0; }
+  .on-som { grid-template-columns: 1fr 1fr 1.3fr; gap: 28px 56px; }
+  .on-som h2 { grid-column: 1 / -1; }
+}
+@media (min-width: 821px) { .bloc:not(.legal), .peu { max-width: none; } .sobre:not(.sense-foto) { grid-template-columns: 1fr 1.2fr; } }
+@media (min-width: 1700px) { .cap, .portada-text, .bloc:not(.legal), .peu { padding-left: calc(50vw - 810px); padding-right: calc(50vw - 810px); } }
