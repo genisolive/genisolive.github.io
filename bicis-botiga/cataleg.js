@@ -1,6 +1,7 @@
 // =========================================================
 // RADI · CATÀLEG: l'únic fitxer que cal tocar per canviar
-// un producte, un preu, un horari de recollida o un festiu.
+// un producte, un preu, un horari de recollida, el preu de
+// l'enviament o un festiu.
 // =========================================================
 
 // preu: en cèntims (59000 = 590 €)
@@ -31,4 +32,12 @@ const CATALEG = [
 const LABORABLE = ["10:00–12:00", "12:00–14:00", "16:00–18:00", "18:00–20:00"];
 const FRANGES = { 0: [], 1: LABORABLE, 2: LABORABLE, 3: LABORABLE, 4: LABORABLE, 5: LABORABLE, 6: ["10:00–12:00", "12:00–14:00"] };
 const MARGE_HORES = 2;                                       // el mínim per preparar una compra
+
+// Enviament a casa
+const ENVIAMENT = {
+  preu: 2900,                                                // en cèntims (2900 = 29 €)
+  gratisDes: 100000,                                         // gratis a partir de 1.000 € de compra
+  dies: [2, 4],                                              // arriba entre 2 i 4 dies laborables després
+  senseServei: ["07", "35", "38", "51", "52"],               // codis postals on no enviem: Balears, Canàries, Ceuta i Melilla
+};
 const FESTIUS = ["12-25", "12-26", "01-01", "01-06"];        // mes-dia

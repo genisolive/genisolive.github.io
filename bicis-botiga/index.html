@@ -9,12 +9,12 @@
   <!-- Des d'una altra pàgina, aquesta apareix suaument (l'animació és al CSS; això ho activa des del primer moment) -->
   <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <title>Radi · Botiga de bicis en línia, Barcelona</title>
-  <meta name="description" content="Compra la teva bici o la revisió en línia, tria el dia i l'hora i passa a buscar-la al Poblenou (Barcelona). Web de mostra.">
+  <meta name="description" content="Compra la teva bici en línia i rep-la a casa o passa a buscar-la al Poblenou (Barcelona). Web de mostra.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Radi · Botiga de bicis en línia">
-  <meta property="og:description" content="Tria la bici, paga en línia i passa a buscar-la. Web de mostra.">
+  <meta property="og:description" content="Tria la bici, paga en línia i rep-la a casa o passa a buscar-la. Web de mostra.">
   <meta property="og:image" content="https://genisolive.github.io/bicis/fotos/compartir.jpg">
   <meta property="og:url" content="https://genisolive.github.io/bicis-botiga/">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,7 +25,7 @@
   <link rel="preload" as="image" href="../bicis/fotos/portada.webp" imagesrcset="../bicis/fotos/portada-900.webp 900w, ../bicis/fotos/portada.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <!-- L'estil base, les fotos i la lletra són els mateixos que a la Completa (/bicis/). Aquí només hi ha el que és de la botiga -->
   <link rel="stylesheet" href="../bicis/style.css?v=3">
-  <link rel="stylesheet" href="botiga.css?v=2">
+  <link rel="stylesheet" href="botiga.css?v=3">
 
   <!-- Dades del negoci per a Google. Negoci fictici. -->
   <script type="application/ld+json">
@@ -49,7 +49,7 @@
   <a class="saltar" href="#bicis" data-i18n="saltar">Saltar a les bicis</a>
 
   <aside class="franja up"><div class="c">
-    <span data-i18n="franjaB">Compra en línia i recull-la al Poblenou</span>
+    <span data-i18n="franjaB">T'ho enviem a casa o ho reculls al Poblenou</span>
     <span data-i18n="franjaB2">Pagament amb targeta o Bizum</span>
   </div></aside>
 
@@ -76,7 +76,7 @@
            data-i18n-alt="altPortada" width="1600" height="1067" fetchpriority="high">
       <div class="portada-text">
         <p class="estat up" id="estat" aria-live="polite"></p>
-        <h1 data-i18n="h1b">Tria la bici, paga i passa a buscar-la</h1>
+        <h1 data-i18n="h1b">Tria la bici i rep-la a casa o passa a buscar-la</h1>
         <div class="portada-botons">
           <a class="btn btn-pressec" href="#bicis" data-i18n="botoComprar">Comprar una bici</a>
           <a class="btn btn-clar" href="#reserva" data-i18n="botoTaller">Reserva el taller</a>
@@ -104,8 +104,8 @@
 
     <section class="files com"><div class="c">
       <div class="fila"><h2 data-i18n="c1">1. Tria i paga</h2><p data-i18n="c1t">Afegeix a la cistella les bicis i els serveis que vulguis. Pagues amb targeta o Bizum.</p></div>
-      <div class="fila"><h2 data-i18n="c2">2. Digues quan vens</h2><p data-i18n="c2t">Tries el dia i l'hora. Si has comprat una bici, la tindrem muntada i a punt.</p></div>
-      <div class="fila"><h2 data-i18n="c3">3. Prova-la a la botiga</h2><p data-i18n="c3t">T'ajustem el seient i en fas una volta. Si no et va bé, et tornem els diners.</p></div>
+      <div class="fila"><h2 data-i18n="c2">2. A casa o a la botiga</h2><p data-i18n="c2t">T'enviem la bici a casa o la reculls el dia i l'hora que vulguis. Sempre surt muntada i a punt.</p></div>
+      <div class="fila"><h2 data-i18n="c3">3. Prova-la</h2><p data-i18n="c3t">Fes-ne una volta. Si la reculls a la botiga, t'ajustem el seient. Si no et va bé, et tornem els diners.</p></div>
     </div></section>
 
     <section class="dividit" id="taller">
@@ -221,9 +221,22 @@
       <p id="buida" data-i18n="buida">Encara no hi ha res. Tria una bici o un servei del taller.</p>
       <ul id="linies"></ul>
       <div id="cistella-peu">
-        <h3 class="up" data-i18n="quan">Quan vens a la botiga?</h3>
-        <div class="opcions" id="dies" role="group" data-i18n-aria="ariaDia" aria-label="Dia"></div>
-        <div class="opcions dues" id="hores" role="group" data-i18n-aria="ariaHora" aria-label="Hora"></div>
+        <h3 class="up" id="t-entrega" data-i18n="com">Com ho vols rebre?</h3>
+        <div class="opcions dues entrega" id="entrega" role="group" aria-labelledby="t-entrega">
+          <button type="button" data-entrega="botiga" aria-pressed="true"><span data-i18n="eBotiga">Recollir a la botiga</span><small data-i18n="gratis">Gratis</small></button>
+          <button type="button" data-entrega="casa" aria-pressed="false" aria-describedby="nomes-botiga"><span data-i18n="eCasa">Enviament a casa</span><small id="preu-enviament"></small></button>
+        </div>
+        <p class="petit" id="nomes-botiga" data-i18n="nomesBotiga" hidden>Els serveis del taller es fan a la botiga. Si vols rebre la bici a casa, compra el servei a part.</p>
+        <div id="recollida">
+          <h3 class="up" data-i18n="quan">Quan vens a la botiga?</h3>
+          <div class="opcions" id="dies" role="group" data-i18n-aria="ariaDia" aria-label="Dia"></div>
+          <div class="opcions dues" id="hores" role="group" data-i18n-aria="ariaHora" aria-label="Hora"></div>
+        </div>
+        <p class="arriba" id="arriba" hidden></p>
+        <div id="desglossament" hidden>
+          <p class="subtotal"><span data-i18n="productes">Productes</span><span id="subtotal"></span></p>
+          <p class="subtotal"><span data-i18n="enviament">Enviament</span><span id="cost-enviament"></span></p>
+        </div>
         <p class="total"><span data-i18n="total">Total</span><b id="total"></b></p>
         <button type="button" class="btn btn-negre btn-ample" id="anar-dades" data-i18n="continuar">Continuar</button>
       </div>
@@ -232,19 +245,35 @@
 
     <form id="pas-dades" class="pas" novalidate hidden>
       <button type="button" class="enrere up" data-obre="pas-cistella" data-i18n="enrere">← Tornar a la cistella</button>
-      <h2 tabindex="-1" data-i18n="aNom">A nom de qui?</h2>
+      <h2 tabindex="-1" id="t-dades">A nom de qui?</h2>
       <label class="up" for="b-nom" data-i18n="nomB">Nom</label>
       <input id="b-nom" autocomplete="given-name" aria-describedby="err-nom">
       <p class="err" id="err-nom"></p>
       <label class="up" for="b-telefon" data-i18n="telefonB">Telèfon</label>
       <input id="b-telefon" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="err-tel">
       <p class="err" id="err-tel"></p>
+      <div id="adreca-camps" hidden>
+        <label class="up" for="b-carrer" data-i18n="carrer">Carrer i número</label>
+        <input id="b-carrer" autocomplete="address-line1" aria-describedby="err-carrer">
+        <p class="err" id="err-carrer"></p>
+        <label class="up" for="b-pis" data-i18n="pis">Pis i porta (opcional)</label>
+        <input id="b-pis" autocomplete="address-line2">
+        <div class="cp-poblacio">
+          <div><label class="up" for="b-cp" data-i18n="cp">Codi postal</label>
+          <input id="b-cp" autocomplete="postal-code" inputmode="numeric" maxlength="5" aria-describedby="err-cp"></div>
+          <div><label class="up" for="b-poblacio" data-i18n="poblacio">Població</label>
+          <input id="b-poblacio" autocomplete="address-level2" aria-describedby="err-poblacio"></div>
+        </div>
+        <p class="err" id="err-cp"></p>
+        <p class="err" id="err-poblacio"></p>
+      </div>
       <button class="btn btn-negre btn-ample" data-i18n="aPagament">Continuar al pagament</button>
     </form>
 
     <div id="pas-pagar" class="pas" hidden>
       <button type="button" class="enrere up" data-obre="pas-dades" data-i18n="enrere2">← Tornar enrere</button>
       <h2 tabindex="-1"><small class="up" data-i18n="aPagar">Total a pagar</small><span id="import"></span></h2>
+      <p class="petit" id="resum-entrega"></p>
       <p class="prova" data-i18n="simulat">Pagament de prova. No es cobra res i no cal cap targeta. En una botiga de veritat, aquesta pantalla seria la de Stripe.</p>
       <button type="button" class="btn btn-bizum btn-ample" data-pagar="bizum" data-i18n="bizum">Paga amb Bizum</button>
       <p class="o" data-i18n="oTargeta">o amb targeta</p>
@@ -268,7 +297,7 @@
     <div id="pas-historial" class="pas" hidden>
       <button type="button" class="enrere up" data-obre="pas-cistella" data-i18n="enrere">← Tornar a la cistella</button>
       <h2 tabindex="-1" data-i18n="meves">Les meves compres</h2>
-      <p class="petit" data-i18n="onEsGuarda">Compres de prova. Només es guarden en aquest navegador, sense el teu nom ni el telèfon.</p>
+      <p class="petit" data-i18n="onEsGuarda">Compres de prova. Només es guarden en aquest navegador, sense el teu nom, telèfon ni adreça.</p>
       <div id="historial"></div>
       <button type="button" class="enrere up" id="esborrar" data-i18n="esborrar">Esborrar l'historial</button>
     </div>
@@ -279,9 +308,9 @@
 
   <!-- Textos i funcions de la Completa + els de la botiga -->
   <script src="../bicis/textos.js?v=1"></script>
-  <script src="textos-botiga.js?v=1"></script>
-  <script src="cataleg.js?v=1"></script>
+  <script src="textos-botiga.js?v=2"></script>
+  <script src="cataleg.js?v=2"></script>
   <script src="../bicis/script.js?v=2"></script>
-  <script src="botiga.js?v=2"></script>
+  <script src="botiga.js?v=3"></script>
 </body>
 </html>

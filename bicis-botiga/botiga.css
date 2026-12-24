@@ -94,6 +94,18 @@ section[id] { scroll-margin-top: 62px; }
 .opcions button { min-height: 44px; border: 1px solid var(--linia); background: none; cursor: pointer; font-size: 14px; }
 .opcions button:hover { border-color: var(--tinta); background: #fbf3ea; }
 .opcions [aria-pressed="true"], .opcions [aria-pressed="true"]:hover { background: var(--pressec); border-color: var(--tinta); }
+.entrega { margin-bottom: 18px; }
+.entrega button { min-height: 62px; padding: 8px 6px; }
+.entrega small { display: block; font-size: 12px; margin-top: 3px; }
+.entrega button:disabled { border-style: dashed; color: #757575; cursor: not-allowed; background: none; }
+#nomes-botiga { margin: -8px 0 18px; }
+.arriba { border-left: 4px solid var(--pressec); padding: 4px 0 4px 14px; font-size: 15px; line-height: 22px; }
+.subtotal { display: flex; justify-content: space-between; font-size: 15px; line-height: 24px; }
+#desglossament { margin-top: 18px; }
+#desglossament + .total { margin-top: 8px; }
+.cp-poblacio { display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+#err-poblacio { min-height: 0; margin-top: 0; }
+#resum-entrega { margin-top: 10px; overflow-wrap: anywhere; }
 .total { display: flex; justify-content: space-between; align-items: baseline; margin: 18px 0 14px; }
 .total b { font-size: 32px; font-weight: 400; letter-spacing: -0.8px; }
 .pas label { display: block; margin: 22px 0 6px; }

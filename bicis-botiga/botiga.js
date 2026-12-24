@@ -1,6 +1,6 @@
 // =========================================================
 // RADI · Botiga en línia (web de mostra)
-// 1. Catàleg  2. Cistella  3. Animació  4. Dia i hora  5. Calaix i pagament simulat  6. Historial
+// 1. Catàleg  2. Cistella  3. Animació  4. Recollida o enviament  5. Calaix i pagament simulat  6. Historial
 // Els productes són a cataleg.js. L'idioma i la resta de la pàgina, a ../bicis/script.js
 // =========================================================
 {
@@ -52,7 +52,14 @@ $("graella").addEventListener("click", (e) => {
 
 // ---------- 2. CISTELLA ----------
 let cistella = new Map(recuperar("sessionStorage", "radi-cistella").filter((l) => Array.isArray(l) && clauBona(l[0]) && Number.isInteger(l[1]) && l[1] > 0 && l[1] <= maxim(deClau(l[0]).p)));
-const total = () => [...cistella].reduce((suma, [clau, q]) => suma + deClau(clau).p.preu * q, 0);
+const subtotal = () => [...cistella].reduce((suma, [clau, q]) => suma + deClau(clau).p.preu * q, 0);
+// Els serveis del taller només es fan a la botiga: si n'hi ha cap a la cistella, no es pot enviar
+let volCasa = false;
+const potEnviar = () => ![...cistella.keys()].some((clau) => deClau(clau).p.grup === "servei");
+const aCasa = () => volCasa && potEnviar();
+const costEnviament = () => (subtotal() >= ENVIAMENT.gratisDes ? 0 : ENVIAMENT.preu);
+const total = () => subtotal() + (aCasa() ? costEnviament() : 0);
+const preuOGratis = (centims) => (centims ? euros(centims) : b().gratis);
 
 function pintarCistella() {
   $("linies").innerHTML = [...cistella].map(([clau, q]) => {
@@ -70,6 +77,21 @@ function pintarCistella() {
   document.querySelector(".barra-total").textContent = buida ? "" : euros(total());
   document.querySelectorAll(".compte").forEach((el) => { el.textContent = [...cistella.values()].reduce((x, y) => x + y, 0); });
   desar("sessionStorage", "radi-cistella", [...cistella]);
+  pintarEntrega();
+}
+function pintarEntrega() {
+  const casa = aCasa();
+  document.querySelectorAll("[data-entrega]").forEach((boto) => boto.setAttribute("aria-pressed", (boto.dataset.entrega === "casa") === casa));
+  document.querySelector('[data-entrega="casa"]').disabled = !potEnviar();
+  $("nomes-botiga").hidden = potEnviar();
+  $("preu-enviament").textContent = $("cost-enviament").textContent = preuOGratis(costEnviament());
+  $("recollida").hidden = casa;
+  $("arriba").hidden = $("desglossament").hidden = !casa;
+  $("arriba").textContent = fraseArriba(diesArribada()) + (costEnviament() ? ` ${b().gratisDes(euros(ENVIAMENT.gratisDes))}` : "");
+  $("subtotal").textContent = euros(subtotal());
+  $("t-dades").textContent = casa ? b().onEnviem : b().aNom;
+  $("adreca-camps").hidden = !casa;
+  pintarResum();
 }
 function canviar(clau, quantitat) {
   const q = Math.min(maxim(deClau(clau).p), Math.max(0, (cistella.get(clau) || 0) + quantitat));
@@ -140,18 +162,36 @@ function animarAfegir(boto) {
   desti.animate([{ transform: "none" }, { transform: "scale(1.6)", offset: .35 }, { transform: "none" }], { duration: 420, delay: 660, easing: "ease-out" });
 }
 
-// ---------- 4. DIA I HORA ----------
+// ---------- 4. RECOLLIDA O ENVIAMENT ----------
+const mesDia = (data) => `${String(data.getMonth() + 1).padStart(2, "0")}-${String(data.getDate()).padStart(2, "0")}`;
 function propersDies() {
   const llista = [], ara = new Date();
   for (let i = 0; llista.length < 3; i++) {
     const data = new Date(ara.getFullYear(), ara.getMonth(), ara.getDate() + i);
-    const mesDia = `${String(data.getMonth() + 1).padStart(2, "0")}-${String(data.getDate()).padStart(2, "0")}`;
-    if (FESTIUS.includes(mesDia)) continue;
+    if (FESTIUS.includes(mesDia(data))) continue;
     // Cal que quedi temps per preparar-ho abans que s'acabi la franja
     const franges = FRANGES[data.getDay()].filter((t) => fiFranja(data, t) >= ara.getTime() + MARGE_HORES * 3600000);
     if (franges.length) llista.push({ data, i, franges });
   }
   return llista;
+}
+// El primer i l'últim dia que pot arribar un enviament (sense comptar caps de setmana ni festius)
+function diesArribada() {
+  const ara = new Date(), arriba = [];
+  for (let i = 1, laborables = 0; arriba.length < 2; i++) {
+    const data = new Date(ara.getFullYear(), ara.getMonth(), ara.getDate() + i);
+    if ([0, 6].includes(data.getDay()) || FESTIUS.includes(mesDia(data))) continue;
+    if (++laborables === ENVIAMENT.dies[arriba.length]) arriba.push(data.getTime());
+  }
+  return arriba;
+}
+const diaLlarg = (ms) => new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric" }).format(ms).replace(",", "");
+const fraseArriba = ([a, z]) => b().arriba(diaLlarg(a), diaLlarg(z));
+const adrecaEscrita = () => [$("b-carrer"), $("b-pis")].map((x) => x.value.trim()).filter(Boolean).concat(`${$("b-cp").value.trim()} ${$("b-poblacio").value.trim()}`).join(", ");
+// El resum que es veu just abans de pagar
+function pintarResum() {
+  const d = dies[dia];
+  $("resum-entrega").textContent = aCasa() ? `${b().resumCasa(adrecaEscrita())} ${fraseArriba(diesArribada())}` : b().resumBotiga(nomDia(d, true).toLowerCase(), franja);
 }
 function fiFranja(data, franja) {
   const [h, m] = franja.split("–")[1].split(":").map(Number);
@@ -169,6 +209,12 @@ function pintarDies() {
   $("dies").innerHTML = dies.map((d, i) => `<button type="button" data-dia="${i}" aria-pressed="${i === dia}">${nomDia(d)}</button>`).join("");
   $("hores").innerHTML = dies[dia].franges.map((t) => `<button type="button" data-franja="${t}" aria-pressed="${t === franja}">${t}</button>`).join("");
 }
+$("entrega").addEventListener("click", (e) => {
+  const boto = e.target.closest("[data-entrega]");
+  if (!boto) return;
+  volCasa = boto.dataset.entrega === "casa";
+  pintarCistella();
+});
 $("cistella-peu").addEventListener("click", (e) => {
   const boto = e.target.closest("[data-dia], [data-franja]");
   if (!boto) return;
@@ -179,7 +225,7 @@ $("cistella-peu").addEventListener("click", (e) => {
 
 // ---------- 5. CALAIX I PAGAMENT SIMULAT ----------
 // En una botiga de veritat, la cistella (ids i quantitats, mai els preus) s'enviaria a un servidor,
-// que calcularia el total i obriria Stripe. Aquí el nom i el telèfon no s'envien ni es guarden enlloc.
+// que calcularia el total i obriria Stripe. Aquí el nom, el telèfon i l'adreça no s'envien ni es guarden enlloc.
 const calaix = $("calaix");
 // Tanca el calaix suaument: primer es fa l'animació (classe «tancant» al CSS) i després es tanca
 function tancarCalaix(despres) {
@@ -213,6 +259,7 @@ $("seguir").addEventListener("click", () => tancarCalaix());
 calaix.addEventListener("click", (e) => { if (e.target === calaix) tancarCalaix(); });
 
 $("anar-dades").addEventListener("click", () => {
+  if (aCasa()) return pas("pas-dades");
   // Si la pàgina fa estona que és oberta, potser l'hora triada ja ha passat: la tornem a ensenyar
   const abans = dies[dia].data.getTime(), franjaAbans = franja;
   dies = propersDies();
@@ -222,13 +269,23 @@ $("anar-dades").addEventListener("click", () => {
 });
 $("pas-dades").addEventListener("submit", (e) => {
   e.preventDefault();
-  const senseNom = !$("b-nom").value.trim();
-  const malTelefon = !/^(\+?34)?\d{9}$/.test($("b-telefon").value.replace(/[\s.-]/g, ""));
-  $("err-nom").textContent = senseNom ? b().errNom : "";
-  $("err-tel").textContent = malTelefon ? b().errTel : "";
-  $("b-nom").setAttribute("aria-invalid", senseNom);
-  $("b-telefon").setAttribute("aria-invalid", malTelefon);
-  if (senseNom) $("b-nom").focus(); else if (malTelefon) $("b-telefon").focus(); else pas("pas-pagar");
+  const valor = (id) => $(id).value.trim();
+  const cp = valor("b-cp");
+  // Cada camp amb el seu error ("" vol dir que és correcte). L'adreça només es mira si s'ha d'enviar
+  const errors = [
+    ["b-nom", "err-nom", valor("b-nom") ? "" : b().errNom],
+    ["b-telefon", "err-tel", /^(\+?34)?\d{9}$/.test(valor("b-telefon").replace(/[\s.-]/g, "")) ? "" : b().errTel],
+  ];
+  if (aCasa()) errors.push(
+    ["b-carrer", "err-carrer", valor("b-carrer") ? "" : b().errCarrer],
+    ["b-cp", "err-cp", !/^(0[1-9]|[1-4]\d|5[0-2])\d{3}$/.test(cp) ? b().errCp : ENVIAMENT.senseServei.includes(cp.slice(0, 2)) ? b().errZona : ""],
+    ["b-poblacio", "err-poblacio", valor("b-poblacio") ? "" : b().errPoblacio],
+  );
+  errors.forEach(([camp, lloc, text]) => { $(lloc).textContent = text; $(camp).setAttribute("aria-invalid", !!text); });
+  const primer = errors.find(([, , text]) => text);
+  if (primer) return $(primer[0]).focus();
+  pintarResum();
+  pas("pas-pagar");
 });
 const botonsPagar = document.querySelectorAll("[data-pagar]");
 botonsPagar.forEach((boto) => boto.addEventListener("click", () => {
@@ -236,20 +293,22 @@ botonsPagar.forEach((boto) => boto.addEventListener("click", () => {
   setTimeout(() => {
     botonsPagar.forEach((x) => { x.disabled = false; });
     if (!calaix.open || calaix.classList.contains("tancant") || $("pas-pagar").hidden) return; // ha tancat mentre «pagava»
-    const d = dies[dia];
+    const d = dies[dia], casa = aCasa();
     const compra = {
       numero: 1040 + historial.length + Math.floor(Math.random() * 50),
-      pagada: Date.now(), dia: d.data.getTime(), franja, metode: boto.dataset.pagar,
+      pagada: Date.now(), metode: boto.dataset.pagar,
+      ...(casa ? { arriba: diesArribada(), enviament: costEnviament() } : { dia: d.data.getTime(), franja }),
       linies: [...cistella].map(([clau, q]) => [clau, q, deClau(clau).p.preu]),
     };
     historial = [compra, ...historial].slice(0, 20);
     desar("localStorage", "radi-compres", historial);
     pintarHistorial();
     const nomLlarg = nomDia(d, true);
-    $("fet-text").textContent = b().fet($("b-nom").value.trim(), (d.i > 1 ? b().el : "") + (idioma === "en" && d.i > 1 ? nomLlarg : nomLlarg.toLowerCase()), idioma === "en" ? franja : franja.replace("–", " a "), compra.numero);
+    $("fet-text").textContent = casa ? b().fetCasa($("b-nom").value.trim(), adrecaEscrita(), fraseArriba(compra.arriba), compra.numero) : b().fet($("b-nom").value.trim(), (d.i > 1 ? b().el : "") + (idioma === "en" && d.i > 1 ? nomLlarg : nomLlarg.toLowerCase()), idioma === "en" ? franja : franja.replace("–", " a "), compra.numero);
     $("fet-tiquet").innerHTML = tiquet(compra);
     $("pas-dades").reset();
     cistella.clear();
+    volCasa = false;
     pintarCistella();
     pintarCataleg();
     pas("pas-fet");
@@ -257,24 +316,26 @@ botonsPagar.forEach((boto) => boto.addEventListener("click", () => {
 }));
 
 // ---------- 6. HISTORIAL DE COMPRES ----------
-// Es guarda al navegador, sense nom ni telèfon. En una botiga de veritat el guardaria el servidor.
-let historial = recuperar("localStorage", "radi-compres").filter((o) => o && Number.isInteger(o.numero) && Number.isFinite(o.pagada) && Number.isFinite(o.dia)
-  && /^\d\d:\d\d–\d\d:\d\d$/.test(o.franja) && ["bizum", "targeta"].includes(o.metode) && Array.isArray(o.linies) && o.linies.length
+// Es guarda al navegador, sense nom, telèfon ni adreça. En una botiga de veritat el guardaria el servidor.
+let historial = recuperar("localStorage", "radi-compres").filter((o) => o && Number.isInteger(o.numero) && Number.isFinite(o.pagada)
+  && (Array.isArray(o.arriba) ? o.arriba.length === 2 && o.arriba.every(Number.isFinite) && Number.isInteger(o.enviament) : Number.isFinite(o.dia) && /^\d\d:\d\d–\d\d:\d\d$/.test(o.franja))
+  && ["bizum", "targeta"].includes(o.metode) && Array.isArray(o.linies) && o.linies.length
   && o.linies.every((l) => Array.isArray(l) && clauBona(l[0]) && Number.isInteger(l[1]) && l[1] > 0 && Number.isInteger(l[2])));
 const dataCurta = (ms) => new Intl.DateTimeFormat(locale(), { weekday: "short", day: "numeric", month: "short" }).format(ms);
 // El preu és el que es va pagar aquell dia, encara que després canviï a cataleg.js
-const tiquet = (o) => `<ul>${o.linies.map(([clau, q, preu]) => `<li><span>${q} × ${nomDe(clau)}</span><span>${euros(q * preu)}</span></li>`).join("")}</ul>
-  <p class="tiquet-total"><span>${b().metode[o.metode]}</span><b>${euros(o.linies.reduce((s, [, q, preu]) => s + q * preu, 0))}</b></p>`;
+const tiquet = (o) => `<ul>${o.linies.map(([clau, q, preu]) => `<li><span>${q} × ${nomDe(clau)}</span><span>${euros(q * preu)}</span></li>`).join("")}${o.arriba ? `<li><span>${b().enviament}</span><span>${preuOGratis(o.enviament)}</span></li>` : ""}</ul>
+  <p class="tiquet-total"><span>${b().metode[o.metode]}</span><b>${euros(o.linies.reduce((s, [, q, preu]) => s + q * preu, o.enviament || 0))}</b></p>`;
 function pintarHistorial() {
   document.querySelectorAll("[data-historial]").forEach((x) => { x.hidden = !historial.length; });
   $("quantes").textContent = `(${historial.length})`;
   $("esborrar").hidden = !historial.length;
   $("historial").innerHTML = historial.map((o, i) => {
-    const pendent = fiFranja(o.dia, o.franja) > Date.now();
+    // Un enviament és «en camí» fins que s'acaba l'últim dia previst
+    const pendent = (o.arriba ? new Date(o.arriba[1]).setHours(20, 0) : fiFranja(o.dia, o.franja)) > Date.now();
     // Les bicis de segona mà eren úniques: només es pot repetir la resta
     const repetible = o.linies.some(([clau]) => deClau(clau).p.grup !== "usada");
-    return `<article class="tiquet"><div class="tiquet-cap"><h3>${b().compra(o.numero)}</h3><span class="up estat-compra${pendent ? " pendent" : ""}">${pendent ? b().pendent : b().passada}</span></div>
-      <p class="petit">${b().quan}: ${dataCurta(o.dia)}, ${o.franja}<br>${b().pagada}: ${dataCurta(o.pagada)}</p>${tiquet(o)}
+    return `<article class="tiquet"><div class="tiquet-cap"><h3>${b().compra(o.numero)}</h3><span class="up estat-compra${pendent ? " pendent" : ""}">${o.arriba ? (pendent ? b().enCami : b().lliurada) : pendent ? b().pendent : b().passada}</span></div>
+      <p class="petit">${o.arriba ? `${b().arribada}: ${dataCurta(o.arriba[0])} – ${dataCurta(o.arriba[1])}` : `${b().quan}: ${dataCurta(o.dia)}, ${o.franja}`}<br>${b().pagada}: ${dataCurta(o.pagada)}</p>${tiquet(o)}
       ${repetible ? `<button type="button" class="btn btn-fosc btn-ample" data-repetir="${i}" aria-label="${b().repetir}: ${b().compra(o.numero)}">${b().repetir}</button>` : ""}</article>`;
   }).join("") || `<p>${b().cap}</p>`;
 }
@@ -295,7 +356,7 @@ $("esborrar").addEventListener("click", () => {
   pas("pas-historial");
 });
 
-function pintarTot() { pintarCataleg(); pintarCistella(); pintarDies(); pintarHistorial(); calmar(); }
+function pintarTot() { pintarCataleg(); pintarDies(); pintarCistella(); pintarHistorial(); calmar(); }
 document.addEventListener("idioma", pintarTot);
 pintarTot();
 }
