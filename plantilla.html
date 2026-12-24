@@ -70,7 +70,7 @@
     "priceRange": "150–700 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=37">
+  <link rel="stylesheet" href="/style.css?v=38">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -312,7 +312,7 @@
               <p class="precio-etiqueta" data-i18n="p1Etiqueta">Per començar</p>
               <h3 data-i18n="p1Nombre">Web Bàsica</h3>
             </div>
-            <p class="precio-cifra">200 € <span data-i18n="precioUnico">pagament únic</span></p>
+            <p class="precio-cifra">350 € <span data-i18n="precioUnico">pagament únic</span></p>
             <ul class="lista-check incluye" data-i18n="p1Lista"></ul>
             <a class="precio-ejemplo" href="/bicis-basica/">
               <img src="/assets/exemple-basica-600.webp" srcset="/assets/exemple-basica-600.webp 600w, /assets/exemple-basica.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -328,7 +328,7 @@
               <p class="precio-etiqueta" data-i18n="p2Etiqueta">La més completa</p>
               <h3 data-i18n="p2Nombre">Web Completa</h3>
             </div>
-            <p class="precio-cifra">300 € <span data-i18n="precioUnico">pagament únic</span></p>
+            <p class="precio-cifra">400 € <span data-i18n="precioUnico">pagament únic</span></p>
             <ul class="lista-check incluye" data-i18n="p2Lista"></ul>
             <a class="precio-ejemplo" href="/bicis/">
               <img src="/assets/exemple-completa-600.webp" srcset="/assets/exemple-completa-600.webp 600w, /assets/exemple-completa.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -355,6 +355,15 @@
               </span>
             </a>
           </article>
+          <article class="precio cristal precio-ancho precio-medida">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p5Etiqueta">Si tens una altra idea</p>
+              <h3 data-i18n="p5Nombre">Web a mida</h3>
+            </div>
+            <p class="precio-cifra" data-i18n="p5Cifra"></p>
+            <ul class="lista-check incluye" data-i18n="p5Lista"></ul>
+            <a href="#contacto" class="boton-medida" data-i18n="p5Boton">Explica'm la teva idea</a>
+          </article>
           <article class="precio cristal precio-ancho">
             <div class="precio-cabeza">
               <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
@@ -380,6 +389,10 @@
           </div>
         </div>
 
+        <details class="no-incluido">
+          <summary data-i18n="canviTitulo">Què compta com un canvi?</summary>
+          <ul data-i18n="canviLista"></ul>
+        </details>
         <details class="no-incluido">
           <summary data-i18n="noIncluidoTitulo">Què no hi està inclòs</summary>
           <ul data-i18n="noIncluidoLista"></ul>
@@ -482,7 +495,7 @@
     <p><a href="/avis-legal/" class="enlace-legal" data-i18n="avisLegal">Avís legal i privacitat</a></p>
   </footer>
 
-  <script src="/idioma.js?v=35"></script>
+  <script src="/idioma.js?v=36"></script>
   <script src="/demos.js?v=2"></script>
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=2"></script>

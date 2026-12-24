@@ -67,7 +67,7 @@
     "priceRange": "150–700 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=37">
+  <link rel="stylesheet" href="/style.css?v=38">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -237,7 +237,7 @@
         <!-- Cifras reales (nada inventado). Cuando tengas clientes, cambia una por
              «X negocios ya la tienen» en idioma.js -->
         <ul class="cifras">
-          <li data-i18n="cifra1"><strong>200 €</strong><span>la Web Bàsica, pagament únic</span></li>
+          <li data-i18n="cifra1"><strong>350 €</strong><span>la Web Bàsica, pagament únic</span></li>
           <li data-i18n="cifra2"><strong>7–10 dies</strong><span>i ja tens la teva web</span></li>
           <li data-i18n="cifra3"><strong>0 €</strong><span>d'allotjament</span></li>
           <li data-i18n="cifra4"><strong>1 persona</strong><span>que t'atén: jo</span></li>
@@ -309,7 +309,7 @@
               <p class="precio-etiqueta" data-i18n="p1Etiqueta">Per començar</p>
               <h3 data-i18n="p1Nombre">Web Bàsica</h3>
             </div>
-            <p class="precio-cifra">200 € <span data-i18n="precioUnico">pagament únic</span></p>
+            <p class="precio-cifra">350 € <span data-i18n="precioUnico">pagament únic</span></p>
             <ul class="lista-check incluye" data-i18n="p1Lista"><li>Una pàgina amb tot: qui sou, serveis, horari i mapa</li><li>Botons de trucar i «Com arribar-hi»</li><li>Perfecta al mòbil</li><li>En un idioma: el que triïs</li><li>Publicada a internet</li><li>2 rondes de canvis</li></ul>
             <a class="precio-ejemplo" href="/bicis-basica/">
               <img src="/assets/exemple-basica-600.webp" srcset="/assets/exemple-basica-600.webp 600w, /assets/exemple-basica.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -325,7 +325,7 @@
               <p class="precio-etiqueta" data-i18n="p2Etiqueta">La més completa</p>
               <h3 data-i18n="p2Nombre">Web Completa</h3>
             </div>
-            <p class="precio-cifra">300 € <span data-i18n="precioUnico">pagament únic</span></p>
+            <p class="precio-cifra">400 € <span data-i18n="precioUnico">pagament únic</span></p>
             <ul class="lista-check incluye" data-i18n="p2Lista"><li>Tot el de la Bàsica</li><li>Diverses seccions: carta o catàleg, galeria de fotos, ressenyes</li><li>Formulari de contacte o de reserves</li><li>Fins a 3 idiomes (català, castellà, anglès)</li><li>Preparada per sortir a Google (SEO local)</li><li>3 rondes de canvis</li></ul>
             <a class="precio-ejemplo" href="/bicis/?lang=ca">
               <img src="/assets/exemple-completa-600.webp" srcset="/assets/exemple-completa-600.webp 600w, /assets/exemple-completa.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -352,6 +352,15 @@
               </span>
             </a>
           </article>
+          <article class="precio cristal precio-ancho precio-medida">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p5Etiqueta">Si tens una altra idea</p>
+              <h3 data-i18n="p5Nombre">Web a mida</h3>
+            </div>
+            <p class="precio-cifra" data-i18n="p5Cifra">El preu, segons el projecte <span>tancat abans de començar</span></p>
+            <ul class="lista-check incluye" data-i18n="p5Lista"><li>M'expliques què t'imagines i ho dissenyem junts des de zero</li><li>Tries l'estil, les seccions i les funcions</li><li>Et dic per escrit què puc fer, el preu i la data d'entrega</li></ul>
+            <a href="#contacto" class="boton-medida" data-i18n="p5Boton">Explica'm la teva idea</a>
+          </article>
           <article class="precio cristal precio-ancho">
             <div class="precio-cabeza">
               <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
@@ -369,7 +378,7 @@
         <div id="oferta" class="oferta">
           <div>
             <h3 data-i18n="ofertaTitulo">Oferta per als meus 3 primers clients</h3>
-            <p data-i18n="ofertaTexto">Web Bàsica a <strong>150 €</strong> (en lloc de 200 €), Web Completa a <strong>250 €</strong> (en lloc de 300 €) o Botiga en línia des de <strong>650 €</strong> (en lloc de 700 €), a canvi que em deixis ensenyar la teva web aquí com a exemple.</p>
+            <p data-i18n="ofertaTexto">Web Bàsica a <strong>150 €</strong> (en lloc de 350 €), Web Completa a <strong>250 €</strong> (en lloc de 400 €) o Botiga en línia des de <strong>650 €</strong> (en lloc de 700 €), a canvi que em deixis ensenyar la teva web aquí com a exemple.</p>
           </div>
           <div class="oferta-accion">
             <p class="plazas" data-i18n="ofertaPlazas">Queden <strong>3</strong> places</p>
@@ -377,6 +386,10 @@
           </div>
         </div>
 
+        <details class="no-incluido">
+          <summary data-i18n="canviTitulo">Què compta com un canvi?</summary>
+          <ul data-i18n="canviLista"><li><strong>Un canvi</strong> és una cosa concreta que ja surt a la web: un preu, un horari, una foto o un text. Per exemple, canviar el preu de tres plats són 3 canvis.</li><li><strong>Una ronda de canvis</strong> és abans de publicar la web: m'envies en una sola llista tot el que vols ajustar i ho faig de cop.</li><li><strong>No compten com a canvi</strong> els errors meus: els arreglo gratis.</li><li><strong>Va a part</strong> tot el que és nou, com una secció, un idioma o un disseny diferent. Et dic el preu abans de fer-ho.</li></ul>
+        </details>
         <details class="no-incluido">
           <summary data-i18n="noIncluidoTitulo">Què no hi està inclòs</summary>
           <ul data-i18n="noIncluidoLista"><li><strong>Domini propi</strong> (elteunegoci.com): es paga a part, uns 10–15 € l'any. Sense domini, la web funciona igual amb una adreça gratuïta.</li><li><strong>Fotos professionals:</strong> faig servir les fotos que em passis (les del mòbil solen servir).</li><li><strong>Comissió dels pagaments:</strong> a la botiga en línia, el servei de pagament (com Stripe) es queda una petita part de cada venda.</li></ul>
@@ -479,7 +492,7 @@
     <p><a href="/avis-legal/" class="enlace-legal" data-i18n="avisLegal">Avís legal i privacitat</a></p>
   </footer>
 
-  <script src="/idioma.js?v=35"></script>
+  <script src="/idioma.js?v=36"></script>
   <script src="/demos.js?v=2"></script>
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=2"></script>
