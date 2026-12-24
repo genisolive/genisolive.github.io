@@ -67,7 +67,7 @@
     "priceRange": "150–700 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=37">
+  <link rel="stylesheet" href="/style.css?v=38">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -237,7 +237,7 @@
         <!-- Cifras reales (nada inventado). Cuando tengas clientes, cambia una por
              «X negocios ya la tienen» en idioma.js -->
         <ul class="cifras">
-          <li data-i18n="cifra1"><strong>200 €</strong><span>la Web Básica, pago único</span></li>
+          <li data-i18n="cifra1"><strong>300 €</strong><span>la Web Básica, pago único</span></li>
           <li data-i18n="cifra2"><strong>7–10 días</strong><span>y ya tienes tu web</span></li>
           <li data-i18n="cifra3"><strong>0 €</strong><span>de alojamiento</span></li>
           <li data-i18n="cifra4"><strong>1 persona</strong><span>que te atiende: yo</span></li>
@@ -309,7 +309,7 @@
               <p class="precio-etiqueta" data-i18n="p1Etiqueta">Para empezar</p>
               <h3 data-i18n="p1Nombre">Web Básica</h3>
             </div>
-            <p class="precio-cifra">200 € <span data-i18n="precioUnico">pago único</span></p>
+            <p class="precio-cifra">300 € <span data-i18n="precioUnico">pago único</span></p>
             <ul class="lista-check incluye" data-i18n="p1Lista"><li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>En un idioma: el que elijas</li><li>Publicada en internet</li><li>2 rondas de cambios</li></ul>
             <a class="precio-ejemplo" href="/bicis-basica/">
               <img src="/assets/exemple-basica-600.webp" srcset="/assets/exemple-basica-600.webp 600w, /assets/exemple-basica.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -325,7 +325,7 @@
               <p class="precio-etiqueta" data-i18n="p2Etiqueta">La más completa</p>
               <h3 data-i18n="p2Nombre">Web Completa</h3>
             </div>
-            <p class="precio-cifra">300 € <span data-i18n="precioUnico">pago único</span></p>
+            <p class="precio-cifra">500 € <span data-i18n="precioUnico">pago único</span></p>
             <ul class="lista-check incluye" data-i18n="p2Lista"><li>Todo lo de la Básica</li><li>Varias secciones: carta o catálogo, galería de fotos, reseñas</li><li>Formulario de contacto o de reservas</li><li>Hasta 3 idiomas (catalán, castellano, inglés)</li><li>Preparada para salir en Google (SEO local)</li><li>3 rondas de cambios</li></ul>
             <a class="precio-ejemplo" href="/bicis/?lang=es">
               <img src="/assets/exemple-completa-600.webp" srcset="/assets/exemple-completa-600.webp 600w, /assets/exemple-completa.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
@@ -352,6 +352,15 @@
               </span>
             </a>
           </article>
+          <article class="precio cristal precio-ancho precio-medida">
+            <div class="precio-cabeza">
+              <p class="precio-etiqueta" data-i18n="p5Etiqueta">Si tienes otra idea</p>
+              <h3 data-i18n="p5Nombre">Web a medida</h3>
+            </div>
+            <p class="precio-cifra" data-i18n="p5Cifra">El precio, según el proyecto <span>cerrado antes de empezar</span></p>
+            <ul class="lista-check incluye" data-i18n="p5Lista"><li>Me cuentas qué te imaginas y lo diseñamos juntos desde cero</li><li>Eliges el estilo, las secciones y las funciones</li><li>Te digo por escrito qué puedo hacer, el precio y la fecha de entrega</li></ul>
+            <a href="#contacto" class="boton-medida" data-i18n="p5Boton">Cuéntame tu idea</a>
+          </article>
           <article class="precio cristal precio-ancho">
             <div class="precio-cabeza">
               <p class="precio-etiqueta" data-i18n="p3Etiqueta">Opcional</p>
@@ -369,7 +378,7 @@
         <div id="oferta" class="oferta">
           <div>
             <h3 data-i18n="ofertaTitulo">Oferta para mis 3 primeros clientes</h3>
-            <p data-i18n="ofertaTexto">Web Básica a <strong>150 €</strong> (en vez de 200 €), Web Completa a <strong>250 €</strong> (en vez de 300 €) o Tienda online desde <strong>650 €</strong> (en vez de 700 €), a cambio de que me dejes enseñar tu web aquí como ejemplo.</p>
+            <p data-i18n="ofertaTexto">Web Básica a <strong>150 €</strong> (en vez de 300 €), Web Completa a <strong>250 €</strong> (en vez de 500 €) o Tienda online desde <strong>650 €</strong> (en vez de 700 €), a cambio de que me dejes enseñar tu web aquí como ejemplo.</p>
           </div>
           <div class="oferta-accion">
             <p class="plazas" data-i18n="ofertaPlazas">Quedan <strong>3</strong> plazas</p>
@@ -377,6 +386,10 @@
           </div>
         </div>
 
+        <details class="no-incluido">
+          <summary data-i18n="canviTitulo">¿Qué cuenta como un cambio?</summary>
+          <ul data-i18n="canviLista"><li><strong>Un cambio</strong> es una cosa concreta que ya sale en la web: un precio, un horario, una foto o un texto. Por ejemplo, cambiar el precio de tres platos son 3 cambios.</li><li><strong>Una ronda de cambios</strong> es antes de publicar la web: me envías en una sola lista todo lo que quieres ajustar y lo hago de una vez.</li><li><strong>No cuentan como cambio</strong> los errores míos: los arreglo gratis.</li><li><strong>Va aparte</strong> todo lo que es nuevo, como una sección, un idioma o un diseño distinto. Te digo el precio antes de hacerlo.</li></ul>
+        </details>
         <details class="no-incluido">
           <summary data-i18n="noIncluidoTitulo">Qué no va incluido</summary>
           <ul data-i18n="noIncluidoLista"><li><strong>Dominio propio</strong> (tunegocio.com): se paga aparte, unos 10–15 € al año. Sin dominio, la web funciona igual con una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las fotos que me pases (las del móvil suelen servir).</li><li><strong>Comisión de los pagos:</strong> en la tienda online, el servicio de pago (como Stripe) se queda una pequeña parte de cada venta.</li></ul>
@@ -479,7 +492,7 @@
     <p><a href="/avis-legal/#es" class="enlace-legal" data-i18n="avisLegal">Aviso legal y privacidad</a></p>
   </footer>
 
-  <script src="/idioma.js?v=35"></script>
+  <script src="/idioma.js?v=36"></script>
   <script src="/demos.js?v=2"></script>
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=2"></script>
