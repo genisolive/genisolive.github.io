@@ -1,0 +1,7 @@
+{
+  "name": "base-webs",
+  "private": true,
+  "description": "Fa la primera versió d'una web de client a partir d'una fitxa",
+  "scripts": { "prova": "node prova.js" },
+  "dependencies": { "sharp": "^0.34.0" }
+}

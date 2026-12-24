@@ -1,0 +1,4 @@
+node_modules/
+# Les dades dels clients de veritat no es publiquen aquí (aquest repositori és públic)
+clients/*
+!clients/exemple/
