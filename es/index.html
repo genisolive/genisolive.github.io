@@ -67,7 +67,7 @@
     "priceRange": "150–700 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=38">
+  <link rel="stylesheet" href="/style.css?v=39">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -300,9 +300,8 @@
     <section id="precios" class="seccion banda-montana">
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="preciosTitulo">Precios claros. <span class='gris'>Sin sorpresas.</span></h2>
-        <p class="entradilla" data-i18n="preciosSub">Pagas una vez y la web es tuya. Sin cuotas obligatorias. Si quieres que yo me encargue de los cambios, tienes el mantenimiento por 100 € al mes.</p>
-        <!-- La lista de cada plan sale siempre a la vista (también en el móvil):
-             es lo que diferencia un plan de otro -->
+        <p class="entradilla" data-i18n="preciosSub">Pagas una vez y la web es tuya. El mantenimiento es opcional.</p>
+        <div class="plans">
         <div class="precios">
           <article class="precio cristal">
             <div class="precio-cabeza">
@@ -310,7 +309,7 @@
               <h3 data-i18n="p1Nombre">Web Básica</h3>
             </div>
             <p class="precio-cifra">300 € <span data-i18n="precioUnico">pago único</span></p>
-            <ul class="lista-check incluye" data-i18n="p1Lista"><li>Una página con todo: quiénes sois, servicios, horario y mapa</li><li>Botones de llamar y «Cómo llegar»</li><li>Perfecta en el móvil</li><li>En un idioma: el que elijas</li><li>Publicada en internet</li><li>2 rondas de cambios</li></ul>
+            <p class="precio-frase" data-i18n="p1Frase">Una página con lo más importante de tu negocio.</p>
             <a class="precio-ejemplo" href="/bicis-basica/">
               <img src="/assets/exemple-basica-600.webp" srcset="/assets/exemple-basica-600.webp 600w, /assets/exemple-basica.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
               <span class="ejemplo-texto">
@@ -326,7 +325,7 @@
               <h3 data-i18n="p2Nombre">Web Completa</h3>
             </div>
             <p class="precio-cifra">500 € <span data-i18n="precioUnico">pago único</span></p>
-            <ul class="lista-check incluye" data-i18n="p2Lista"><li>Todo lo de la Básica</li><li>Varias secciones: carta o catálogo, galería de fotos, reseñas</li><li>Formulario de contacto o de reservas</li><li>Hasta 3 idiomas (catalán, castellano, inglés)</li><li>Preparada para salir en Google (SEO local)</li><li>3 rondas de cambios en total, en vez de 2</li></ul>
+            <p class="precio-frase" data-i18n="p2Frase">Varias secciones, hasta 3 idiomas y preparada para Google.</p>
             <a class="precio-ejemplo" href="/bicis/?lang=es">
               <img src="/assets/exemple-completa-600.webp" srcset="/assets/exemple-completa-600.webp 600w, /assets/exemple-completa.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
               <span class="ejemplo-texto">
@@ -342,7 +341,7 @@
               <h3 data-i18n="p4Nombre">Tienda online</h3>
             </div>
             <p class="precio-cifra"><small data-i18n="desDe">desde</small> 700 € <span data-i18n="precioUnico">pago único</span></p>
-            <ul class="lista-check incluye" data-i18n="p4Lista"><li>Todo lo de la Completa</li><li>Carrito para elegir varios productos</li><li>Pago con tarjeta o Bizum</li><li>El cliente elige el día y la hora de recogida</li><li>Una pantalla donde ves los pedidos que entran</li><li>El dinero va directo a tu cuenta</li></ul>
+            <p class="precio-frase" data-i18n="p4Frase">Los clientes compran online y el dinero va directo a tu cuenta.</p>
             <a class="precio-ejemplo" href="/bicis-botiga/?lang=es">
               <img src="/assets/exemple-radi-botiga-600.webp" srcset="/assets/exemple-radi-botiga-600.webp 600w, /assets/exemple-radi-botiga.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
               <span class="ejemplo-texto">
@@ -352,13 +351,20 @@
               </span>
             </a>
           </article>
+        </div>
+
+        <!-- TAULA COMPARATIVA: les files surten de "taulaPlans", a idioma.js.
+             Al mòbil surt la primera (abans de les targetes), amb els 3 preus de cop -->
+        <div class="comparativa cristal"><table data-i18n="taulaPlans"><caption class="nomes-lector">Qué incluye cada plan</caption><thead><tr><td></td><th scope="col">Básica<span>300 €</span></th><th scope="col">Completa<span>500 €</span></th><th scope="col">Tienda<span>desde 700 €</span></th></tr></thead><tbody><tr><th scope="row">Información, horario y mapa</th><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr><tr><th scope="row">Botones de llamar y cómo llegar</th><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr><tr><th scope="row">Perfecta en el móvil</th><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr><tr><th scope="row">Idiomas</th><td>1</td><td>hasta 3</td><td>hasta 3</td></tr><tr><th scope="row">Rondas de cambios</th><td>2</td><td>3</td><td>3</td></tr><tr><th scope="row">Carta o catálogo, fotos y reseñas</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr><tr><th scope="row">Formulario de contacto o reservas</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr><tr><th scope="row">Preparada para Google (SEO)</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr><tr><th scope="row">Carrito y pago online</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr><tr><th scope="row">Recogida con día y hora</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr><tr><th scope="row">Pantalla con los pedidos</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">No incluido</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Incluido</span></td></tr></tbody></table></div>
+
+        <div class="precios precios-extra">
           <article class="precio cristal precio-ancho precio-medida">
             <div class="precio-cabeza">
               <p class="precio-etiqueta" data-i18n="p5Etiqueta">Si tienes otra idea</p>
               <h3 data-i18n="p5Nombre">Web a medida</h3>
             </div>
             <p class="precio-cifra" data-i18n="p5Cifra">El precio, según el proyecto <span>cerrado antes de empezar</span></p>
-            <ul class="lista-check incluye" data-i18n="p5Lista"><li>Me cuentas qué te imaginas y lo diseñamos juntos desde cero</li><li>Eliges el estilo, las secciones y las funciones</li><li>Te digo por escrito qué puedo hacer, el precio y la fecha de entrega</li></ul>
+            <p class="precio-frase" data-i18n="p5Frase">La diseñamos juntos desde cero: tú eliges el estilo, las secciones y las funciones.</p>
             <a href="#contacto" class="boton-medida" data-i18n="p5Boton">Cuéntame tu idea</a>
           </article>
           <article class="precio cristal precio-ancho">
@@ -367,10 +373,11 @@
               <h3 data-i18n="p3Nombre">Mantenimiento</h3>
             </div>
             <p class="precio-cifra">100 € <span data-i18n="p3Unidad">al mes</span></p>
-            <ul class="lista-check incluye" data-i18n="p3Lista"><li>Cambios de precios, horarios, carta o fotos, hasta 10 cambios al mes</li><li>Reviso que todo funcione</li><li>Sin permanencia: lo dejas cuando quieras</li></ul>
+            <p class="precio-frase" data-i18n="p3Frase">Hasta 10 cambios al mes y reviso que todo funcione. Sin permanencia.</p>
           </article>
         </div>
-        <p class="nota" data-i18n="preciosNota">El precio te lo digo cerrado y por escrito antes de empezar. Pagas la mitad cuando apruebas la primera versión y la otra mitad al entregar, por Bizum o transferencia.</p>
+        </div>
+        <p class="nota" data-i18n="preciosNota">Precio cerrado y por escrito. La mitad cuando apruebas la primera versión y el resto al entregar, por Bizum o transferencia.</p>
 
         <!-- OFERTA DE LANZAMIENTO (cristal oscuro).
              Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
@@ -378,7 +385,7 @@
         <div id="oferta" class="oferta">
           <div>
             <h3 data-i18n="ofertaTitulo">Oferta para mis 3 primeros clientes</h3>
-            <p data-i18n="ofertaTexto">Web Básica a <strong>150 €</strong> (en vez de 300 €), Web Completa a <strong>250 €</strong> (en vez de 500 €) o Tienda online desde <strong>650 €</strong> (en vez de 700 €), a cambio de que me dejes enseñar tu web aquí como ejemplo.</p>
+            <p data-i18n="ofertaTexto">Básica a <strong>150 €</strong>, Completa a <strong>250 €</strong> o Tienda desde <strong>650 €</strong>, si me dejas enseñar tu web como ejemplo.</p>
           </div>
           <div class="oferta-accion">
             <p class="plazas" data-i18n="ofertaPlazas">Quedan <strong>3</strong> plazas</p>
@@ -388,11 +395,11 @@
 
         <details class="no-incluido">
           <summary data-i18n="canviTitulo">¿Qué cuenta como un cambio?</summary>
-          <ul data-i18n="canviLista"><li><strong>Un cambio</strong> es actualizar una parte de la web que ya existe: la carta, el horario, la galería de fotos o un texto. Si me lo envías todo en un solo mensaje, 15 precios de la carta son 1 cambio. El horario y la carta son 2 cambios.</li><li><strong>Con el mantenimiento</strong> tienes hasta 10 cambios al mes. Me envías los textos, los precios y las fotos listos. Los cambios que no usas no se acumulan.</li><li><strong>Una ronda de cambios</strong> es antes de publicar la web: me envías en una sola lista todo lo que quieres ajustar y lo hago de una vez.</li><li><strong>No cuentan como cambio</strong> los errores míos: los arreglo gratis.</li><li><strong>Va aparte</strong> todo lo que es nuevo, como una sección, un idioma o un diseño distinto. Te digo el precio antes de hacerlo.</li></ul>
+          <ul data-i18n="canviLista"><li><strong>Un cambio:</strong> actualizar una parte de la web. Toda la carta en un solo mensaje es 1 cambio; la carta y el horario, 2.</li><li><strong>Mantenimiento:</strong> hasta 10 cambios al mes, con textos y fotos listos. No se acumulan.</li><li><strong>Una ronda:</strong> una lista con todos los ajustes, antes de publicar la web.</li><li><strong>Gratis:</strong> arreglar los errores míos.</li><li><strong>Aparte:</strong> secciones, idiomas o diseños nuevos. Te digo el precio antes.</li></ul>
         </details>
         <details class="no-incluido">
           <summary data-i18n="noIncluidoTitulo">Qué no va incluido</summary>
-          <ul data-i18n="noIncluidoLista"><li><strong>Dominio propio</strong> (tunegocio.com): se paga aparte, unos 10–15 € al año. Sin dominio, la web funciona igual con una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las fotos que me pases (las del móvil suelen servir).</li><li><strong>Comisión de los pagos:</strong> en la tienda online, el servicio de pago (como Stripe) se queda una pequeña parte de cada venta.</li></ul>
+          <ul data-i18n="noIncluidoLista"><li><strong>Dominio propio</strong> (tunegocio.com): unos 10–15 € al año. Sin él, tienes una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las tuyas, también las del móvil.</li><li><strong>Comisión de los pagos:</strong> en la tienda, el servicio de pago (como Stripe) cobra una pequeña parte de cada venta.</li></ul>
         </details>
       </div>
     </section>
@@ -492,7 +499,7 @@
     <p><a href="/avis-legal/#es" class="enlace-legal" data-i18n="avisLegal">Aviso legal y privacidad</a></p>
   </footer>
 
-  <script src="/idioma.js?v=39"></script>
+  <script src="/idioma.js?v=40"></script>
   <script src="/demos.js?v=2"></script>
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=2"></script>
