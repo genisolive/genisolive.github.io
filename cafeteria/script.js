@@ -9,6 +9,10 @@ const horari = {
   0: [9.5, 14.5], 1: [8, 19], 2: [8, 19], 3: [8, 19],
   4: [8, 19], 5: [8, 19], 6: [9, 20],
 };
+// Dies de festa que tanquem (mes-dia)
+const FESTIUS = ["12-25", "12-26", "01-01", "01-06"];
+// L'horari d'una data "AAAA-MM-DD", o null si és festa
+const horariDe = (data) => (FESTIUS.includes(data.slice(5)) ? null : horari[diaDeLaSetmana(data)]);
 const formatHora = (h) => `${Math.floor(h)}:${h % 1 ? "30" : "00"}`;
 
 // L'hora de BARCELONA, encara que qui mira la web sigui a Londres o Nova York.
@@ -60,6 +64,7 @@ function posarIdioma(nou, inici = false) {
   if (!(inici && nou === "ca")) {
     document.documentElement.lang = nou;
     document.title = t("titol");
+    document.querySelector("meta[name=description]").content = t("descripcio");
     document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
@@ -83,22 +88,30 @@ document.querySelectorAll("[data-idioma]").forEach((boto) => {
 const estat = document.getElementById("estat");
 
 function actualitzarEstat() {
-  const { dia, hora } = araABarcelona();
-  const [obre, tanca] = horari[dia];
+  const { data, dia, hora } = araABarcelona();
+  const avuiObrim = horariDe(data);
+  const [obre, tanca] = avuiObrim || [0, 0];
   estat.classList.remove("obert", "tancat");
   if (hora >= obre && hora < tanca) {
     estat.textContent = t("obert")(formatHora(tanca));
     estat.classList.add("obert");
   } else {
-    estat.textContent = hora < obre
-      ? t("tancatAvui")(formatHora(obre))
-      : t("tancat")(formatHora(horari[(dia + 1) % 7][0]));
+    if (hora < obre) estat.textContent = t("tancatAvui")(formatHora(obre));
+    else {
+      // Busquem el pròxim dia que obrim (demà, o més tard si demà és festa)
+      let n = 1;
+      while (!horariDe(sumarDies(data, n))) n++;
+      const dataObre = sumarDies(data, n);
+      const horaObre = formatHora(horariDe(dataObre)[0]);
+      const nomDia = new Intl.DateTimeFormat(idioma, { weekday: "long", timeZone: "UTC" }).format(new Date(dataObre + "T12:00:00Z"));
+      estat.textContent = n === 1 ? t("tancat")(horaObre) : t("tancatDia")(nomDia, horaObre);
+    }
     estat.classList.add("tancat");
   }
   // Ressalta el dia d'avui a la taula d'horari, amb color i amb la paraula «avui»
   // (no només amb color: així també ho entén qui no distingeix bé els colors)
   document.querySelectorAll(".horari tr").forEach((fila) => {
-    const esAvui = fila.dataset.dies.split(",").includes(String(dia));
+    const esAvui = !!avuiObrim && fila.dataset.dies.split(",").includes(String(dia));
     fila.classList.toggle("avui", esAvui);
     fila.querySelector(".etiqueta-avui")?.remove();
     if (esAvui) fila.cells[0].insertAdjacentHTML("beforeend", ` <span class="etiqueta-avui">${t("avui")}</span>`);
@@ -166,7 +179,8 @@ let persones = 2;
 // Si és avui, només les que encara no han passat.
 function horesDisponibles(data) {
   const ara = araABarcelona();
-  const [obre, tanca] = horari[diaDeLaSetmana(data)];
+  if (!data || !horariDe(data)) return [];
+  const [obre, tanca] = horariDe(data);
   const hores = [];
   for (let h = obre; h <= tanca - 1; h += 0.5) {
     if (data !== ara.data || h > ara.hora + 0.5) hores.push(formatHora(h));
@@ -186,11 +200,17 @@ function pintarPersones() {
   campPersones.textContent = t("persona")(persones);
 }
 
-// El primer dia que es pot reservar: avui, o demà si avui ja no queden hores
+// El primer dia que es pot reservar: avui, o el pròxim dia obert si avui ja no queden hores
 const avui = araABarcelona().data;
 campDia.min = avui;
-campDia.value = horesDisponibles(avui).length ? avui : sumarDies(avui, 1);
-campDia.addEventListener("change", pintarHores);
+let primerDia = avui;
+while (!horesDisponibles(primerDia).length) primerDia = sumarDies(primerDia, 1);
+campDia.value = primerDia;
+const esFesta = () => !!campDia.value && !horariDe(campDia.value);
+campDia.addEventListener("change", () => {
+  error.textContent = esFesta() ? t("errFesta") : "";
+  pintarHores();
+});
 
 document.querySelectorAll("[data-pas]").forEach((boto) => {
   boto.addEventListener("click", () => {
@@ -205,6 +225,10 @@ form.addEventListener("submit", (e) => {
   const nom = document.getElementById("r-nom").value.trim();
   if (!campDia.value || campDia.value < campDia.min) {
     error.textContent = t("errDia");
+    return campDia.focus();
+  }
+  if (esFesta()) {
+    error.textContent = t("errFesta");
     return campDia.focus();
   }
   if (!campHora.value) {

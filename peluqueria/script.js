@@ -17,6 +17,12 @@ const HORARI = {
   6: [h(9), h(15)],            // dissabte
 };
 
+// Dies de festa que tanquem (mes-dia)
+const FESTIUS = ["12-25", "12-26", "01-01", "01-06"];
+const esFesta = (data) => FESTIUS.includes(data.slice(5));
+// L'horari d'una data "AAAA-MM-DD" (null si és tancat)
+const horariDe = (data) => (esFesta(data) ? null : HORARI[diaDeLaSetmana(data)]);
+
 // Serveis: preu (des: true = «des de»), durada en minuts i qui el fa.
 // Els noms de cada servei són a textos.js (textos.ca.serveis...).
 const SERVEIS = {
@@ -58,6 +64,11 @@ function araAGranollers() {
   return { data, dia: diaDeLaSetmana(data), minuts: +p.hour * 60 + +p.minute };
 }
 const diaDeLaSetmana = (data) => new Date(data + "T12:00:00Z").getUTCDay();
+function sumarDies(data, n) {
+  const d = new Date(data + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
 function sumarMesos(data, n) {
   const d = new Date(data + "T12:00:00Z");
   d.setUTCMonth(d.getUTCMonth() + n);
@@ -91,6 +102,7 @@ function posarIdioma(nou) {
   idioma = nou;
   document.documentElement.lang = nou;
   document.title = t("titol");
+  document.querySelector("meta[name=description]").content = t("descripcio");
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.i18nPlaceholder); });
@@ -127,14 +139,14 @@ function pintarPreus() {
 
 // ===== 5. «OBERT ARA» a la portada i el dia d'avui a l'horari =====
 function actualitzarEstat() {
-  const { dia, minuts } = araAGranollers();
-  const avui = HORARI[dia];
+  const { data, dia, minuts } = araAGranollers();
+  const avui = horariDe(data);
   const estat = document.querySelector(".estat");
   const sortida = document.getElementById("estat-text");
   if (!estat || !sortida) return;
 
   document.querySelectorAll(".horari tr[data-dies]").forEach((fila) => {
-    fila.classList.toggle("avui", fila.dataset.dies.split(",").map(Number).includes(dia));
+    fila.classList.toggle("avui", !esFesta(data) && fila.dataset.dies.split(",").map(Number).includes(dia));
   });
 
   if (avui && minuts >= avui[0] && minuts < avui[1]) {
@@ -143,12 +155,12 @@ function actualitzarEstat() {
     return;
   }
   estat.classList.remove("obert");
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 15; i++) {
     const d = (dia + i) % 7;
-    const franja = HORARI[d];
+    const franja = horariDe(sumarDies(data, i));
     if (!franja) continue;
     if (i === 0 && minuts >= franja[0]) continue;
-    const quan = i === 0 ? t("avui") : i === 1 ? t("dema") : t("dies")[d];
+    const quan = i === 0 ? t("avui") : i === 1 ? t("dema") : { ca: "", es: "el ", en: "on " }[idioma] + t("dies")[d];
     sortida.textContent = omplir(t("tancat"), { quan, h: textHora(franja[0]) });
     return;
   }
@@ -220,6 +232,8 @@ const avuiGranollers = araAGranollers().data;
 campDia.min = avuiGranollers;
 campDia.max = sumarMesos(avuiGranollers, 2);
 
+// Per què és tancat el dia triat: perquè és festa o perquè aquell dia de la setmana no obrim
+const textTancat = () => (esFesta(campDia.value) ? t("errFesta") : omplir(t("errTancat"), { dia: t("diesPlural")[diaDeLaSetmana(campDia.value)] }));
 function omplirHores() {
   const abans = campHora.value;
   campHora.innerHTML = "";
@@ -228,10 +242,10 @@ function omplirHores() {
     return;
   }
   const dia = diaDeLaSetmana(campDia.value);
-  const franja = HORARI[dia];
+  const franja = horariDe(campDia.value);
   if (!franja) {
     campHora.add(new Option(t("diaTancat"), ""));
-    campError.textContent = omplir(t("errTancat"), { dia: t("diesPlural")[dia] });
+    campError.textContent = textTancat();
     return;
   }
   // La cita ha de cabre sencera abans de tancar
@@ -263,7 +277,7 @@ form.addEventListener("submit", (e) => {
   if (!campDia.value) return mostrarError(t("errDia"), campDia);
   if (campDia.value < campDia.min) return mostrarError(t("errPassat"), campDia);
   if (campDia.value > campDia.max) return mostrarError(t("errLluny"), campDia);
-  if (!HORARI[diaDeLaSetmana(campDia.value)]) return mostrarError(omplir(t("errTancat"), { dia: t("diesPlural")[diaDeLaSetmana(campDia.value)] }), campDia);
+  if (!horariDe(campDia.value)) return mostrarError(textTancat(), campDia);
   if (!hora) return mostrarError(t("errHora"), campHora);
   if (!nom) return mostrarError(t("errNom"), campNom);
   campError.textContent = "";
@@ -341,6 +355,12 @@ if ("IntersectionObserver" in window) {
 } else {
   document.querySelectorAll(".galeria, .apareix").forEach((el) => el.classList.add("vist"));
 }
+
+// Al mòbil, la galeria es desplaça de costat: així també s'hi pot anar amb el teclat
+const galeria = document.getElementById("galeria");
+const galeriaTeclat = () => { if (galeria.scrollWidth > galeria.clientWidth + 1) galeria.tabIndex = 0; else galeria.removeAttribute("tabindex"); };
+galeriaTeclat();
+window.addEventListener("resize", galeriaTeclat);
 
 // ===== 11. PREGUNTES: s'obren i es tanquen lliscant (no de cop) =====
 document.querySelectorAll(".preguntes details, .privacitat").forEach((pregunta) => {

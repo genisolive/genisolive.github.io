@@ -380,6 +380,7 @@ button, input, select { font: inherit; color: inherit; }
 .horari { border-collapse: collapse; width: 100%; max-width: 360px; }
 .horari td { padding: 6px 0; border-bottom: 1px solid var(--linia); }
 .horari td:last-child { text-align: right; }
+.festius { margin-top: 12px; max-width: 360px; font-size: 13px; }
 .horari tr.avui td { color: var(--groc); }
 .contacte-enllacos { display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
 .contacte-enllacos a { display: inline-block; padding: 8px 0; font-size: 14px; }

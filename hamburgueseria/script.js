@@ -16,6 +16,25 @@ const HORARI = {
   5: [[h(12, 30), h(16)], [h(19, 30), h(24)]],          // divendres
   6: [[h(12, 30), h(16)], [h(19, 30), h(24)]],          // dissabte
 };
+// Dies de festa que tanquem (mes-dia)
+const FESTIUS = ["12-25", "12-26", "01-01", "01-06"];
+const diaDeLaSetmana = (data) => new Date(data + "T12:00:00Z").getUTCDay();
+const esFesta = (data) => FESTIUS.includes(data.slice(5));
+const horariDe = (data) => (esFesta(data) ? [] : HORARI[diaDeLaSetmana(data)]);
+function sumarDies(data, n) {
+  const d = new Date(data + "T12:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+// L'hora de Badalona, encara que qui mira sigui en un altre país
+function araABadalona() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hourCycle: "h23",
+  }).formatToParts(new Date());
+  const p = Object.fromEntries(parts.map((x) => [x.type, x.value]));
+  return { data: `${p.year}-${p.month}-${p.day}`, minuts: +p.hour * 60 + +p.minute };
+}
 const hora = (minuts) => `${Math.floor(minuts / 60) % 24}:${String(minuts % 60).padStart(2, "0")}`;
 
 // =========================================================
@@ -23,7 +42,7 @@ const hora = (minuts) => `${Math.floor(minuts / 60) % 24}:${String(minuts % 60).
 // Ordre: el de l'enllaç (?lang=es) > el que ha triat abans > el del navegador > català
 // =========================================================
 // El català es llegeix de la mateixa pàgina, abans de canviar res
-textos.ca = { titol: document.title };
+textos.ca = { titol: document.title, descripcio: document.querySelector("meta[name=description]").content };
 document.querySelectorAll("[data-i18n]").forEach((el) => { textos.ca[el.dataset.i18n] ??= el.innerHTML; });
 document.querySelectorAll("[data-i18n-alt]").forEach((el) => { textos.ca[el.dataset.i18nAlt] ??= el.alt; });
 document.querySelectorAll("[data-i18n-aria]").forEach((el) => { textos.ca[el.dataset.i18nAria] ??= el.getAttribute("aria-label"); });
@@ -46,6 +65,7 @@ function posarIdioma(nou) {
   const t = textos[nou];
   document.documentElement.lang = nou;
   document.title = t.titol;
+  document.querySelector("meta[name=description]").content = t.descripcio;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const text = t[el.dataset.i18n];
     if (text !== undefined && el.innerHTML !== text) el.innerHTML = text;
@@ -80,11 +100,9 @@ document.querySelectorAll("[data-idioma]").forEach((boto) => {
 function actualitzarEstat() {
   const sortida = document.getElementById("estat-text");
   const estat = document.querySelector(".estat");
-  const ara = new Date();
-  const dia = ara.getDay();
-  const minuts = ara.getHours() * 60 + ara.getMinutes();
+  const { data, minuts } = araABadalona();
 
-  const oberta = HORARI[dia].find(([obre, tanca]) => minuts >= obre && minuts < tanca);
+  const oberta = horariDe(data).find(([obre, tanca]) => minuts >= obre && minuts < tanca);
   if (oberta) {
     estat.classList.add("obert");
     sortida.textContent = f().obert(hora(oberta[1]));
@@ -92,11 +110,11 @@ function actualitzarEstat() {
   }
   estat.classList.remove("obert");
   // Busquem la propera obertura (avui més tard o un altre dia)
-  for (let i = 0; i < 8; i++) {
-    const d = (dia + i) % 7;
-    const propera = HORARI[d].find(([obre]) => i > 0 || obre > minuts);
+  for (let i = 0; i < 15; i++) {
+    const d = sumarDies(data, i);
+    const propera = horariDe(d).find(([obre]) => i > 0 || obre > minuts);
     if (!propera) continue;
-    const quan = i === 0 ? f().avui : i === 1 ? f().dema : f().elDia(f().dies[d]);
+    const quan = i === 0 ? f().avui : i === 1 ? f().dema : f().elDia(f().dies[diaDeLaSetmana(d)]);
     sortida.textContent = f().tancat(quan, hora(propera[0]));
     return;
   }
@@ -104,7 +122,8 @@ function actualitzarEstat() {
 setInterval(actualitzarEstat, 60 * 1000);
 
 function marcarAvui() {
-  const avui = new Date().getDay();
+  const { data } = araABadalona();
+  const avui = horariDe(data).length || !esFesta(data) ? diaDeLaSetmana(data) : -1; // els festius no marquem cap fila
   document.querySelectorAll(".horari tr[data-dies]").forEach((fila) => {
     const esAvui = fila.dataset.dies.split(",").map(Number).includes(avui);
     fila.classList.toggle("avui", esAvui);
@@ -305,10 +324,8 @@ const campDia = document.getElementById("r-dia");
 const campHora = document.getElementById("r-hora");
 const campError = document.getElementById("r-error");
 
-const dataISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-const limit = new Date(); limit.setMonth(limit.getMonth() + 2);
-campDia.min = dataISO(new Date());
-campDia.max = dataISO(limit);
+campDia.min = araABadalona().data;
+campDia.max = sumarDies(campDia.min, 60);
 
 function omplirHores() {
   const triada = campHora.value;
@@ -319,15 +336,15 @@ function omplirHores() {
     return;
   }
   const data = new Date(campDia.value + "T12:00");
-  const franges = HORARI[data.getDay()];
+  const franges = horariDe(campDia.value);
   if (!franges.length) {
     campHora.add(new Option(f().diaTancat, ""));
-    campError.textContent = f().tanquem(f().dies[data.getDay()]);
+    campError.textContent = esFesta(campDia.value) ? f().festa : f().tanquem(f().dies[data.getDay()]);
     return;
   }
   // Si és avui, no ensenyem hores que ja han passat
-  const esAvui = campDia.value === dataISO(new Date());
-  const ara = new Date().getHours() * 60 + new Date().getMinutes();
+  const { data: avui, minuts: ara } = araABadalona();
+  const esAvui = campDia.value === avui;
   campHora.add(new Option(f().triaHora, ""));
   let n = 0;
   franges.forEach(([obre, tanca]) => {
@@ -353,7 +370,7 @@ campDia.addEventListener("change", omplirHores);
 form.addEventListener("submit", (e) => {
   e.preventDefault();
   const nom = document.getElementById("r-nom").value.trim();
-  if (!campDia.value) return mostrarError(f().errDia, "r-dia");
+  if (!campDia.value || campDia.value < campDia.min || campDia.value > campDia.max) return mostrarError(f().errDia, "r-dia");
   if (!campHora.value) return mostrarError(f().errHora, "r-hora");
   if (!nom) return mostrarError(f().errNom, "r-nom");
   campError.textContent = "";

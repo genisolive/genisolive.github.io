@@ -36,7 +36,7 @@ const textos = {
     // --- Portada ---
     insignia: "Disseny web a Barcelona",
     h1: "Webs professionals<br>per al teu negoci",
-    subtitulo: "Ràpides, pensades per al mòbil i en català, castellà o anglès (o en tots tres). Perquè els teus clients sàpiguen on ets, quan obres i com trucar-te.",
+    subtitulo: "Ràpides, pensades per al mòbil i en català, castellà o anglès (o en tots tres). Perquè els teus clients sàpiguen on ets, quan obres i com trucar\u2060-\u2060te.",
     verProyectos: "Veure projectes",
     hablemos: "Parlem-ne",
     // --- Projectes ---
@@ -48,7 +48,7 @@ const textos = {
     verWeb: "Veure la demo →",
     perruTexto: "Perruqueria i barberia a Granollers. Serveis i preus, l'equip, cita per WhatsApp i un horari que et diu si és obert ara.",
     burgerTexto: "Hamburgueseria de barri a Llefià, Badalona. Carta amb filtre sense gluten i al·lèrgens, reserva per WhatsApp, per emportar i un horari que et diu si és obert ara.",
-    flamaTexto: "Rostisseria amb botiga en línia. Carrito, dia i hora de recollida, pagament de prova i historial de comandes, en 3 idiomes.",
+    flamaTexto: "Rostisseria amb botiga en línia. Cistella, dia i hora de recollida, pagament de prova i historial de comandes, en 3 idiomes.",
     // --- Sobre mi + per què jo ---
     sobreTitulo: "Hola, soc en Genís.",
     sobreTexto: "Tinc 17 anys, visc a Barcelona i faig webs per a petits negocis. Si el teu local és a prop, passo a conèixer-te i t'ensenyo les demos al mòbil, en persona.",
@@ -430,7 +430,7 @@ const textos = {
     preciosTitulo: "Clear prices. <span class='gris'>No surprises.</span>",
     preciosSub: "Pay once and the website is yours. Maintenance is optional.",
     precioUnico: "one-off payment",
-    taulaPlans: taula("What each plan includes", [["Basic", "300 €"], ["Complete", "500 €"], ["Shop", "from 700 €"]], "Included", "Not included", [
+    taulaPlans: taula("What each plan includes", [["Basic", "€300"], ["Complete", "€500"], ["Shop", "from €700"]], "Included", "Not included", [
       ["Information, hours and map", true, true, true],
       ["Call and directions buttons", true, true, true],
       ["Works perfectly on phones", true, true, true],

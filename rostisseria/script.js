@@ -12,7 +12,7 @@ const guardar = (clau, valor) => { try { sessionStorage.setItem(clau, valor); } 
 const llegir = (clau) => { try { return sessionStorage.getItem(clau); } catch (e) { return null; } };
 
 // ---------- 1. IDIOMES (el català es llegeix de la pàgina) ----------
-textos.ca = { titol: document.title };
+textos.ca = { titol: document.title, descripcio: document.querySelector("meta[name=description]").content };
 document.querySelectorAll("[data-i18n]").forEach((el) => { textos.ca[el.dataset.i18n] ??= el.textContent; });
 document.querySelectorAll("[data-i18n-alt]").forEach((el) => { textos.ca[el.dataset.i18nAlt] = el.alt; });
 document.querySelectorAll("[data-i18n-aria]").forEach((el) => { textos.ca[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
@@ -29,6 +29,7 @@ function posarIdioma(nou) {
   const t = textos[nou];
   document.documentElement.lang = nou;
   document.title = t.titol;
+  document.querySelector("meta[name=description]").content = t.descripcio;
   document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t[el.dataset.i18n]; });
   document.querySelectorAll("[data-i18n-alt]").forEach((el) => { el.alt = t[el.dataset.i18nAlt]; });
   document.querySelectorAll("[data-i18n-aria]").forEach((el) => { el.setAttribute("aria-label", t[el.dataset.i18nAria]); });
@@ -38,6 +39,7 @@ function posarIdioma(nou) {
   $("dies").setAttribute("aria-label", t.recollida);
   $("hores").setAttribute("aria-label", t.hora);
   $("preu-menu").textContent = euros(MENU.preu);
+  $("al-menu").textContent = alergens(MENU);
   pintarCarta();
   pintarComanda();
   pintarRecollida();
@@ -66,13 +68,14 @@ function passos(p, dinsComanda) {
     <button type="button" data-id="${p.id}" data-canvi="1" aria-label="${f().afegir(nom(p))}"${q >= 20 ? " disabled" : ""}>+</button></div>`;
 }
 
+const alergens = (p) => (p.al.length ? `${f().al}: ${p.al.map((a) => f().noms[a]).join(", ")}` : f().sense);
 let grup = "tot";
 function pintarCarta() {
   $("graella").innerHTML = CARTA.filter((p) => grup === "tot" || p.grup === grup).map((p) => `
     <article class="plat${p.gran ? " gran" : ""}">
       <div class="plat-foto"><img src="fotos/${p.foto}.webp" alt="" width="${p.gran ? 1120 : 640}" height="${p.gran ? 520 : 560}" loading="lazy"><div data-passos="${p.id}">${passos(p)}</div></div>
       <div class="plat-text"><h3>${nom(p)}</h3><b>${euros(p.preu)}</b><p>${p[idioma][1]}</p>
-      <p class="al">${p.al.length ? `${f().al}: ${p.al.map((a) => f().noms[a]).join(", ")}` : f().sense}</p></div>
+      <p class="al">${alergens(p)}</p></div>
     </article>`).join("");
 }
 document.querySelectorAll("[data-grup]").forEach((b) => b.addEventListener("click", () => {
@@ -128,9 +131,11 @@ $("afegir-menu").addEventListener("click", () => {
 // ---------- 3. DIA I HORA ----------
 // Els 3 propers dies oberts. En una botiga de veritat, el servidor diria quines hores són plenes;
 // aquí la primera hora del primer dia surt plena per ensenyar com quedaria.
+// L'hora de Barcelona, encara que qui compra tingui el mòbil amb l'hora d'un altre país
+const araBCN = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" }));
 function propersDies() {
   const dies = [];
-  const ara = new Date();
+  const ara = araBCN();
   for (let i = 0; dies.length < 3; i++) {
     const data = new Date(ara.getFullYear(), ara.getMonth(), ara.getDate() + i);
     const mesDia = `${String(data.getMonth() + 1).padStart(2, "0")}-${String(data.getDate()).padStart(2, "0")}`;

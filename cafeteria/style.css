@@ -600,6 +600,7 @@ h1 em { font-size: 1.08em; }
 .horari td { padding: 12px 0; border-bottom: 1px solid var(--linia); }
 .horari tr:last-child td { border-bottom: 0; }
 .horari td:last-child { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.festius { font-size: .9rem; margin-top: 8px; }
 .horari tr.avui td { color: var(--canyella); }
 .etiqueta-avui {
   margin-left: 6px;

@@ -24,7 +24,7 @@
   <link rel="preload" as="font" type="font/woff2" href="../bicis/lletres/arimo-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="../bicis/fotos/portada.webp" imagesrcset="../bicis/fotos/portada-900.webp 900w, ../bicis/fotos/portada.webp 1600w" imagesizes="100vw" fetchpriority="high">
   <!-- L'estil base, les fotos i la lletra són els mateixos que a la Completa (/bicis/). Aquí només hi ha el que és de la botiga -->
-  <link rel="stylesheet" href="../bicis/style.css?v=3">
+  <link rel="stylesheet" href="../bicis/style.css?v=4">
   <link rel="stylesheet" href="botiga.css?v=3">
 
   <!-- Dades del negoci per a Google. Negoci fictici. -->
@@ -76,7 +76,7 @@
            data-i18n-alt="altPortada" width="1600" height="1067" fetchpriority="high">
       <div class="portada-text">
         <p class="estat up" id="estat" aria-live="polite"></p>
-        <h1 data-i18n="h1b">Tria la bici i rep-la a casa o passa a buscar-la</h1>
+        <h1 data-i18n="h1b">Tria la bici i rep&#8288;-&#8288;la a casa o passa a buscar&#8288;-&#8288;la</h1>
         <div class="portada-botons">
           <a class="btn btn-pressec" href="#bicis" data-i18n="botoComprar">Comprar una bici</a>
           <a class="btn btn-clar" href="#reserva" data-i18n="botoTaller">Reserva el taller</a>
@@ -105,7 +105,7 @@
     <section class="files com"><div class="c">
       <div class="fila"><h2 data-i18n="c1">1. Tria i paga</h2><p data-i18n="c1t">Afegeix a la cistella les bicis i els serveis que vulguis. Pagues amb targeta o Bizum.</p></div>
       <div class="fila"><h2 data-i18n="c2">2. A casa o a la botiga</h2><p data-i18n="c2t">T'enviem la bici a casa o la reculls el dia i l'hora que vulguis. Sempre surt muntada i a punt.</p></div>
-      <div class="fila"><h2 data-i18n="c3">3. Prova-la</h2><p data-i18n="c3t">Fes-ne una volta. Si la reculls a la botiga, t'ajustem el seient. Si no et va bé, et tornem els diners.</p></div>
+      <div class="fila"><h2 data-i18n="c3">3. Prova-la</h2><p data-i18n="c3t">Fes-ne una volta. Si la reculls a la botiga, t'ajustem el seient. Si no et va bé, tens 14 dies per tornar-la.</p></div>
     </div></section>
 
     <section class="dividit" id="taller">
@@ -127,7 +127,7 @@
     </section>
 
     <section class="intro"><div class="c">
-      <p data-i18n="intro">Som l'Arnau i la Júlia. Fa deu anys que arreglem bicis al Poblenou i ens agrada que la gent vagi en bici: per això els preus són clars i et diem sempre què cal arreglar i què no.</p>
+      <p data-i18n="intro">Som l'Arnau i la Júlia. Des del 2014 arreglem bicis al Poblenou i ens agrada que la gent vagi en bici: per això els preus són clars i et diem sempre què cal arreglar i què no.</p>
     </div></section>
 
     <section class="files" data-i18n-aria="ariaAvantatges" aria-label="Per què Radi"><div class="c">
@@ -167,10 +167,10 @@
               <option value="altre" data-i18n="oAltre">Una altra cosa</option>
             </select>
           </label>
-          <label class="camp"><span data-i18n="cDia">Dia</span><input type="date" id="dia"></label>
+          <label class="camp"><span data-i18n="cDia">Dia</span><input type="date" id="dia" aria-describedby="error"></label>
         </div>
         <div class="parella">
-          <label class="camp"><span data-i18n="cNom">Nom</span><input type="text" id="nom" autocomplete="given-name"></label>
+          <label class="camp"><span data-i18n="cNom">Nom</span><input type="text" id="nom" autocomplete="given-name" aria-describedby="error"></label>
           <label class="camp"><span data-i18n="cTelefon">Telèfon (opcional)</span><input type="tel" id="telefon" autocomplete="tel" inputmode="tel"></label>
         </div>
         <label class="camp"><span data-i18n="cQue">Què li passa a la bici?</span><textarea id="que" rows="3"></textarea></label>
@@ -187,6 +187,7 @@
           <li data-dies="6"><span data-i18n="h2d">Dissabte</span><span>10:00–14:00</span></li>
           <li data-dies="0"><span data-i18n="h3d">Diumenge</span><span data-i18n="tancat">Tancat</span></li>
         </ul>
+        <p class="festius" data-i18n="festius">Festius tancats: 25 i 26 de desembre, 1 i 6 de gener.</p>
         <p class="adreca">Carrer de Pujades, 112 · 08005 Barcelona<br><a href="#" data-demo="trucada">93 486 21 07</a></p>
       </div>
       <div class="mapa" id="mapa">
@@ -315,10 +316,10 @@
   <div class="avis" id="avis" role="status"></div>
 
   <!-- Textos i funcions de la Completa + els de la botiga -->
-  <script src="../bicis/textos.js?v=1"></script>
-  <script src="textos-botiga.js?v=3"></script>
-  <script src="cataleg.js?v=3"></script>
-  <script src="../bicis/script.js?v=2"></script>
-  <script src="botiga.js?v=4"></script>
+  <script src="../bicis/textos.js?v=2"></script>
+  <script src="textos-botiga.js?v=4"></script>
+  <script src="cataleg.js?v=4"></script>
+  <script src="../bicis/script.js?v=3"></script>
+  <script src="botiga.js?v=5"></script>
 </body>
 </html>
