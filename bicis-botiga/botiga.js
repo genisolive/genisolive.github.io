@@ -73,7 +73,7 @@ function pintarCistella() {
   $("buida").hidden = !buida;
   $("cistella-peu").hidden = buida;
   $("total").textContent = $("import").textContent = euros(total());
-  $("pagar-targeta").textContent = b().pagar(euros(total()));
+  $("pagar-targeta").textContent = $("pagar-stripe").textContent = b().pagar(euros(total()));
   document.querySelector(".barra-total").textContent = buida ? "" : euros(total());
   document.querySelectorAll(".compte").forEach((el) => { el.textContent = [...cistella.values()].reduce((x, y) => x + y, 0); });
   desar("sessionStorage", "radi-cistella", [...cistella]);
@@ -225,7 +225,7 @@ $("cistella-peu").addEventListener("click", (e) => {
 
 // ---------- 5. CALAIX I PAGAMENT SIMULAT ----------
 // En una botiga de veritat, la cistella (ids i quantitats, mai els preus) s'enviaria a un servidor,
-// que calcularia el total i obriria Stripe. Aquí el nom, el telèfon i l'adreça no s'envien ni es guarden enlloc.
+// que calcularia el total i obriria Stripe (és el que fa servidor/ quan s'obre amb ?prova). Aquí, sense ?prova, el nom, el telèfon i l'adreça no s'envien ni es guarden enlloc.
 const calaix = $("calaix");
 // Tanca el calaix suaument: primer es fa l'animació (classe «tancant» al CSS) i després es tanca
 function tancarCalaix(despres) {
@@ -287,6 +287,62 @@ $("pas-dades").addEventListener("submit", (e) => {
   pintarResum();
   pas("pas-pagar");
 });
+// Amb ?prova (i un servidor a cataleg.js), el pagament passa de veritat per Stripe, en mode de prova
+const parametres = new URLSearchParams(location.search);
+const ambStripe = !!SERVIDOR && parametres.has("prova");
+$("pagament-simulat").hidden = ambStripe;
+$("pagament-stripe").hidden = !ambStripe;
+const dataISO = (d) => `${d.getFullYear()}-${mesDia(d)}`;
+$("pagar-stripe").addEventListener("click", async () => {
+  const boto = $("pagar-stripe"), valor = (id) => $(id).value.trim();
+  boto.disabled = true;
+  $("err-pagar").textContent = "";
+  try {
+    const resposta = await fetch(`${SERVIDOR}/pagar`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      // El total només serveix perquè el servidor comprovi que el client ha vist el preu bo
+      body: JSON.stringify({ idioma, linies: [...cistella], total: total(), nom: valor("b-nom"), telefon: valor("b-telefon"),
+        ...(aCasa() ? { entrega: "casa", carrer: valor("b-carrer"), pis: valor("b-pis"), cp: valor("b-cp"), poblacio: valor("b-poblacio") }
+          : { entrega: "botiga", dia: dataISO(dies[dia].data), franja }) }),
+    });
+    const dades = await resposta.json();
+    if (dades.url) return location.assign(dades.url);
+    $("err-pagar").textContent = b().errPagar[dades.error] || b().errPagar.servidor;
+  } catch (e) { $("err-pagar").textContent = b().errPagar.servidor; }
+  boto.disabled = false;
+});
+// Si el client torna enrere des de Stripe, el navegador pot ensenyar la pàgina tal com era
+addEventListener("pageshow", () => { $("pagar-stripe").disabled = false; });
+
+// En tornar de Stripe no ens creiem l'adreça de la pàgina: preguntem al servidor si s'ha pagat
+async function tornarDeStripe() {
+  const id = parametres.get("compra");
+  if (!id) { if (parametres.has("cancelada")) pas("pas-cistella"); return; }
+  try {
+    const c = await (await fetch(`${SERVIDOR}/compra?id=${encodeURIComponent(id)}`)).json();
+    if (!c.pagada) throw new Error("No consta com a pagada");
+    const quan = c.dia && new Intl.DateTimeFormat(locale(), { weekday: "long", day: "numeric" }).format(new Date(`${c.dia}T12:00`)).replace(",", "");
+    $("fet-text").textContent = c.entrega === "casa" ? b().fetCasa(c.nom, c.adreca, fraseArriba(diesArribada()), c.numero)
+      : b().fet(c.nom, b().el + quan, idioma === "en" ? c.franja : c.franja.replace("–", " a "), c.numero);
+    const fila = (nom, import_) => { const li = document.createElement("li"); [nom, euros(import_)].forEach((t) => { const s = document.createElement("span"); s.textContent = t; li.append(s); }); return li; };
+    const llista = document.createElement("ul");
+    llista.append(...c.linies.map(([nom, q, import_]) => fila(`${q} × ${nom}`, import_)));
+    const suma = document.createElement("p");
+    suma.className = "tiquet-total";
+    suma.append(...fila(b().pagatStripe, c.total).children);
+    $("fet-tiquet").replaceChildren(llista, suma);
+    $("fet-historial").hidden = true; // aquesta compra és al servidor, no en aquest navegador
+    cistella.clear();
+    pintarCistella();
+    pintarCataleg();
+    pas("pas-fet");
+  } catch (e) {
+    pas("pas-cistella");
+    $("err-tornada").textContent = b().errPagar.tornada;
+  }
+  history.replaceState(null, "", `?prova&lang=${idioma}`); // si es recarrega la pàgina, no torna a sortir
+}
+
 const botonsPagar = document.querySelectorAll("[data-pagar]");
 botonsPagar.forEach((boto) => boto.addEventListener("click", () => {
   botonsPagar.forEach((x) => { x.disabled = true; });
@@ -359,4 +415,5 @@ $("esborrar").addEventListener("click", () => {
 function pintarTot() { pintarCataleg(); pintarDies(); pintarCistella(); pintarHistorial(); calmar(); }
 document.addEventListener("idioma", pintarTot);
 pintarTot();
+if (ambStripe) tornarDeStripe();
 }

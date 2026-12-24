@@ -10,7 +10,7 @@ Web publicada en **https://genisolive.github.io**
 | `/restaurante` | 4. Restaurante «Fonda Ermengol» (estética Boutique, una dirección por idioma: `/restaurante/es/`, `/restaurante/en/`) | ✅ |
 | `/hamburgueseria` | 5. Hamburguesería «La Mossegada» (Llefià, estilo bar de toda la vida) | ✅ |
 | `/rostisseria` | Botiga de mostra «Ca la Flama»: carrito, hora de recollida i pagament simulat (productes, preus i horari a `carta.js`) | ✅ |
-| `/bicis-botiga` | Exemple del pla «Botiga en línia»: Radi amb cistella, talles, recollida o enviament a casa i pagament simulat (productes, preus i cost d'enviament a `cataleg.js`; comparteix estils i textos amb `/bicis`) | ✅ |
+| `/bicis-botiga` | Exemple del pla «Botiga en línia»: Radi amb cistella, talles, recollida o enviament a casa i pagament simulat (productes, preus i cost d'enviament a `cataleg.js`; comparteix estils i textos amb `/bicis`). Si es toca `cataleg.js`, cal executar `node bicis-botiga/generar-cataleg.js`. El pagament de prova amb Stripe s'explica a `bicis-botiga/servidor/README.md` | ✅ |
 | `/tienda` | 6. Tienda local | ⏳ |
 
 Hecho con HTML y CSS, sin frameworks, y alojado gratis en GitHub Pages.
