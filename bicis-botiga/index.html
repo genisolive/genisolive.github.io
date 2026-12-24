@@ -218,6 +218,7 @@
 
     <div id="pas-cistella" class="pas">
       <h2 id="t-cistella" tabindex="-1" data-i18n="tCistella">La teva cistella</h2>
+      <p class="err" id="err-tornada" role="alert"></p>
       <p id="buida" data-i18n="buida">Encara no hi ha res. Tria una bici o un servei del taller.</p>
       <ul id="linies"></ul>
       <div id="cistella-peu">
@@ -274,6 +275,12 @@
       <button type="button" class="enrere up" data-obre="pas-dades" data-i18n="enrere2">← Tornar enrere</button>
       <h2 tabindex="-1"><small class="up" data-i18n="aPagar">Total a pagar</small><span id="import"></span></h2>
       <p class="petit" id="resum-entrega"></p>
+      <div id="pagament-stripe" hidden>
+        <p class="prova" data-i18n="provaStripe">Pagament de prova amb Stripe. No es cobra res: fes servir la targeta 4242 4242 4242 4242, qualsevol data futura i qualsevol CVC. Posa un nom, un telèfon i una adreça inventats.</p>
+        <button type="button" class="btn btn-negre btn-ample" id="pagar-stripe"></button>
+        <p class="err" id="err-pagar" role="alert"></p>
+      </div>
+      <div id="pagament-simulat">
       <p class="prova" data-i18n="simulat">Pagament de prova. No es cobra res i no cal cap targeta. En una botiga de veritat, aquesta pantalla seria la de Stripe.</p>
       <button type="button" class="btn btn-bizum btn-ample" data-pagar="bizum" data-i18n="bizum">Paga amb Bizum</button>
       <p class="o" data-i18n="oTargeta">o amb targeta</p>
@@ -283,6 +290,7 @@
         <div><dt>CVC</dt><dd>123</dd></div>
       </dl>
       <button type="button" class="btn btn-negre btn-ample" data-pagar="targeta" id="pagar-targeta"></button>
+      </div>
     </div>
 
     <div id="pas-fet" class="pas" hidden>
@@ -291,7 +299,7 @@
       <p id="fet-text"></p>
       <div id="fet-tiquet" class="tiquet"></div>
       <button type="button" class="btn btn-negre btn-ample" id="seguir" data-i18n="seguir">Seguir mirant</button>
-      <button type="button" class="btn btn-fosc btn-ample" data-obre="pas-historial" data-i18n="meves">Les meves compres</button>
+      <button type="button" class="btn btn-fosc btn-ample" id="fet-historial" data-obre="pas-historial" data-i18n="meves">Les meves compres</button>
     </div>
 
     <div id="pas-historial" class="pas" hidden>
@@ -308,9 +316,9 @@
 
   <!-- Textos i funcions de la Completa + els de la botiga -->
   <script src="../bicis/textos.js?v=1"></script>
-  <script src="textos-botiga.js?v=2"></script>
-  <script src="cataleg.js?v=2"></script>
+  <script src="textos-botiga.js?v=3"></script>
+  <script src="cataleg.js?v=3"></script>
   <script src="../bicis/script.js?v=2"></script>
-  <script src="botiga.js?v=3"></script>
+  <script src="botiga.js?v=4"></script>
 </body>
 </html>

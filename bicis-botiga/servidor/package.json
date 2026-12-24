@@ -1,0 +1,22 @@
+{
+  "name": "botiga-radi-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "STRIPE_SECRET_KEY": {
+        "description": "La clau secreta **de prova** de Stripe. Comença per `sk_test_`. No l'enviïs mai a ningú."
+      },
+      "CONTRASENYA": {
+        "description": "Inventa't una contrasenya de 10 caràcters o més. És per entrar a la pantalla de comandes."
+      }
+    }
+  }
+}
