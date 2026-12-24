@@ -67,7 +67,7 @@
     "priceRange": "150–700 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=38">
+  <link rel="stylesheet" href="/style.css?v=39">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -300,9 +300,8 @@
     <section id="precios" class="seccion banda-montana">
       <div class="contenedor">
         <h2 class="titulo-grande" data-i18n="preciosTitulo">Clear prices. <span class='gris'>No surprises.</span></h2>
-        <p class="entradilla" data-i18n="preciosSub">Pay once and the website is yours. No compulsory fees. If you'd like me to handle changes for you, maintenance is €100 a month.</p>
-        <!-- La lista de cada plan sale siempre a la vista (también en el móvil):
-             es lo que diferencia un plan de otro -->
+        <p class="entradilla" data-i18n="preciosSub">Pay once and the website is yours. Maintenance is optional.</p>
+        <div class="plans">
         <div class="precios">
           <article class="precio cristal">
             <div class="precio-cabeza">
@@ -310,7 +309,7 @@
               <h3 data-i18n="p1Nombre">Basic Website</h3>
             </div>
             <p class="precio-cifra">300 € <span data-i18n="precioUnico">one-off payment</span></p>
-            <ul class="lista-check incluye" data-i18n="p1Lista"><li>One page with everything: who you are, services, opening hours and map</li><li>Call and “Get directions” buttons</li><li>Works perfectly on phones</li><li>In one language of your choice</li><li>Published online</li><li>2 rounds of changes</li></ul>
+            <p class="precio-frase" data-i18n="p1Frase">One page with the essentials of your business.</p>
             <a class="precio-ejemplo" href="/bicis-basica/">
               <img src="/assets/exemple-basica-600.webp" srcset="/assets/exemple-basica-600.webp 600w, /assets/exemple-basica.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
               <span class="ejemplo-texto">
@@ -326,7 +325,7 @@
               <h3 data-i18n="p2Nombre">Complete Website</h3>
             </div>
             <p class="precio-cifra">500 € <span data-i18n="precioUnico">one-off payment</span></p>
-            <ul class="lista-check incluye" data-i18n="p2Lista"><li>Everything in Basic</li><li>Several sections: menu or catalogue, photo gallery, reviews</li><li>Contact or booking form</li><li>Up to 3 languages (Catalan, Spanish, English)</li><li>Set up to show on Google (local SEO)</li><li>3 rounds of changes in total, instead of 2</li></ul>
+            <p class="precio-frase" data-i18n="p2Frase">Several sections, up to 3 languages and set up for Google.</p>
             <a class="precio-ejemplo" href="/bicis/?lang=en">
               <img src="/assets/exemple-completa-600.webp" srcset="/assets/exemple-completa-600.webp 600w, /assets/exemple-completa.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
               <span class="ejemplo-texto">
@@ -342,7 +341,7 @@
               <h3 data-i18n="p4Nombre">Online shop</h3>
             </div>
             <p class="precio-cifra"><small data-i18n="desDe">from</small> 700 € <span data-i18n="precioUnico">one-off payment</span></p>
-            <ul class="lista-check incluye" data-i18n="p4Lista"><li>Everything in Complete</li><li>A basket for several products</li><li>Payment by card or Bizum</li><li>Customers choose the pick-up day and time</li><li>A screen where you see orders come in</li><li>The money goes straight to your account</li></ul>
+            <p class="precio-frase" data-i18n="p4Frase">Customers buy online and the money goes straight to your account.</p>
             <a class="precio-ejemplo" href="/bicis-botiga/?lang=en">
               <img src="/assets/exemple-radi-botiga-600.webp" srcset="/assets/exemple-radi-botiga-600.webp 600w, /assets/exemple-radi-botiga.webp 960w" sizes="(max-width: 700px) 92vw, 380px" alt="" width="960" height="600" loading="lazy" decoding="async">
               <span class="ejemplo-texto">
@@ -352,13 +351,20 @@
               </span>
             </a>
           </article>
+        </div>
+
+        <!-- TAULA COMPARATIVA: les files surten de "taulaPlans", a idioma.js.
+             Al mòbil surt la primera (abans de les targetes), amb els 3 preus de cop -->
+        <div class="comparativa cristal"><table data-i18n="taulaPlans"><caption class="nomes-lector">What each plan includes</caption><thead><tr><td></td><th scope="col">Basic<span>300 €</span></th><th scope="col">Complete<span>500 €</span></th><th scope="col">Shop<span>from 700 €</span></th></tr></thead><tbody><tr><th scope="row">Information, hours and map</th><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr><tr><th scope="row">Call and directions buttons</th><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr><tr><th scope="row">Works perfectly on phones</th><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr><tr><th scope="row">Languages</th><td>1</td><td>up to 3</td><td>up to 3</td></tr><tr><th scope="row">Rounds of changes</th><td>2</td><td>3</td><td>3</td></tr><tr><th scope="row">Menu or catalogue, photos, reviews</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr><tr><th scope="row">Contact or booking form</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr><tr><th scope="row">Set up for Google (SEO)</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr><tr><th scope="row">Basket and online payment</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr><tr><th scope="row">Pick-up day and time</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr><tr><th scope="row">Screen with your orders</th><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="guio" aria-hidden="true">–</span><span class="nomes-lector">Not included</span></td><td><span class="tic" aria-hidden="true">✓</span><span class="nomes-lector">Included</span></td></tr></tbody></table></div>
+
+        <div class="precios precios-extra">
           <article class="precio cristal precio-ancho precio-medida">
             <div class="precio-cabeza">
               <p class="precio-etiqueta" data-i18n="p5Etiqueta">If you have something else in mind</p>
               <h3 data-i18n="p5Nombre">Custom website</h3>
             </div>
             <p class="precio-cifra" data-i18n="p5Cifra">Priced by project <span>fixed before we start</span></p>
-            <ul class="lista-check incluye" data-i18n="p5Lista"><li>You tell me what you have in mind and we design it together from scratch</li><li>You choose the style, sections and features</li><li>I tell you in writing what I can do, the price and the delivery date</li></ul>
+            <p class="precio-frase" data-i18n="p5Frase">We design it together from scratch: you choose the style, sections and features.</p>
             <a href="#contacto" class="boton-medida" data-i18n="p5Boton">Tell me your idea</a>
           </article>
           <article class="precio cristal precio-ancho">
@@ -367,10 +373,11 @@
               <h3 data-i18n="p3Nombre">Maintenance</h3>
             </div>
             <p class="precio-cifra">100 € <span data-i18n="p3Unidad">per month</span></p>
-            <ul class="lista-check incluye" data-i18n="p3Lista"><li>Updates to prices, hours, menu or photos, up to 10 a month</li><li>I check that everything works</li><li>No contract: stop whenever you like</li></ul>
+            <p class="precio-frase" data-i18n="p3Frase">Up to 10 changes a month, and I check that everything works. No contract.</p>
           </article>
         </div>
-        <p class="nota" data-i18n="preciosNota">I give you a fixed price in writing before I start. You pay half when you approve the first version and the rest on delivery, by Bizum or bank transfer.</p>
+        </div>
+        <p class="nota" data-i18n="preciosNota">Fixed price in writing. Half when you approve the first version and the rest on delivery, by Bizum or bank transfer.</p>
 
         <!-- OFERTA DE LANZAMIENTO (cristal oscuro).
              Cuando consigas un cliente, cambia "plazas" al principio de idioma.js.
@@ -378,7 +385,7 @@
         <div id="oferta" class="oferta">
           <div>
             <h3 data-i18n="ofertaTitulo">Offer for my first 3 clients</h3>
-            <p data-i18n="ofertaTexto">Basic Website for <strong>€150</strong> (instead of €300), Complete Website for <strong>€250</strong> (instead of €500) or Online Shop from <strong>€650</strong> (instead of €700), in return for letting me show your website here as an example.</p>
+            <p data-i18n="ofertaTexto">Basic for <strong>€150</strong>, Complete for <strong>€250</strong> or Shop from <strong>€650</strong>, if you let me show your website as an example.</p>
           </div>
           <div class="oferta-accion">
             <p class="plazas" data-i18n="ofertaPlazas"><strong>3</strong> spots left</p>
@@ -388,11 +395,11 @@
 
         <details class="no-incluido">
           <summary data-i18n="canviTitulo">What counts as a change?</summary>
-          <ul data-i18n="canviLista"><li><strong>A change</strong> is an update to one existing part of the website: the menu, the opening hours, the photo gallery or a piece of text. If you send it all in one message, 15 menu prices are 1 change. Opening hours plus the menu are 2 changes.</li><li><strong>With maintenance</strong> you get up to 10 changes a month. You send me the text, prices and photos ready to use. Unused changes don't carry over.</li><li><strong>A round of changes</strong> happens before the website goes live: you send me everything you'd like adjusted in a single list and I do it all at once.</li><li><strong>My own mistakes</strong> don't count as changes: I fix them for free.</li><li><strong>Anything new</strong>, such as a section, a language or a different design, is priced separately. I tell you the price first.</li></ul>
+          <ul data-i18n="canviLista"><li><strong>A change:</strong> updating one part of the website. The whole menu in one message is 1 change; the menu and the opening hours are 2.</li><li><strong>Maintenance:</strong> up to 10 changes a month, with text and photos ready to use. They don't carry over.</li><li><strong>A round:</strong> one list with every adjustment, before the website goes live.</li><li><strong>Free:</strong> fixing my own mistakes.</li><li><strong>Extra:</strong> new sections, languages or designs. I tell you the price first.</li></ul>
         </details>
         <details class="no-incluido">
           <summary data-i18n="noIncluidoTitulo">What's not included</summary>
-          <ul data-i18n="noIncluidoLista"><li><strong>Your own domain</strong> (yourbusiness.com): paid separately, about €10–15 a year. Without one, the website works the same on a free address.</li><li><strong>Professional photos:</strong> I use the photos you send me (phone photos are usually fine).</li><li><strong>Payment fees:</strong> with the online shop, the payment service (such as Stripe) keeps a small part of each sale.</li></ul>
+          <ul data-i18n="noIncluidoLista"><li><strong>Your own domain</strong> (yourbusiness.com): about €10–15 a year. Without one, you get a free address.</li><li><strong>Professional photos:</strong> I use yours, including phone photos.</li><li><strong>Payment fees:</strong> with the shop, the payment service (such as Stripe) takes a small part of each sale.</li></ul>
         </details>
       </div>
     </section>
@@ -492,7 +499,7 @@
     <p><a href="/avis-legal/#en" class="enlace-legal" data-i18n="avisLegal">Legal notice and privacy</a></p>
   </footer>
 
-  <script src="/idioma.js?v=39"></script>
+  <script src="/idioma.js?v=40"></script>
   <script src="/demos.js?v=2"></script>
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=2"></script>
