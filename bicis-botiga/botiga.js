@@ -163,9 +163,11 @@ function animarAfegir(boto) {
 }
 
 // ---------- 4. RECOLLIDA O ENVIAMENT ----------
+// L'hora de Barcelona, encara que qui compra tingui el mòbil amb l'hora d'un altre país
+const araBCN = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" }));
 const mesDia = (data) => `${String(data.getMonth() + 1).padStart(2, "0")}-${String(data.getDate()).padStart(2, "0")}`;
 function propersDies() {
-  const llista = [], ara = new Date();
+  const llista = [], ara = araBCN();
   for (let i = 0; llista.length < 3; i++) {
     const data = new Date(ara.getFullYear(), ara.getMonth(), ara.getDate() + i);
     if (FESTIUS.includes(mesDia(data))) continue;
@@ -177,7 +179,7 @@ function propersDies() {
 }
 // El primer i l'últim dia que pot arribar un enviament (sense comptar caps de setmana ni festius)
 function diesArribada() {
-  const ara = new Date(), arriba = [];
+  const ara = araBCN(), arriba = [];
   for (let i = 1, laborables = 0; arriba.length < 2; i++) {
     const data = new Date(ara.getFullYear(), ara.getMonth(), ara.getDate() + i);
     if ([0, 6].includes(data.getDay()) || FESTIUS.includes(mesDia(data))) continue;

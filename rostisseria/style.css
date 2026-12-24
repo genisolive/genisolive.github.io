@@ -126,6 +126,8 @@ h1 { font-size: clamp(42px, 7vw, 100px); grid-column: 1 / -1; max-width: 11em; }
 .com ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 56px; margin-top: 36px; }
 .com h3 { font-size: 28px; margin-bottom: 8px; }
 .com p { color: var(--gris); max-width: 24em; }
+.menu-dg small { display: block; margin-top: 6px; font-size: 14px; }
+.on small { font-size: 15px; }
 .on { background: var(--carbo); color: #fff; }
 .on .c { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; padding-block: 76px; }
 .on h2 { font-size: clamp(30px, 3.2vw, 42px); margin-bottom: 14px; }

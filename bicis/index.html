@@ -23,7 +23,7 @@
   <!-- La lletra és aquí mateix (lletres/): la web no demana res a Google -->
   <link rel="preload" as="font" type="font/woff2" href="lletres/arimo-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="fotos/portada.webp" imagesrcset="fotos/portada-900.webp 900w, fotos/portada.webp 1600w" imagesizes="100vw" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 
   <!-- Dades del negoci per a Google. Negoci fictici. -->
   <script type="application/ld+json">
@@ -46,10 +46,10 @@
 <body class="amb-barra">
   <a class="saltar" href="#bicis" data-i18n="saltar">Saltar a les bicis</a>
 
-  <div class="franja up"><div class="c">
-    <span data-i18n="franja">Revisió completa per 39 € fins a final de mes</span>
+  <aside class="franja up"><div class="c">
+    <span data-i18n="franja">Revisió completa per 39 €, a punt en 24 hores</span>
     <span>Poblenou · Barcelona</span>
-  </div></div>
+  </div></aside>
 
   <header class="cap"><div class="c">
     <a class="marca" href="#">RADI</a>
@@ -100,7 +100,7 @@
     </section>
 
     <section class="intro"><div class="c">
-      <p data-i18n="intro">Som l'Arnau i la Júlia. Fa deu anys que arreglem bicis al Poblenou i ens agrada que la gent vagi en bici: per això els preus són clars i et diem sempre què cal arreglar i què no.</p>
+      <p data-i18n="intro">Som l'Arnau i la Júlia. Des del 2014 arreglem bicis al Poblenou i ens agrada que la gent vagi en bici: per això els preus són clars i et diem sempre què cal arreglar i què no.</p>
     </div></section>
 
     <section class="files" data-i18n-aria="ariaAvantatges" aria-label="Per què Radi"><div class="c">
@@ -113,21 +113,21 @@
       <h2 class="titol" data-i18n="tBicis">Les nostres bicis</h2>
       <div class="graella" style="text-align:left">
         <article class="bici">
-          <img src="fotos/bici-ciutat.webp" alt="Bicicleta negra fotografiada de perfil sobre fons fosc" data-i18n-alt="altB1" width="700" height="494" loading="lazy">
+          <img src="fotos/bici-ciutat.webp" alt="Bicicleta urbana negra recolzada en una paret de fusta blanca" data-i18n-alt="altB1" width="700" height="525" loading="lazy">
           <h3>Radi Ciutat</h3>
           <p class="tipus up" data-i18n="b1">Urbana · 8 velocitats</p>
           <p class="preu">590 €</p>
           <a class="btn btn-clar btn-ample" href="#" data-bici="Radi Ciutat" data-i18n="pregunta">Pregunta per WhatsApp</a>
         </article>
         <article class="bici">
-          <img src="fotos/bici-rapida.webp" alt="Bicicleta negra i vermella recolzada en una paret amb grafits" data-i18n-alt="altB2" width="700" height="467" loading="lazy">
+          <img src="fotos/bici-rapida.webp" alt="Bicicleta negra d'una sola marxa, amb rodes de perfil alt, recolzada en una paret blanca" data-i18n-alt="altB2" width="700" height="525" loading="lazy">
           <h3>Radi Ràpida</h3>
           <p class="tipus up" data-i18n="b2">Una sola marxa · lleugera</p>
           <p class="preu">480 €</p>
           <a class="btn btn-clar btn-ample" href="#" data-bici="Radi Ràpida" data-i18n="pregunta">Pregunta per WhatsApp</a>
         </article>
         <article class="bici">
-          <img src="fotos/bici-electrica.webp" alt="Bicicleta negra amb rodes altes recolzada en una paret blanca" data-i18n-alt="altB3" width="700" height="972" loading="lazy">
+          <img src="fotos/bici-electrica.webp" alt="Bicicleta elèctrica amb cistell al davant i portapaquets, vista de costat" data-i18n-alt="altB3" width="700" height="525" loading="lazy">
           <h3 data-i18n="b3n">Radi Elèctrica</h3>
           <p class="tipus up" data-i18n="b3">Motor central · 70 km</p>
           <p class="preu">1.690 €</p>
@@ -176,10 +176,10 @@
               <option value="altre" data-i18n="oAltre">Una altra cosa</option>
             </select>
           </label>
-          <label class="camp"><span data-i18n="cDia">Dia</span><input type="date" id="dia"></label>
+          <label class="camp"><span data-i18n="cDia">Dia</span><input type="date" id="dia" aria-describedby="error"></label>
         </div>
         <div class="parella">
-          <label class="camp"><span data-i18n="cNom">Nom</span><input type="text" id="nom" autocomplete="given-name"></label>
+          <label class="camp"><span data-i18n="cNom">Nom</span><input type="text" id="nom" autocomplete="given-name" aria-describedby="error"></label>
           <label class="camp"><span data-i18n="cTelefon">Telèfon (opcional)</span><input type="tel" id="telefon" autocomplete="tel" inputmode="tel"></label>
         </div>
         <label class="camp"><span data-i18n="cQue">Què li passa a la bici?</span><textarea id="que" rows="3"></textarea></label>
@@ -196,6 +196,7 @@
           <li data-dies="6"><span data-i18n="h2d">Dissabte</span><span>10:00–14:00</span></li>
           <li data-dies="0"><span data-i18n="h3d">Diumenge</span><span data-i18n="tancat">Tancat</span></li>
         </ul>
+        <p class="festius" data-i18n="festius">Festius tancats: 25 i 26 de desembre, 1 i 6 de gener.</p>
         <p class="adreca">Carrer de Pujades, 112 · 08005 Barcelona<br><a href="#" data-demo="trucada">93 486 21 07</a></p>
       </div>
       <div class="mapa" id="mapa">
@@ -224,7 +225,7 @@
 
   <div class="avis" id="avis" role="status"></div>
 
-  <script src="textos.js?v=1"></script>
-  <script src="script.js?v=2"></script>
+  <script src="textos.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

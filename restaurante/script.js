@@ -17,6 +17,10 @@ const torns = {
   2: [[13, 16], [20, 23]], 3: [[13, 16], [20, 23]], 4: [[13, 16], [20, 23]],
   5: [[13, 16], [20, 23]], 6: [[13, 16], [20, 23]],
 };
+// Dies de festa que tanquem (mes-dia)
+const FESTIUS = ["12-25", "12-26", "01-01", "01-06"];
+// Els torns d'una data "AAAA-MM-DD" (cap, si és festa)
+const tornsDe = (data) => (FESTIUS.includes(data.slice(5)) ? [] : torns[diaDeLaSetmana(data)]);
 const formatHora = (h) => `${Math.floor(h)}:${h % 1 ? "30" : "00"}`;
 
 // L'hora de BARCELONA, encara que qui mira la web sigui en un altre país
@@ -42,7 +46,7 @@ const nomDelDia = (data) => new Intl.DateTimeFormat(idioma, { weekday: "long", t
 // ===== 2. "ARA OBERT / ARA TANCAT" a la portada =====
 function actualitzarEstat() {
   const { data, dia, hora } = araABarcelona();
-  const avui = torns[dia];
+  const avui = tornsDe(data);
   const titol = document.getElementById("estat-titol");
   const hores = document.getElementById("estat-hores");
   const ara = avui.find(([obre, tanca]) => hora >= obre && hora < tanca);
@@ -56,15 +60,15 @@ function actualitzarEstat() {
     if (mesTard) {
       hores.textContent = t("obrimA")(formatHora(mesTard[0]));
     } else {
-      // Busquem el pròxim dia que obrim (si demà és dilluns, és dimarts)
+      // Busquem el pròxim dia que obrim (si demà és dilluns, és dimarts; els festius també se salten)
       let n = 1;
-      while (!torns[(dia + n) % 7].length) n++;
-      const hora1 = formatHora(torns[(dia + n) % 7][0][0]);
+      while (!tornsDe(sumarDies(data, n)).length) n++;
+      const hora1 = formatHora(tornsDe(sumarDies(data, n))[0][0]);
       hores.textContent = n === 1 ? t("dema")(hora1) : t("obrimDia")(nomDelDia(sumarDies(data, n)), hora1);
     }
   }
   document.querySelectorAll(".horari tr").forEach((fila) => {
-    fila.classList.toggle("avui", fila.dataset.dies.split(",").includes(String(dia)));
+    fila.classList.toggle("avui", avui.length > 0 && fila.dataset.dies.split(",").includes(String(dia)));
   });
 }
 
@@ -72,8 +76,9 @@ function actualitzarEstat() {
 function pintarMenuDia() {
   const { data, dia, hora } = araABarcelona();
   // Avui, si hi ha menú i encara no han tancat la cuina del migdia; si no, el pròxim dia amb menú
-  let n = menusDia[dia] && hora < 16 ? 0 : 1;
-  while (!menusDia[(dia + n) % 7]) n++;
+  const hiHaMenu = (n) => menusDia[(dia + n) % 7] && tornsDe(sumarDies(data, n)).length;
+  let n = hiHaMenu(0) && hora < 16 ? 0 : 1;
+  while (!hiHaMenu(n)) n++;
   const menu = menusDia[(dia + n) % 7];
   const nomDia = nomDelDia(sumarDies(data, n));
   const llista = (plats) => plats.map((p) => `<li>${p[posicio]}</li>`).join("");
@@ -97,9 +102,9 @@ const error = document.getElementById("r-error");
 // Hores per reservar: cada mitja hora, fins a 1 hora abans de tancar cada torn
 function horesDisponibles(data) {
   const ara = araABarcelona();
-  if (data < ara.data) return [];
+  if (!data || data < ara.data) return [];
   const hores = [];
-  for (const [obre, tanca] of torns[diaDeLaSetmana(data)]) {
+  for (const [obre, tanca] of tornsDe(data)) {
     for (let h = obre; h <= tanca - 1; h += 0.5) {
       if (data !== ara.data || h > ara.hora + 0.5) hores.push(formatHora(h));
     }

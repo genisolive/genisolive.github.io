@@ -4,6 +4,7 @@
 // A «frasesBotiga» hi ha els que escriu botiga.js, en els 3 idiomes.
 // =========================================================
 Object.assign(textos.es, {
+  descripcio: "Compra tu bici online y recíbela en casa o pasa a buscarla por el Poblenou (Barcelona). Web de muestra.",
   titol: "Radi · Tienda de bicis online, Barcelona",
   franjaB: "Te lo enviamos a casa o lo recoges en el Poblenou", franjaB2: "Pago con tarjeta o Bizum",
   cistella: "Cesta", h1b: "Elige la bici y recíbela en casa o pasa a buscarla", botoComprar: "Comprar una bici",
@@ -11,7 +12,7 @@ Object.assign(textos.es, {
   tPreusB: "Paga el taller y trae la bici",
   c1: "1. Elige y paga", c1t: "Añade a la cesta las bicis y los servicios que quieras. Pagas con tarjeta o Bizum.",
   c2: "2. En casa o en la tienda", c2t: "Te enviamos la bici a casa o la recoges el día y la hora que quieras. Siempre sale montada y a punto.",
-  c3: "3. Pruébala", c3t: "Date una vuelta. Si la recoges en la tienda, te ajustamos el sillín. Si no te va bien, te devolvemos el dinero.",
+  c3: "3. Pruébala", c3t: "Date una vuelta. Si la recoges en la tienda, te ajustamos el sillín. Si no te va bien, tienes 14 días para devolverla.",
   tancarB: "Cerrar", tCistella: "Tu cesta", buida: "Todavía no hay nada. Elige una bici o un servicio del taller.",
   com: "¿Cómo lo quieres recibir?", eBotiga: "Recoger en la tienda", eCasa: "Envío a casa", gratis: "Gratis",
   nomesBotiga: "Los servicios del taller se hacen en la tienda. Si quieres recibir la bici en casa, compra el servicio aparte.",
@@ -28,6 +29,7 @@ Object.assign(textos.es, {
   peuMostraB: "Negocio inventado: es una web de muestra (ejemplo de la tienda online).",
 });
 Object.assign(textos.en, {
+  descripcio: "Buy your bike online and get it delivered or pick it up in Poblenou (Barcelona). Sample website.",
   titol: "Radi · Online bike shop, Barcelona",
   franjaB: "Home delivery or pick-up in Poblenou", franjaB2: "Pay by card or Bizum",
   cistella: "Basket", h1b: "Choose your bike and get it delivered or pick it up", botoComprar: "Buy a bike",
@@ -35,7 +37,7 @@ Object.assign(textos.en, {
   tPreusB: "Pay for repairs, bring the bike",
   c1: "1. Choose and pay", c1t: "Add the bikes and services you want to your basket. Pay by card or Bizum.",
   c2: "2. Home or shop", c2t: "We deliver the bike to your home, or you pick it up on the day and time you choose. It always leaves built and ready.",
-  c3: "3. Try it", c3t: "Take it for a ride. If you pick it up at the shop, we adjust the saddle. If it isn't right, we give you your money back.",
+  c3: "3. Try it", c3t: "Take it for a ride. If you pick it up at the shop, we adjust the saddle. If it isn't right, you have 14 days to return it.",
   tancarB: "Close", tCistella: "Your basket", buida: "Nothing here yet. Choose a bike or a workshop service.",
   com: "How do you want to get it?", eBotiga: "Pick up at the shop", eCasa: "Home delivery", gratis: "Free",
   nomesBotiga: "Workshop services are done at the shop. If you want the bike delivered, buy the service separately.",

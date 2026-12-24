@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#1c1613">
   <!-- Negoci fictici (web de mostra): que Google no el mostri com si fos real -->
   <meta name="robots" content="noindex">
@@ -20,7 +21,7 @@
   <!-- Fotos: Unsplash (llicència lliure). Lletres: Gabarito i Instrument Sans, guardades a lletres/ -->
   <link rel="preload" as="font" type="font/woff2" href="lletres/gabarito-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="lletres/instrument-sans-latin.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
   <!-- Dins del mòbil del portafoli, la capçalera baixa una mica perquè la càmera no la tapi -->
   <script>if (window.self !== window.top) document.documentElement.classList.add("dins-mobil");</script>
 </head>
@@ -52,7 +53,7 @@
     </div>
     <div class="portada-text c">
       <h1 data-i18n="h1">Pollastre a l'ast, a punt quan arribes</h1>
-      <p data-i18n="entradeta">Tria, paga des del mòbil i passa a buscar-ho a l'hora que et vagi bé. Sense cues.</p>
+      <p data-i18n="entradeta">Tria, paga des del mòbil i passa a buscar&#8288;-&#8288;ho a l'hora que et vagi bé. Sense cues.</p>
       <div class="tria-hora">
         <label><span data-i18n="recollida">Recollida</span><select id="dia-portada"></select></label>
         <label><span data-i18n="hora">Hora</span><select id="hora-portada"></select></label>
@@ -97,7 +98,7 @@
     <section class="menu-dg">
       <div class="c">
         <h2 data-i18n="menuTitol">Dinar de diumenge, resolt</h2>
-        <p><span data-i18n="menuText">Pollastre, patates i amanida per a quatre</span><b id="preu-menu"></b></p>
+        <p><span data-i18n="menuText">Pollastre, patates i amanida per a quatre</span><b id="preu-menu"></b><small id="al-menu"></small></p>
         <button type="button" class="boto fosc" id="afegir-menu" data-i18n="menuBoto">Afegir el menú</button>
       </div>
     </section>
@@ -115,8 +116,8 @@
     <!-- ===== ON SOM ===== -->
     <section class="on" id="on">
       <div class="c">
-        <div><h2 data-i18n="tOn">Vine a buscar-ho</h2><p><span data-i18n="adreca">Carrer inventat, 12</span><br><span data-i18n="horari">De divendres a diumenge, de 12:30 a 15:30</span></p></div>
-        <div><h2 data-i18n="tCanvi">T'ha sortit un imprevist?</h2><p data-i18n="canvi">Pots anul·lar la comanda fins a dues hores abans i et tornem els diners.</p></div>
+        <div><h2 data-i18n="tOn">Vine a buscar-ho</h2><p><span data-i18n="adreca">Carrer Inventat, 12</span><br><span data-i18n="horari">De divendres a diumenge, de 12:30 a 15:30</span><br><small data-i18n="festius">Festius tancats: 25 i 26 de desembre, 1 i 6 de gener.</small></p></div>
+        <div><h2 data-i18n="tCanvi">T'ha sortit un imprevist?</h2><p data-i18n="canvi">Truca'ns al 93 000 00 00 fins a dues hores abans, digues el número de comanda i et tornem els diners.</p></div>
       </div>
     </section>
     <!-- Botó fix de baix, només al mòbil i quan hi ha alguna cosa a la comanda -->
@@ -180,7 +181,7 @@
   </dialog>
 
   <script src="carta.js?v=3"></script>
-  <script src="textos.js?v=3"></script>
-  <script src="script.js?v=4"></script>
+  <script src="textos.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

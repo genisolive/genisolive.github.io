@@ -5,6 +5,9 @@
 
 const textos = {
   ca: {
+    descripcio: "Cafè d'especialitat torrat al barri, dolços fets cada matí i brunch els diumenges a Gràcia, Barcelona. Terrassa, gossos benvinguts i reserves per WhatsApp.",
+    festius: "Festius tancats: 25 i 26 de desembre, 1 i 6 de gener.", errFesta: "Aquest dia és festa i tanquem. Tria'n un altre.",
+    tancatDia: (dia, obre) => `Tancat · obrim ${dia} a les ${obre}`,
     titol: "La Tassa Lenta · Cafè d'especialitat a Gràcia, Barcelona",
     barra: "Veniu en colla? Us guardem taula",
     saltar: "Salta a la carta",
@@ -56,6 +59,9 @@ const textos = {
   },
 
   es: {
+    descripcio: "Café de especialidad tostado en el barrio, dulces hechos cada mañana y brunch los domingos en Gràcia, Barcelona. Terraza, perros bienvenidos y reservas por WhatsApp.",
+    festius: "Cerrado los festivos: 25 y 26 de diciembre, 1 y 6 de enero.", errFesta: "Ese día es fiesta y cerramos. Elige otro.",
+    tancatDia: (dia, obre) => `Cerrado · abrimos el ${dia} a las ${obre}`,
     titol: "La Tassa Lenta · Café de especialidad en Gràcia, Barcelona",
     barra: "¿Venís en grupo? Os guardamos mesa",
     saltar: "Saltar a la carta",
@@ -106,6 +112,9 @@ const textos = {
   },
 
   en: {
+    descripcio: "Specialty coffee roasted nearby, fresh pastries every morning and Sunday brunch in Gràcia, Barcelona. Terrace, dogs welcome and bookings on WhatsApp.",
+    festius: "Closed on public holidays: 25 and 26 December, 1 and 6 January.", errFesta: "That's a public holiday and we're closed. Please pick another day.",
+    tancatDia: (dia, obre) => `Closed · we open on ${dia} at ${obre}`,
     titol: "La Tassa Lenta · Specialty coffee in Gràcia, Barcelona",
     barra: "Coming as a group? We'll save you a table",
     saltar: "Skip to the menu",

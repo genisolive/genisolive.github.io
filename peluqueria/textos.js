@@ -5,6 +5,8 @@
 
 const textos = {
   ca: {
+    descripcio: "Perruqueria, barberia i maquillatge al centre de Granollers des de 2017. Color, talls, pentinats de núvia i cita per WhatsApp.",
+    festius: "Festius tancats: 25 i 26 de desembre, 1 i 6 de gener.", errFesta: "Aquest dia és festa i tanquem. Tria'n un altre.",
     titol: "Arrel · Perruqueria i barberia a Granollers",
     saltar: "Salta a demanar cita",
     menuServeis: "Serveis", menuEquip: "L'equip", menuLocal: "El local", menuPreguntes: "Preguntes", menuContacte: "Contacte",
@@ -115,6 +117,8 @@ const textos = {
   },
 
   es: {
+    descripcio: "Peluquería, barbería y maquillaje en el centro de Granollers desde 2017. Color, cortes, peinados de novia y cita por WhatsApp.",
+    festius: "Cerrado los festivos: 25 y 26 de diciembre, 1 y 6 de enero.", errFesta: "Ese día es fiesta y cerramos. Elige otro.",
     titol: "Arrel · Peluquería y barbería en Granollers",
     saltar: "Saltar a pedir cita",
     menuServeis: "Servicios", menuEquip: "El equipo", menuLocal: "El local", menuPreguntes: "Preguntas", menuContacte: "Contacto",
@@ -225,6 +229,8 @@ const textos = {
   },
 
   en: {
+    descripcio: "Hair salon, barber and make-up in the centre of Granollers since 2017. Colour, cuts, bridal hair and booking by WhatsApp.",
+    festius: "Closed on public holidays: 25 and 26 December, 1 and 6 January.", errFesta: "That's a public holiday and we're closed. Please pick another day.",
     titol: "Arrel · Hair salon and barber in Granollers",
     saltar: "Skip to booking",
     menuServeis: "Services", menuEquip: "The team", menuLocal: "The salon", menuPreguntes: "FAQ", menuContacte: "Contact",

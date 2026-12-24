@@ -18,6 +18,7 @@ function preu(n, idioma) {
 
 const textos = {
   ca: {
+    festius: "Festius tancats: 25 i 26 de desembre, 1 i 6 de gener.",
     ruta: "/restaurante/", locale: "ca_ES",
     titol: "Fonda Ermengol · Cuina catalana de mercat a Sant Gervasi, Barcelona",
     descripcio: "Cuina catalana de mercat des de 1962 a Sant Gervasi, Barcelona. Menú de migdia, menú degustació de l'àvia Roser i reserves per WhatsApp.",
@@ -110,6 +111,7 @@ const textos = {
   },
 
   es: {
+    festius: "Cerrado los festivos: 25 y 26 de diciembre, 1 y 6 de enero.",
     ruta: "/restaurante/es/", locale: "es_ES",
     titol: "Fonda Ermengol · Cocina catalana de mercado en Sant Gervasi, Barcelona",
     descripcio: "Cocina catalana de mercado desde 1962 en Sant Gervasi, Barcelona. Menú del día, menú degustación de la abuela Roser y reservas por WhatsApp.",
@@ -200,6 +202,7 @@ const textos = {
   },
 
   en: {
+    festius: "Closed on public holidays: 25 and 26 December, 1 and 6 January.",
     ruta: "/restaurante/en/", locale: "en_GB",
     titol: "Fonda Ermengol · Catalan market cooking in Sant Gervasi, Barcelona",
     descripcio: "Catalan market cooking since 1962 in Sant Gervasi, Barcelona. Weekday lunch menu, Grandma Roser's tasting menu and bookings via WhatsApp.",

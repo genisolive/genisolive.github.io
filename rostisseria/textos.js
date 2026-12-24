@@ -4,6 +4,8 @@
 // =========================================================
 const textos = {
   es: {
+    descripcio: "Web de muestra de una rostisería: elige los platos, di a qué hora vienes y paga desde el móvil.",
+    festius: "Cerrado los festivos: 25 y 26 de diciembre, 1 y 6 de enero.",
     titol: "Ca la Flama · Pollo a l'ast para llevar",
     saltar: "Salta a la carta", mostra: "Web de muestra: el negocio es inventado y no se cobra nada.",
     menuCarta: "La carta", menuCom: "Cómo funciona", menuOn: "Dónde estamos", comanda: "Pedido",
@@ -17,8 +19,8 @@ const textos = {
     tCom: "Sin colas ni llamadas", c1: "Elige", c1t: "Añade todo lo que quieras al pedido y mira el total antes de pagar.",
     c2: "Di la hora", c2t: "Escoge el día y la hora. Si una hora está llena, no se puede elegir.",
     c3: "Recógelo", c3t: "Di tu número en el mostrador y llévatelo caliente.",
-    tOn: "Ven a buscarlo", adreca: "Calle inventada, 12", horari: "De viernes a domingo, de 12:30 a 15:30",
-    tCanvi: "¿Te ha surgido un imprevisto?", canvi: "Puedes anular el pedido hasta dos horas antes y te devolvemos el dinero.",
+    tOn: "Ven a buscarlo", adreca: "Calle Inventada, 12", horari: "De viernes a domingo, de 12:30 a 15:30",
+    tCanvi: "¿Te ha surgido un imprevisto?", canvi: "Llámanos al 93 000 00 00 hasta dos horas antes, di el número de pedido y te devolvemos el dinero.",
     veure: "Ver el pedido", peuMostra: "Negocio inventado: es una web de muestra.", peuPortafoli: "Hecha por Genís · Ver el portafolio", peuLegal: "Aviso legal",
     ariaMenu: "Secciones", ariaIdioma: "Idioma", ariaFiltre: "Filtrar la carta", tancar: "Cerrar",
     aNom: "¿A nombre de quién?", nom: "Nombre", telefon: "Teléfono", telAjuda: "Solo por si hay algún problema con el pedido.", continuar: "Continuar al pago", enrere: "Volver al pedido",
@@ -30,6 +32,8 @@ const textos = {
     altPortada: "Pollo asado entero en una sartén de hierro, con hojas de perejil",
   },
   en: {
+    descripcio: "Sample website for a rotisserie: choose your dishes, say when you're coming and pay on your phone.",
+    festius: "Closed on public holidays: 25 and 26 December, 1 and 6 January.",
     titol: "Ca la Flama · Roast chicken to take away",
     saltar: "Skip to the menu", mostra: "Sample website: this business is made up and nothing is charged.",
     menuCarta: "Menu", menuCom: "How it works", menuOn: "Find us", comanda: "Order",
@@ -44,7 +48,7 @@ const textos = {
     c2: "Pick a time", c2t: "Choose the day and time. If a time is full, you can't select it.",
     c3: "Collect it", c3t: "Give your number at the counter and take it home hot.",
     tOn: "Come and get it", adreca: "12 Made-up Street", horari: "Friday to Sunday, 12:30 to 15:30",
-    tCanvi: "Change of plans?", canvi: "You can cancel up to two hours before and we'll refund you.",
+    tCanvi: "Change of plans?", canvi: "Call us on 93 000 00 00 up to two hours before, give your order number and we'll refund you.",
     veure: "View order", peuMostra: "Made-up business: this is a sample website.", peuPortafoli: "Made by Genís · See the portfolio", peuLegal: "Legal notice",
     ariaMenu: "Sections", ariaIdioma: "Language", ariaFiltre: "Filter the menu", tancar: "Close",
     aNom: "Who is it for?", nom: "Name", telefon: "Phone", telAjuda: "Only in case there is a problem with your order.", continuar: "Continue to payment", enrere: "Back to the order",
@@ -59,17 +63,17 @@ const textos = {
 
 const frases = {
   ca: { avui: "Avui", dema: "Demà", ple: "ple", afegir: (n) => `Afegir ${n}`, treure: (n) => `Treure ${n}`, quantitat: (q, n) => `${q} de ${n} a la comanda`,
-    al: "Conté", sense: "Sense al·lèrgens principals", noms: { gluten: "gluten", lactosi: "lactosi", ou: "ou", crustacis: "crustacis" },
+    al: "Conté", sense: "Sense al·lèrgens principals", noms: { gluten: "gluten", lactosi: "llet", ou: "ou", crustacis: "crustacis" },
     pagar: (e) => `Pagar ${e}`, aLes: (d, h) => `${d} a les ${h}`, errNom: "Escriu el nom de qui vindrà.", errTel: "Escriu un telèfon de 9 xifres.", aNomDe: (n) => `, a nom de ${n}`,
     afegit: "Afegit ✓", numero: (n) => `Comanda ${n}`, perRecollir: "Per recollir", passada: "Passada", recollida: "Recollida", pagada: "Pagada", repetir: "Tornar a demanar",
     metode: { bizum: "Pagat amb Bizum", targeta: "Pagat amb targeta" }, capComanda: "Encara no tens cap comanda pagada.", segurEsborrar: "Segur? Torna a prémer per esborrar" },
   es: { avui: "Hoy", dema: "Mañana", ple: "lleno", afegir: (n) => `Añadir ${n}`, treure: (n) => `Quitar ${n}`, quantitat: (q, n) => `${q} de ${n} en el pedido`,
-    al: "Contiene", sense: "Sin alérgenos principales", noms: { gluten: "gluten", lactosi: "lactosa", ou: "huevo", crustacis: "crustáceos" },
+    al: "Contiene", sense: "Sin alérgenos principales", noms: { gluten: "gluten", lactosi: "leche", ou: "huevo", crustacis: "crustáceos" },
     pagar: (e) => `Pagar ${e}`, aLes: (d, h) => `${d} a las ${h}`, errNom: "Escribe el nombre de quien vendrá.", errTel: "Escribe un teléfono de 9 cifras.", aNomDe: (n) => `, a nombre de ${n}`,
     afegit: "Añadido ✓", numero: (n) => `Pedido ${n}`, perRecollir: "Por recoger", passada: "Pasado", recollida: "Recogida", pagada: "Pagado", repetir: "Volver a pedir",
     metode: { bizum: "Pagado con Bizum", targeta: "Pagado con tarjeta" }, capComanda: "Todavía no tienes ningún pedido pagado.", segurEsborrar: "¿Seguro? Pulsa otra vez para borrar" },
   en: { avui: "Today", dema: "Tomorrow", ple: "full", afegir: (n) => `Add ${n}`, treure: (n) => `Remove ${n}`, quantitat: (q, n) => `${q} × ${n} in your order`,
-    al: "Contains", sense: "No main allergens", noms: { gluten: "gluten", lactosi: "lactose", ou: "egg", crustacis: "crustaceans" },
+    al: "Contains", sense: "No main allergens", noms: { gluten: "gluten", lactosi: "milk", ou: "egg", crustacis: "crustaceans" },
     pagar: (e) => `Pay ${e}`, aLes: (d, h) => `${d} at ${h}`, errNom: "Enter the name of the person collecting.", errTel: "Enter a 9-digit phone number.", aNomDe: (n) => `, for ${n}`,
     afegit: "Added ✓", numero: (n) => `Order ${n}`, perRecollir: "To collect", passada: "Past", recollida: "Pick-up", pagada: "Paid", repetir: "Order again",
     metode: { bizum: "Paid with Bizum", targeta: "Paid by card" }, capComanda: "You don't have any paid orders yet.", segurEsborrar: "Sure? Press again to clear" },

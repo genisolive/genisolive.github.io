@@ -6,7 +6,7 @@
 
 // ---------- 1. IDIOMES (CA · ES · EN) ----------
 // Ordre: el de l'enllaç (?lang=es) > el que ha triat abans > el del navegador > català
-textos.ca = { titol: document.title };
+textos.ca = { titol: document.title, descripcio: document.querySelector("meta[name=description]").content };
 document.querySelectorAll("[data-i18n]").forEach((el) => { textos.ca[el.dataset.i18n] ??= el.innerHTML; });
 document.querySelectorAll("[data-i18n-alt]").forEach((el) => { textos.ca[el.dataset.i18nAlt] ??= el.alt; });
 document.querySelectorAll("[data-i18n-aria]").forEach((el) => { textos.ca[el.dataset.i18nAria] ??= el.getAttribute("aria-label"); });
@@ -30,6 +30,7 @@ function posarIdioma(nou) {
   const t = textos[nou];
   document.documentElement.lang = nou;
   document.title = t.titol;
+  document.querySelector("meta[name=description]").content = t.descripcio;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const text = t[el.dataset.i18n];
     if (text !== undefined && el.innerHTML !== text) el.innerHTML = text;
@@ -62,31 +63,40 @@ const horari = {
   4: [[600, 840], [960, 1200]], 5: [[600, 840], [960, 1200]],
   6: [[600, 840]],
 };
+// Dies de festa que tanquem (mes-dia)
+const DIES_FESTA = ["12-25", "12-26", "01-01", "01-06"];
+const esFesta = (data) => DIES_FESTA.includes(data.slice(5));
+const diaDeLaSetmana = (data) => new Date(`${data}T12:00:00Z`).getUTCDay();
+const horariDe = (data) => (esFesta(data) ? [] : horari[diaDeLaSetmana(data)]);
+function sumarDies(data, n) {
+  const d = new Date(`${data}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
 const hora = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 // L'hora de Barcelona, encara que qui mira sigui en un altre país
 function araBarcelona() {
-  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
   const v = (tipus) => parts.find((p) => p.type === tipus).value;
-  const dia = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(v("weekday"));
-  return { dia, minuts: Number(v("hour")) * 60 + Number(v("minute")) };
+  return { data: `${v("year")}-${v("month")}-${v("day")}`, minuts: Number(v("hour")) * 60 + Number(v("minute")) };
 }
 
 function actualitzarEstat() {
-  const { dia, minuts } = araBarcelona();
+  const { data, minuts } = araBarcelona();
   const estat = document.getElementById("estat");
-  const tram = horari[dia].find(([obre, tanca]) => minuts >= obre && minuts < tanca);
+  const tram = horariDe(data).find(([obre, tanca]) => minuts >= obre && minuts < tanca);
   if (tram) {
     estat.textContent = f().obert(hora(tram[1]));
     estat.classList.add("obert");
   } else {
     // Busquem la propera obertura (avui més tard o els dies següents)
     let text = "";
-    for (let i = 0; i < 7 && !text; i++) {
-      const d = (dia + i) % 7;
-      const seguent = horari[d].find(([obre]) => i > 0 || obre > minuts);
+    for (let i = 0; i < 15 && !text; i++) {
+      const d = sumarDies(data, i);
+      const seguent = horariDe(d).find(([obre]) => i > 0 || obre > minuts);
       if (seguent) {
-        const quan = i === 0 ? f().avui : i === 1 ? f().dema : f().elDia(f().dies[d]);
+        const quan = i === 0 ? f().avui : i === 1 ? f().dema : f().elDia(f().dies[diaDeLaSetmana(d)]);
         text = f().tancat(quan, hora(seguent[0]));
       }
     }
@@ -95,7 +105,7 @@ function actualitzarEstat() {
   }
   // L'horari marca la fila d'avui
   document.querySelectorAll("#horari li").forEach((li) => {
-    li.classList.toggle("avui", li.dataset.dies.split(",").map(Number).includes(dia));
+    li.classList.toggle("avui", !esFesta(data) && li.dataset.dies.split(",").map(Number).includes(diaDeLaSetmana(data)));
   });
 }
 setInterval(actualitzarEstat, 60000);
@@ -130,9 +140,17 @@ document.querySelectorAll("[data-bici]").forEach((boto) => {
 const formulari = document.getElementById("formulari");
 const campDia = document.getElementById("dia");
 const error = document.getElementById("error");
-// No es pot triar un dia passat
-const avuiISO = new Date().toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" });
-campDia.min = avuiISO;
+// No es pot triar un dia passat, ni avui si ja hem tancat
+{
+  const { data, minuts } = araBarcelona();
+  campDia.min = horariDe(data).some(([, tanca]) => minuts < tanca) ? data : sumarDies(data, 1);
+}
+const campNom = document.getElementById("nom");
+function mostrarError(text, camp) {
+  error.textContent = text;
+  camp.setAttribute("aria-invalid", "true");
+  camp.focus();
+}
 
 formulari.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -141,10 +159,13 @@ formulari.addEventListener("submit", (e) => {
   if (que && !/[.!?]$/.test(que)) que += ".";
   const servei = document.getElementById("servei");
   error.textContent = "";
-  if (!nom) { error.textContent = f().errNom; document.getElementById("nom").focus(); return; }
-  if (!campDia.value) { error.textContent = f().errDia; campDia.focus(); return; }
+  [campNom, campDia].forEach((camp) => camp.removeAttribute("aria-invalid"));
+  if (!campDia.value) return mostrarError(f().errDia, campDia);
+  if (campDia.value < campDia.min) return mostrarError(f().errPassat, campDia);
+  if (esFesta(campDia.value)) return mostrarError(f().errFesta, campDia);
   const data = new Date(`${campDia.value}T12:00:00`);
-  if (data.getDay() === 0) { error.textContent = f().errDiumenge; campDia.focus(); return; }
+  if (data.getDay() === 0) return mostrarError(f().errDiumenge, campDia);
+  if (!nom) return mostrarError(f().errNom, campNom);
   const dia = data.toLocaleDateString(idioma === "en" ? "en-GB" : idioma === "es" ? "es-ES" : "ca-ES", { weekday: "long", day: "numeric", month: "long" });
   const nomServei = servei.options[servei.selectedIndex].textContent.split(" · ")[0].toLowerCase();
   avisWhatsapp(f().missatgeReserva({ nom, dia, servei: nomServei, que }));
