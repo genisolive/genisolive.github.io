@@ -1,5 +1,7 @@
 {
   "name": "botiga-radi",
   "main": "src/index.js",
-  "compatibility_date": "2026-12-01"
+  "compatibility_date": "2026-12-01",
+  // Cada 5 minuts mira si queda algun correu per enviar
+  "triggers": { "crons": ["*/5 * * * *"] }
 }

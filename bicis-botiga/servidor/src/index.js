@@ -4,8 +4,9 @@
 //   /pagar       rep la cistella, calcula el preu i obre el pagament a Stripe
 //   /compra      diu si una compra s'ha pagat (ho pregunta a Stripe)
 //   /comandes    la pantalla de la botiga, amb contrasenya
+// Quan es paga una compra, envia un correu al client i un altre a la botiga (a través de Gmail: correu/gmail.gs).
 // No hi ha base de dades: les comandes es llegeixen de Stripe.
-// Les dues dades secretes (STRIPE_SECRET_KEY i CONTRASENYA) es guarden a Cloudflare, mai aquí.
+// Les dades secretes (STRIPE_SECRET_KEY, CONTRASENYA i CORREU_URL) es guarden a Cloudflare, mai aquí.
 // =========================================================
 const BOTIGA = "https://genisolive.github.io/bicis-botiga/";
 const VERSIO_STRIPE = "2026-12-16.endive";
@@ -14,7 +15,10 @@ class ErrorClient extends Error {}
 const falla = (codi) => { throw new ErrorClient(codi); };
 
 export default {
-  async fetch(request, env) {
+  // Cada 5 minuts (vegeu wrangler.jsonc): correus de qui ha pagat i ha tancat la pàgina abans de tornar a la botiga
+  async scheduled(_, env) { await correusPendents(env); },
+
+  async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     const ruta = `${request.method} ${pathname}`;
     try {
@@ -22,7 +26,7 @@ export default {
       if (pathname === "/pagar" || pathname === "/compra") {
         if (request.method === "OPTIONS") return new Response(null, { headers: cors(env) });
         if (ruta === "POST /pagar") return json(await pagar(request, env), 200, env);
-        if (ruta === "GET /compra") return json(await compra(request, env), 200, env);
+        if (ruta === "GET /compra") return json(await compra(request, env, ctx), 200, env);
       }
       if (ruta === "GET /comandes") return await comandes(request, env);
       if (ruta === "POST /entrar") return await entrar(request, env);
@@ -83,7 +87,7 @@ async function pagar(request, env) {
 
   const nom = text(c.nom), telefon = text(c.telefon, 20);
   if (!nom || !/^(\+?34)?\d{9}$/.test(telefon.replace(/[\s.-]/g, ""))) falla("dades");
-  const metadata = { botiga: "radi", nom, telefon };
+  const metadata = { botiga: "radi", idioma, nom, telefon };
   let enviament = 0;
   if (c.entrega === "casa") {
     if (linies.some((l) => l.p.grup === "servei")) falla("entrega");
@@ -129,14 +133,76 @@ function recollidaBona(dia, franja, { FRANGES, MARGE_HORES, FESTIUS }) {
 }
 
 // ---------- LA COMPRA, PER AL CLIENT ----------
-async function compra(request, env) {
+async function compra(request, env, ctx) {
   const id = new URL(request.url).searchParams.get("id") || "";
   if (!/^cs_test_\w+$/.test(id)) falla("compra");
-  const s = await stripe(env, `checkout/sessions/${id}?expand[]=line_items`);
+  const s = await stripe(env, `checkout/sessions/${id}?expand[]=line_items&expand[]=payment_intent`);
   if (s.metadata?.botiga !== "radi") falla("compra");
+  // El correu surt mentre el client ja veu el «Pagat»; si falla, ho tornarà a provar el rellotge
+  ctx.waitUntil(enviarCorreus(env, s).catch((e) => console.error(e.message)));
   const { nom, entrega, adreca, dia, franja } = s.metadata;
   return { pagada: s.payment_status === "paid", numero: numeroDe(s), total: s.amount_total, nom, entrega, adreca, dia, franja,
     linies: s.line_items.data.map((l) => [l.description, l.quantity, l.amount_total]) };
+}
+
+// ---------- CORREUS ----------
+const FRASES = {
+  ca: { assumpte: (n) => `Hem rebut la teva compra ${n}`, hola: (n) => `Hola, ${n}!`, gracies: "Gràcies per la teva compra. Ja l'hem rebuda i està pagada.", total: "Total pagat",
+    casa: (a) => `T'ho enviarem a: ${a}`, botiga: (d, f) => `T'esperem a la botiga el ${d}, de ${f}.\nCarrer de Pujades, 112, Barcelona`, dubte: "Si tens cap dubte, respon aquest correu." },
+  es: { assumpte: (n) => `Hemos recibido tu compra ${n}`, hola: (n) => `¡Hola, ${n}!`, gracies: "Gracias por tu compra. Ya la hemos recibido y está pagada.", total: "Total pagado",
+    casa: (a) => `Te lo enviaremos a: ${a}`, botiga: (d, f) => `Te esperamos en la tienda el ${d}, de ${f}.\nCarrer de Pujades, 112, Barcelona`, dubte: "Si tienes alguna duda, responde a este correo." },
+  en: { assumpte: (n) => `We've received your order ${n}`, hola: (n) => `Hi ${n},`, gracies: "Thank you for your order. We've received it and it's paid.", total: "Total paid",
+    casa: (a) => `We'll send it to: ${a}`, botiga: (d, f) => `See you at the shop on ${d}, ${f}.\nCarrer de Pujades, 112, Barcelona`, dubte: "If you have any questions, just reply to this email." },
+};
+const AVIS_PROVA = {
+  ca: "Aquesta és una compra de prova d'una botiga inventada: no s'ha cobrat res i no s'enviarà res.",
+  es: "Esta es una compra de prueba de una tienda inventada: no se ha cobrado nada y no se enviará nada.",
+  en: "This is a test order from a made-up shop: nothing was charged and nothing will be sent.",
+};
+
+function correus(s) {
+  // El que ha escrit el client surt sense enllaços: ningú ha de poder enviar propaganda des d'aquest Gmail
+  const m = Object.fromEntries(Object.entries(s.metadata).map(([k, v]) => [k, k === "franja" ? v : v.replace(/[:/@\\<>]/g, " ").replace(/\.(?=\S)/g, ". ")]));
+  m.nom = m.nom.slice(0, 40);
+  const idioma = FRASES[m.idioma] ? m.idioma : "ca", f = FRASES[idioma], numero = numeroDe(s);
+  const local = { ca: "ca-ES", es: "es-ES", en: "en-GB" }[idioma];
+  const diners = (c, l) => new Intl.NumberFormat(l, { style: "currency", currency: "EUR" }).format(c / 100);
+  const dia = (l) => new Intl.DateTimeFormat(l, { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" }).format(new Date(`${m.dia}T12:00:00Z`));
+  const linies = (l) => s.line_items.data.map((x) => `${x.quantity} × ${x.description}: ${diners(x.amount_total, l)}`).join("\n");
+  return {
+    id: s.id,
+    client: s.customer_details?.email && {
+      a: s.customer_details.email, assumpte: `${f.assumpte(numero)} · Radi`,
+      text: [f.hola(m.nom), f.gracies, `${linies(local)}\n${f.total}: ${diners(s.amount_total, local)}`,
+        m.entrega === "casa" ? f.casa(m.adreca) : f.botiga(dia(local), m.franja), f.dubte, "Radi · Bicis i taller", `— ${AVIS_PROVA[idioma]}`].join("\n\n"),
+    },
+    botiga: {
+      assumpte: `Compra nova ${numero}: ${diners(s.amount_total, "ca-ES")}`,
+      text: ["Tens una compra nova i ja està pagada.", `${linies("ca-ES")}\nTotal: ${diners(s.amount_total, "ca-ES")}`,
+        m.entrega === "casa" ? `Cal enviar-la a: ${m.adreca}` : `La vindran a buscar: ${dia("ca-ES")}, ${m.franja}`,
+        `Client: ${m.nom}\nTelèfon: ${m.telefon}\nCorreu: ${s.customer_details?.email || "no l'ha deixat"}`, `— ${AVIS_PROVA.ca}`].join("\n\n"),
+    },
+  };
+}
+
+// L'adreça /exec de gmail.gs (localhost, per provar-ho a l'ordinador)
+const correuPosat = (env) => /^(https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec|http:\/\/localhost:\d+\/)$/.test((env.CORREU_URL || "").trim());
+async function enviarCorreus(env, s) {
+  if (!correuPosat(env) || s.payment_status !== "paid" || !s.payment_intent || s.payment_intent.metadata?.correu === "si") return;
+  // Si s'avisa dues vegades alhora de la mateixa compra, gmail.gs només n'envia una (mira l'id)
+  const resposta = await fetch(env.CORREU_URL.trim(), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(correus(s)) });
+  const text = (await resposta.text()).trim();
+  if (!resposta.ok || text !== "ok") throw new Error(`Correu no enviat: ${resposta.status} ${text.slice(0, 100)}`);
+  await stripe(env, `payment_intents/${s.payment_intent.id}`, { "metadata[correu]": "si" });
+}
+async function correusPendents(env) {
+  if (!correuPosat(env) || !clauDeProva(env)) return;
+  // Només les compres de les últimes 24 hores: les d'abans de tenir els correus no s'avisen
+  const des = Math.floor(Date.now() / 1000) - 86400;
+  const { data: sessions } = await stripe(env, `checkout/sessions?limit=100&status=complete&created[gte]=${des}&expand[]=data.line_items&expand[]=data.payment_intent`);
+  for (const s of sessions.filter((x) => x.metadata?.botiga === "radi")) {
+    try { await enviarCorreus(env, s); } catch (e) { console.error(e.message); }
+  }
 }
 
 // ---------- LES COMANDES, PER A LA BOTIGA ----------
@@ -211,7 +277,8 @@ async function estat(env) {
   const passBe = contrasenyaBona(env), tot = clauBe && passBe;
   const linia = (be, t) => `<li class="${be ? "be" : "mal"}">${be ? "✓" : "✗"} ${t}</li>`;
   return pagina("Servidor de Radi", `<h1>${tot ? "Tot a punt" : "Falta una cosa"}</h1><ul class="llista">
-    ${linia(true, "El servidor està en marxa.")}${linia(clauBe, clau)}${linia(passBe, passBe ? "La contrasenya està posada." : "La contrasenya ha de tenir 10 caràcters o més.")}</ul>
+    ${linia(true, "El servidor està en marxa.")}${linia(clauBe, clau)}${linia(passBe, passBe ? "La contrasenya està posada." : "La contrasenya ha de tenir 10 caràcters o més.")}
+    ${correuPosat(env) ? linia(true, "Els correus estan connectats.") : `<li>– ${env.CORREU_URL ? "L'adreça dels correus no és bona: ha de ser la de script.google.com que acaba en /exec." : "Els correus encara no estan connectats (falta CORREU_URL)."}</li>`}</ul>
     <p><a href="/comandes">Veure les comandes</a></p>`);
 }
 
