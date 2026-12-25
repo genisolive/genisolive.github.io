@@ -15,7 +15,7 @@ const carpeta = __dirname;
 
 // Leemos los textos de idioma.js (solo la parte "const textos = {...}")
 const codigo = fs.readFileSync(path.join(carpeta, "idioma.js"), "utf8");
-const textos = new Function(codigo.match(/const plazas[\s\S]*?\n};\n/)[0] + "return textos;")();
+const textos = new Function(codigo.match(/function taula[\s\S]*?\n};\n/)[0] + "return textos;")();
 
 const plantilla = fs.readFileSync(path.join(carpeta, "plantilla.html"), "utf8");
 
