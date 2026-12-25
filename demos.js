@@ -21,7 +21,11 @@ if (matchMedia("(hover: none), (max-width: 900px)").matches) {
     return { demo, foto };
   });
   const ponerFotos = () => fotos.forEach(({ demo, foto }) => {
-    foto.src = `/assets/demos/${demo}-${document.documentElement.lang}.webp`;
+    // Dos tamaños: el navegador elige la pequeña si la pantalla no necesita la grande
+    const ruta = `/assets/demos/${demo}-${document.documentElement.lang}`;
+    foto.sizes = `${Math.round(foto.parentElement.clientWidth) || 250}px`;
+    foto.srcset = `${ruta}-480.webp 480w, ${ruta}.webp 732w`;
+    foto.src = `${ruta}.webp`;
   });
   ponerFotos();
   // Si cambian de idioma, cambia también la foto
