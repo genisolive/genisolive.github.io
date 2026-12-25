@@ -44,4 +44,4 @@ const FESTIUS = ["12-25", "12-26", "01-01", "01-06"];        // mes-dia
 
 // L'adreça del servidor que cobra amb Stripe (vegeu servidor/README.md). No és secreta.
 // Només es fa servir si la pàgina s'obre amb ?prova. Si és buida, el pagament sempre és simulat.
-const SERVIDOR = "";
+const SERVIDOR = "https://botiga-radi.genisolive-webs.workers.dev";
