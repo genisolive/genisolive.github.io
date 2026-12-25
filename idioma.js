@@ -162,7 +162,7 @@ const textos = {
     r6: "Sí: més seccions, reserves en línia o el que necessitis. Et dic el preu tancat abans de fer-ho. Per a les reserves de vegades cal un servei extern amb quota pròpia: t'explico les opcions i tu tries.",
     // --- Contacte ---
     contactoTitulo: "Parlem?",
-    contactoTexto: "Deixa'm el teu nom i el teu correu, i et contesto en menys de 24 hores. La primera xerrada és gratis i sense compromís.",
+    contactoTexto: "O deixa'm el teu nom i el teu correu, i et contesto en menys de 24 hores. La primera xerrada és gratis i sense compromís.",
     formNombre: "El teu nom",
     formNegocio: "Nom del negoci (opcional)",
     formTelefono: "Telèfon (opcional)",
@@ -183,6 +183,10 @@ const textos = {
     asuntoCorreo: "Vull una web",
     asuntoFormulario: "Nou missatge des de la web",
     botonFijo: "Parlem",
+    llamar: "Truca'm",
+    notaLlamada: "Si no et contesto la trucada, envia'm un WhatsApp i et respondré tan aviat com pugui.",
+    mensajeWhatsapp: "Hola, Genís! Vull una web per al meu negoci.",
+    whatsappFijo: "Escriu-me per WhatsApp",
     pie: "© 2026 Genís Olivé Fernández · Fet a mà (i amb IA)",
     avisLegal: "Avís legal i privacitat",
   },
@@ -327,7 +331,7 @@ const textos = {
     r6: "Sí: más secciones, reservas online o lo que necesites. Te digo el precio cerrado antes de hacerlo. Para las reservas a veces hace falta un servicio externo con cuota propia: te explico las opciones y tú eliges.",
     // --- Contacto ---
     contactoTitulo: "¿Hablamos?",
-    contactoTexto: "Déjame tu nombre y tu correo, y te contesto en menos de 24 horas. La primera charla es gratis y sin compromiso.",
+    contactoTexto: "O déjame tu nombre y tu correo, y te contesto en menos de 24 horas. La primera charla es gratis y sin compromiso.",
     formNombre: "Tu nombre",
     formNegocio: "Nombre del negocio (opcional)",
     formTelefono: "Teléfono (opcional)",
@@ -348,6 +352,10 @@ const textos = {
     asuntoCorreo: "Quiero una web",
     asuntoFormulario: "Nuevo mensaje desde la web",
     botonFijo: "Hablemos",
+    llamar: "Llámame",
+    notaLlamada: "Si no te contesto la llamada, envíame un WhatsApp y te responderé en cuanto pueda.",
+    mensajeWhatsapp: "¡Hola, Genís! Quiero una web para mi negocio.",
+    whatsappFijo: "Escríbeme por WhatsApp",
     pie: "© 2026 Genís Olivé Fernández · Hecho a mano (y con IA)",
     avisLegal: "Aviso legal y privacidad",
   },
@@ -492,7 +500,7 @@ const textos = {
     r6: "Yes: more sections, online booking or whatever you need. I'll give you a fixed price first. Online booking sometimes needs an outside service with its own fee: I'll explain the options and you choose.",
     // --- Contact ---
     contactoTitulo: "Shall we talk?",
-    contactoTexto: "Leave your name and email, and I'll get back to you within 24 hours. The first chat is free, with no commitment.",
+    contactoTexto: "Or leave your name and email, and I'll get back to you within 24 hours. The first chat is free, with no commitment.",
     formNombre: "Your name",
     formNegocio: "Business name (optional)",
     formTelefono: "Phone (optional)",
@@ -513,6 +521,10 @@ const textos = {
     asuntoCorreo: "I want a website",
     asuntoFormulario: "New message from the website",
     botonFijo: "Let's talk",
+    llamar: "Call me",
+    notaLlamada: "If I don't pick up, send me a WhatsApp and I'll reply as soon as I can.",
+    mensajeWhatsapp: "Hi Genís! I'd like a website for my business.",
+    whatsappFijo: "Message me on WhatsApp",
     pie: "© 2026 Genís Olivé Fernández · Handmade (with a little AI)",
     avisLegal: "Legal notice and privacy",
   },
@@ -541,6 +553,11 @@ function cambiarIdioma(idioma) {
   // El asunto del correo, en el idioma elegido
   document.querySelectorAll("[data-correo]").forEach((enlace) => {
     enlace.href = `mailto:${enlace.dataset.correo}?subject=${encodeURIComponent(t.asuntoCorreo)}`;
+  });
+
+  // El missatge que ja surt escrit en obrir WhatsApp
+  document.querySelectorAll("[data-whatsapp]").forEach((enlace) => {
+    enlace.href = `https://wa.me/${enlace.dataset.whatsapp}?text=${encodeURIComponent(t.mensajeWhatsapp)}`;
   });
 
   // Las 5 demos (el enlace y el móvil de dentro) se abren en el idioma elegido.

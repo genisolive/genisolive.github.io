@@ -1193,28 +1193,48 @@ details[open]:not(.cerrando) summary::after { transform: rotate(45deg); }
 .formulario-estado[data-tipo="error"] { color: #ffd2c2; }
 .contacto .correo-visible { margin-top: 32px; }
 
-/* ===== Botón fijo «Parlem» (solo en el móvil) ===== */
-.boton-fijo { display: none; }
+/* ===== WhatsApp y llamada ===== */
+.icono { width: 1.2em; height: 1.2em; flex: none; margin-right: 8px; }
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.contacto-directo { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.contacto-directo a { padding: 13px 24px; font-size: 0.95rem; }
+.numero { white-space: nowrap; }
+/* En pantalles molt estretes, més petits perquè hi càpiguen de dos en dos */
+@media (max-width: 374px) {
+  .botones-portada { gap: 8px; }
+  .botones-portada a { padding: 12px 14px; font-size: 0.88rem; }
+}
+.contacto .nota-llamada { margin: 14px auto 0; font-size: 0.92rem; }
+
+/* ===== Botones fijos «Parlem» y WhatsApp (solo en el móvil) ===== */
+.fijos { display: none; }
 @media (max-width: 760px) {
-  .boton-fijo {
-    display: block;
+  .fijos {
+    display: flex;
+    gap: 8px;
     position: fixed;
     z-index: 20;
     right: 16px;
     bottom: calc(16px + env(safe-area-inset-bottom));
+    /* Escondidos hasta que contacto.js les pone la clase "visible" */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 200ms ease, visibility 200ms, transform 300ms var(--suave-out);
+  }
+  .fijos.visible { opacity: 1; visibility: visible; transform: none; }
+  .boton-fijo {
+    display: flex;
+    align-items: center;
     padding: 14px 24px;
     border-radius: 999px;
     background: #1c2420;
     color: #fff;
     font-weight: 600;
     box-shadow: 0 8px 24px rgba(20,32,25,0.3);
-    /* Escondido hasta que contacto.js le pone la clase "visible" */
-    opacity: 0;
-    transform: translateY(12px);
-    pointer-events: none;
-    transition: opacity 200ms ease, transform 300ms var(--suave-out);
   }
-  .boton-fijo.visible { opacity: 1; transform: none; pointer-events: auto; }
+  .fijo-whatsapp { background: var(--verde); padding: 0; width: 54px; justify-content: center; }
+  .fijo-whatsapp .icono { width: 26px; height: 26px; margin: 0; }
 }
 
 footer {
