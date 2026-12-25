@@ -555,7 +555,7 @@ h2 {
 .plans { display: flex; flex-direction: column; }
 .comparativa { position: relative; margin-top: 14px; padding: 10px 28px 14px; border-radius: var(--radio); }
 .precios-extra { margin-top: 14px; }
-.comparativa table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.comparativa table { width: 100%; border-collapse: separate; border-spacing: 12px 0; table-layout: fixed; }
 .comparativa th, .comparativa td { padding: 11px 6px; text-align: center; border-bottom: 1px solid rgba(20,32,25,0.10); }
 .comparativa tbody tr:last-child > * { border-bottom: 0; }
 .comparativa thead td { width: 40%; }
@@ -563,8 +563,13 @@ h2 {
 .comparativa thead th span { display: block; font-size: 0.9rem; font-weight: 500; color: var(--verde); }
 .comparativa tbody th { padding-left: 0; text-align: left; font-weight: 400; color: #415047; }
 .comparativa tbody td { font-weight: 500; }
-/* La columna de la Completa, una mica més clara: és el pla recomanat */
-.comparativa tr > :nth-child(3) { background: rgba(255,255,255,0.55); }
+/* Cada pla té el seu rectangle de vidre, tots tres iguals: transparents i amb una vora fina */
+.comparativa tr > :nth-child(n+2) {
+  background: rgba(255,255,255,0.2);
+  border-inline: 1px solid rgba(255,255,255,0.85);
+}
+.comparativa thead th { padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.85); border-radius: 16px 16px 0 0; }
+.comparativa tbody tr:last-child td { border-bottom: 1px solid rgba(255,255,255,0.85); border-radius: 0 0 16px 16px; }
 .comparativa .tic { color: var(--verde); font-weight: 700; font-size: 1.1rem; }
 .comparativa .guio { color: #6b776f; }
 
@@ -587,7 +592,8 @@ h2 {
 @media (min-width: 701px) and (max-width: 1100px) { .ejemplo-texto { padding: 10px 11px 11px; } .ejemplo-titulo { font-size: 0.8rem; } }
 /* Als mòbils molt estrets, que «Completa» càpiga a la seva columna */
 @media (max-width: 360px) {
-  .comparativa.comparativa { padding-inline: 10px; }
+  .comparativa.comparativa { padding-inline: 4px; }
+  .comparativa.comparativa table { border-spacing: 3px 0; }
   .comparativa.comparativa thead th { font-size: 0.75rem; letter-spacing: -0.02em; }
   .comparativa.comparativa thead td { width: 34%; }
 }
@@ -987,10 +993,16 @@ details[open]:not(.cerrando) summary::after { transform: rotate(45deg); }
   /* Precios: los planes compactos; la lista de cada uno, siempre a la vista */
   .precios { margin-top: 28px; gap: 10px; }
   /* La taula, la primera: els 3 plans de cop, sense baixar */
-  .comparativa { order: -1; margin-top: 24px; padding: 4px 12px 6px; }
+  .comparativa { order: -1; margin-top: 24px; padding: 10px 6px; }
   .comparativa + .precios, .plans > .precios { margin-top: 10px; }
   .comparativa th, .comparativa td { padding: 9px 2px; font-size: 0.85rem; line-height: 1.3; }
-  .comparativa thead td { width: 37%; }
+  .comparativa thead td { width: 35%; }
+  .comparativa table { border-spacing: 5px 0; }
+  /* Al mòbil el fons és més clar: la vora dels rectangles va en gris verdós perquè es vegi */
+  .comparativa.comparativa thead th, .comparativa.comparativa td:nth-child(n+2), .comparativa.comparativa tbody tr:last-child td { border-color: rgba(20,32,25,0.2); }
+  .comparativa.comparativa tbody tr:not(:last-child) td { border-bottom-color: rgba(20,32,25,0.10); }
+  .comparativa.comparativa thead th { border-bottom-color: rgba(20,32,25,0.10); }
+  .comparativa thead th { font-size: 0.8rem; }
   .comparativa thead th span { font-size: 0.8rem; }
   .precio {
     display: grid;
