@@ -25,7 +25,10 @@ const adreca = (demo, idioma) => demo === "restaurante"
       await pagina.setContent(`<meta name="viewport" content="width=device-width"><style>body{margin:0}iframe{border:0;display:block;width:390px;height:834px}</style><iframe src="${BASE}${adreca(demo, idioma)}"></iframe>`);
       await pagina.waitForLoadState("networkidle");
       await pagina.waitForTimeout(800);
-      await sharp(await pagina.screenshot()).resize(732).webp({ quality: 78, effort: 6 }).toFile(`assets/demos/${demo}-${idioma}.webp`);
+      // Dues mides: la gran per a pantalles molt nítides (iPhone) i la petita per a la resta
+      const captura = await pagina.screenshot();
+      await sharp(captura).resize(732).webp({ quality: 78, effort: 6 }).toFile(`assets/demos/${demo}-${idioma}.webp`);
+      await sharp(captura).resize(480).webp({ quality: 78, effort: 6 }).toFile(`assets/demos/${demo}-${idioma}-480.webp`);
       await context.close();
     }
   }));
