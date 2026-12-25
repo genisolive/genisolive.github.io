@@ -465,23 +465,6 @@ h2 {
 .motivos dt { font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
 .motivos dd { margin-top: 6px; color: var(--suave); max-width: 44ch; }
 
-/* Cifras reales: 4 números grandes en fila, sin cajas (como los motivos) */
-.cifras {
-  list-style: none;
-  margin-top: 40px;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  column-gap: clamp(16px, 3vw, 40px);
-}
-.cifras li { padding-top: 16px; border-top: 1px solid #d9e0d8; }
-.cifras strong {
-  display: block;
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-}
-.cifras span { display: block; margin-top: 4px; color: var(--suave); font-size: 0.95rem; }
 /* La frase de para qué sirve la web: grande y tranquila */
 .frase-clientes {
   margin-top: 44px;
@@ -946,14 +929,6 @@ details[open]:not(.cerrando) summary::after { transform: rotate(45deg); }
 .garantia li { padding: 16px 0; border-top: 1px solid #e3e8e2; color: var(--suave); }
 .garantia strong { display: block; color: var(--texto); font-weight: 600; margin-bottom: 2px; }
 
-/* Reseñas (oculta hasta que haya clientes) */
-.resenas { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-.resena { background: #fff; border-radius: var(--radio); padding: 26px; }
-.resena blockquote { font-size: 1.1rem; }
-.resena figcaption { margin-top: 12px; color: var(--suave); font-size: 0.9rem; }
-.resena a { color: var(--verde); font-weight: 600; }
-.estrellas { display: block; color: #d9a400; }
-
 /* Sobre mí */
 .sobre-mi { display: flex; align-items: center; gap: clamp(24px, 5vw, 56px); }
 #sobre-mi .motivos { margin-top: 40px; }
@@ -1035,7 +1010,6 @@ details[open]:not(.cerrando) summary::after { transform: rotate(45deg); }
   .boton-medida { grid-column: 1 / -1; margin-top: 14px; }
 
   .motivos, .garantia ul { grid-template-columns: 1fr; }
-  .cifras { grid-template-columns: repeat(2, 1fr); row-gap: 20px; }
 
   /* El camino se vuelve vertical: línea a la izquierda y puntos encima */
   .camino-linea { display: none; }
