@@ -1,4 +1,4 @@
-// ===== Contacto: formulario y botón fijo «Parlem» del móvil =====
+// ===== Contacto: formulario y botones fijos del móvil =====
 
 // --- 1. El formulario ---
 // Los mensajes nos llegan al correo a través de Web3Forms (formulario «websgenis»).
@@ -107,10 +107,10 @@ if (formulario) {
   });
 }
 
-// --- 2. Botón fijo «Parlem» (solo se ve en el móvil, ver style.css) ---
-// Se esconde mientras se ve la portada (ya tiene sus botones) y cuando
+// --- 2. Botones fijos «Parlem» y WhatsApp (solo se ven en el móvil, ver style.css) ---
+// Se esconden mientras se ve la portada (ya tiene sus botones) y cuando
 // ya estás en el contacto (no hace falta).
-const botonFijo = document.querySelector(".boton-fijo");
+const botonFijo = document.querySelector(".fijos");
 const zonasSinBoton = [document.querySelector(".portada"), document.getElementById("contacto")];
 
 if (botonFijo && "IntersectionObserver" in window) {

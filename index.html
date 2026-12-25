@@ -67,7 +67,7 @@
     "priceRange": "150–700 €"
   }
   </script>
-  <link rel="stylesheet" href="/style.css?v=40">
+  <link rel="stylesheet" href="/style.css?v=41">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
   <script>if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("android");</script>
@@ -127,6 +127,9 @@
         <div class="botones-portada">
           <a href="#proyectos" class="boton-cristal" data-i18n="verProyectos">Veure projectes</a>
           <a href="#contacto" class="boton-blanco" data-i18n="hablemos">Parlem-ne</a>
+          <!-- WhatsApp i trucada directa. Si canvia el número, en aquest fitxer, busca 655126814 i 655 126 814 -->
+          <a href="https://wa.me/34655126814?text=Hola%2C%20Gen%C3%ADs!%20Vull%20una%20web%20per%20al%20meu%20negoci." data-whatsapp="34655126814" target="_blank" rel="noopener" class="boton-cristal"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span translate="no">WhatsApp</span></a>
+          <a href="tel:+34655126814" class="boton-cristal"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 16.500v3a2 2 0 0 1-2.200 2A18.500 18.500 0 0 1 2.500 5.200 2 2 0 0 1 4.500 3h3a1 1 0 0 1 1 .8l.7 3a1 1 0 0 1-.3 1L7.300 9.300a14 14 0 0 0 7.400 7.400l1.500-1.600a1 1 0 0 1 1-.3l3 .7a1 1 0 0 1 .8 1Z"/></svg><span data-i18n="llamar">Truca'm</span></a>
         </div>
       </div>
     </section>
@@ -440,7 +443,12 @@
     <!-- ===== CONTACTO: formulario corto + correo ===== -->
     <section id="contacto" class="contacto">
       <h2 data-i18n="contactoTitulo">Parlem?</h2>
-      <p data-i18n="contactoTexto">Deixa'm el teu nom i el teu correu, i et contesto en menys de 24 hores. La primera xerrada és gratis i sense compromís.</p>
+      <div class="contacto-directo">
+        <a href="https://wa.me/34655126814?text=Hola%2C%20Gen%C3%ADs!%20Vull%20una%20web%20per%20al%20meu%20negoci." data-whatsapp="34655126814" target="_blank" rel="noopener" class="boton-blanco"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span translate="no">WhatsApp</span></a>
+        <a href="tel:+34655126814" class="boton-cristal"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 16.500v3a2 2 0 0 1-2.200 2A18.500 18.500 0 0 1 2.500 5.200 2 2 0 0 1 4.500 3h3a1 1 0 0 1 1 .8l.7 3a1 1 0 0 1-.3 1L7.300 9.300a14 14 0 0 0 7.400 7.400l1.500-1.600a1 1 0 0 1 1-.3l3 .7a1 1 0 0 1 .8 1Z"/></svg><span><span data-i18n="llamar">Truca'm</span>: <span class="numero" translate="no">655 126 814</span></span></a>
+      </div>
+      <p class="nota-llamada" data-i18n="notaLlamada">Si no et contesto la trucada, envia'm un WhatsApp i et respondré tan aviat com pugui.</p>
+      <p data-i18n="contactoTexto">O deixa'm el teu nom i el teu correu, i et contesto en menys de 24 hores. La primera xerrada és gratis i sense compromís.</p>
 
       <!-- FORMULARIO. Lo envía Web3Forms a tu correo (la clave está en contacto.js).
            Si un día cambias de correo, cámbialo en web3forms.com y aquí abajo, en el correo visible. -->
@@ -489,9 +497,12 @@
       </p>
     </section>
 
-    <!-- Botón fijo «Parlem» abajo, solo en el móvil (lo enseña y esconde contacto.js).
+    <!-- Botones fijos «Parlem» y WhatsApp abajo, solo en el móvil (los enseña y esconde contacto.js).
          Va dentro de <main> para que los lectores de pantalla lo encuentren en su sitio. -->
-    <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Parlem</a>
+    <div class="fijos">
+      <a href="#contacto" class="boton-fijo" data-i18n="botonFijo">Parlem</a>
+      <a href="https://wa.me/34655126814?text=Hola%2C%20Gen%C3%ADs!%20Vull%20una%20web%20per%20al%20meu%20negoci." data-whatsapp="34655126814" target="_blank" rel="noopener" class="boton-fijo fijo-whatsapp"><svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.4.4 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5 5 0 0 0 1.1 2.7 11.5 11.5 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3Z"/></svg><span class="solo-lectores" data-i18n="whatsappFijo">Escriu-me per WhatsApp</span></a>
+    </div>
   </main>
 
   <footer>
@@ -499,7 +510,7 @@
     <p><a href="/avis-legal/" class="enlace-legal" data-i18n="avisLegal">Avís legal i privacitat</a></p>
   </footer>
 
-  <script src="/idioma.js?v=42"></script>
+  <script src="/idioma.js?v=43"></script>
   <script src="/demos.js?v=2"></script>
   <script src="/inclinar.js?v=2"></script>
   <script src="/boira.js?v=2"></script>
@@ -507,7 +518,7 @@
   <script src="/desplegables.js?v=14"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
-  <script src="/contacto.js?v=9"></script>
+  <script src="/contacto.js?v=10"></script>
   <script src="/cookies.js?v=1"></script>
 </body>
 </html>
