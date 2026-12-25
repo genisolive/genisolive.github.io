@@ -1193,18 +1193,16 @@ details[open]:not(.cerrando) summary::after { transform: rotate(45deg); }
 .formulario-estado[data-tipo="error"] { color: #ffd2c2; }
 .contacto .correo-visible { margin-top: 32px; }
 
-/* ===== WhatsApp y llamada ===== */
+/* ===== WhatsApp ===== */
 .icono { width: 1.2em; height: 1.2em; flex: none; margin-right: 8px; }
 .solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .contacto-directo { margin-top: 26px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 .contacto-directo a { padding: 13px 24px; font-size: 0.95rem; }
-.numero { white-space: nowrap; }
 /* En pantalles molt estretes, més petits perquè hi càpiguen de dos en dos */
 @media (max-width: 374px) {
   .botones-portada { gap: 8px; }
   .botones-portada a { padding: 12px 14px; font-size: 0.88rem; }
 }
-.contacto .nota-llamada { margin: 14px auto 0; font-size: 0.92rem; }
 
 /* ===== Botones fijos «Parlem» y WhatsApp (solo en el móvil) ===== */
 .fijos { display: none; }
