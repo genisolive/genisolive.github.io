@@ -636,7 +636,6 @@ h2 {
 .oferta h3 { font-size: 1.35rem; font-weight: 600; letter-spacing: -0.01em; }
 .oferta p { margin-top: 6px; max-width: 58ch; opacity: 0.88; }
 .oferta-accion { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.oferta .plazas { margin: 0; font-size: 0.9rem; opacity: 0.85; }
 
 .no-incluido { margin-top: 18px; color: #415047; font-size: 0.95rem; }
 .no-incluido summary { font-weight: 500; justify-content: flex-start; }

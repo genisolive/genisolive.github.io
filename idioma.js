@@ -3,11 +3,6 @@
 // Aquí está el texto de cada clave en los tres idiomas.
 // Para añadir un texto nuevo: ponle data-i18n en el HTML y añade la clave aquí.
 
-// ===== Plazas que quedan de la oferta de lanzamiento =====
-// Cuando consigas un cliente, baja este número (3 → 2 → 1 → 0).
-// Se cambia solo aquí y sale bien en los 3 idiomas.
-const plazas = 3;
-
 // ===== Taula comparativa dels plans =====
 // Cada fila: [text, Bàsica, Completa, Botiga]. true = ✓, false = –, o un text curt.
 function taula(caption, plans, si, no, files) {
@@ -140,7 +135,6 @@ const textos = {
     canviLista: "<li><strong>Un canvi:</strong> actualitzar una part de la web. Tota la carta en un sol missatge és 1 canvi; la carta i l'horari, 2.</li><li><strong>Manteniment:</strong> fins a 10 canvis al mes, amb textos i fotos a punt. No s'acumulen.</li><li><strong>Una ronda:</strong> una llista amb tots els ajustos, abans de publicar la web.</li><li><strong>Gratis:</strong> arreglar els errors meus.</li><li><strong>A part:</strong> seccions, idiomes o dissenys nous. Et dic el preu abans.</li>",
     ofertaTitulo: "Oferta per als meus 3 primers clients",
     ofertaTexto: "Bàsica a <strong>150 €</strong>, Completa a <strong>250 €</strong> o Botiga des de <strong>650 €</strong>, si em deixes ensenyar la teva web com a exemple.",
-    ofertaPlazas: `Queden <strong>${plazas}</strong> places`,
     ofertaBoton: "Vull una plaça",
     noIncluidoTitulo: "Què no hi està inclòs",
     noIncluidoLista: "<li><strong>Domini propi</strong> (elteunegoci.com): uns 10–15 € l'any. Sense, tens una adreça gratuïta.</li><li><strong>Fotos professionals:</strong> faig servir les teves, també les del mòbil.</li><li><strong>Comissió dels pagaments:</strong> a la botiga, el servei de pagament (com Stripe) cobra una petita part de cada venda.</li>",
@@ -307,7 +301,6 @@ const textos = {
     canviLista: "<li><strong>Un cambio:</strong> actualizar una parte de la web. Toda la carta en un solo mensaje es 1 cambio; la carta y el horario, 2.</li><li><strong>Mantenimiento:</strong> hasta 10 cambios al mes, con textos y fotos listos. No se acumulan.</li><li><strong>Una ronda:</strong> una lista con todos los ajustes, antes de publicar la web.</li><li><strong>Gratis:</strong> arreglar los errores míos.</li><li><strong>Aparte:</strong> secciones, idiomas o diseños nuevos. Te digo el precio antes.</li>",
     ofertaTitulo: "Oferta para mis 3 primeros clientes",
     ofertaTexto: "Básica a <strong>150 €</strong>, Completa a <strong>250 €</strong> o Tienda desde <strong>650 €</strong>, si me dejas enseñar tu web como ejemplo.",
-    ofertaPlazas: `Quedan <strong>${plazas}</strong> plazas`,
     ofertaBoton: "Quiero una plaza",
     noIncluidoTitulo: "Qué no va incluido",
     noIncluidoLista: "<li><strong>Dominio propio</strong> (tunegocio.com): unos 10–15 € al año. Sin él, tienes una dirección gratuita.</li><li><strong>Fotos profesionales:</strong> uso las tuyas, también las del móvil.</li><li><strong>Comisión de los pagos:</strong> en la tienda, el servicio de pago (como Stripe) cobra una pequeña parte de cada venta.</li>",
@@ -474,7 +467,6 @@ const textos = {
     canviLista: "<li><strong>A change:</strong> updating one part of the website. The whole menu in one message is 1 change; the menu and the opening hours are 2.</li><li><strong>Maintenance:</strong> up to 10 changes a month, with text and photos ready to use. They don't carry over.</li><li><strong>A round:</strong> one list with every adjustment, before the website goes live.</li><li><strong>Free:</strong> fixing my own mistakes.</li><li><strong>Extra:</strong> new sections, languages or designs. I tell you the price first.</li>",
     ofertaTitulo: "Offer for my first 3 clients",
     ofertaTexto: "Basic for <strong>€150</strong>, Complete for <strong>€250</strong> or Shop from <strong>€650</strong>, if you let me show your website as an example.",
-    ofertaPlazas: `<strong>${plazas}</strong> spots left`,
     ofertaBoton: "I want a spot",
     noIncluidoTitulo: "What's not included",
     noIncluidoLista: "<li><strong>Your own domain</strong> (yourbusiness.com): about €10–15 a year. Without one, you get a free address.</li><li><strong>Professional photos:</strong> I use yours, including phone photos.</li><li><strong>Payment fees:</strong> with the shop, the payment service (such as Stripe) takes a small part of each sale.</li>",
