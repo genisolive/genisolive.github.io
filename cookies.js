@@ -1,34 +1,61 @@
 // ===== Bàner de galetes (cookies) + Microsoft Clarity =====
-// Clarity (mapes de calor i gravacions) NOMÉS es carrega si el visitant prem «Acceptar».
-// Si prem «Rebutjar», no es carrega res. La tria es desa al navegador (localStorage)
-// i es pot canviar des de l'avís legal (botó «Canviar la meva tria»).
+// Tres botons: «Acceptar totes», «Només essencials» i «Personalitzar».
+// «Personalitzar» obre un panell amb cada tipus de galeta i un interruptor:
+//   - Essencials: sempre actives (l'idioma i la teva tria del bàner).
+//   - Analítica: Microsoft Clarity (mapes de calor). Només es carrega si està activada.
+// La tria es desa al navegador (localStorage) i es pot canviar des de l'avís legal
+// (botó «Canviar la meva tria»).
 //
 // Per canviar de projecte de Clarity, només cal canviar aquest codi:
 const CLARITY_ID = "zvynenn218";
 
 (function () {
-  const CLAU = "cookies";            // "si" o "no" al localStorage
+  const CLAU = "cookies";            // "si" (analítica activada) o "no" al localStorage
   const textos = {
     ca: {
       titol: "Galetes",
-      text: "Faig servir Microsoft Clarity per veure on clica la gent i millorar la web. Només funciona si ho acceptes.",
+      text: "Les essencials fan que la web funcioni. Si vols, també faig servir Microsoft Clarity per veure on clica la gent i millorar la web.",
       mes: "Política de galetes",
-      si: "Acceptar",
-      no: "Rebutjar",
+      totes: "Acceptar totes",
+      essencials: "Només essencials",
+      personalitzar: "Personalitzar",
+      desar: "Desar la tria",
+      tornar: "Enrere",
+      catEss: "Essencials",
+      catEssText: "Desen l'idioma que tries i la teva resposta a aquest bàner. Sense elles la web no funciona bé.",
+      sempre: "Sempre actives",
+      catAna: "Analítica",
+      catAnaText: "Microsoft Clarity: mapes de calor i com es mou la gent per la web, de manera anònima. Galetes _clck i _clsk.",
     },
     es: {
       titol: "Cookies",
-      text: "Uso Microsoft Clarity para ver dónde hace clic la gente y mejorar la web. Solo funciona si lo aceptas.",
+      text: "Las esenciales hacen que la web funcione. Si quieres, también uso Microsoft Clarity para ver dónde hace clic la gente y mejorar la web.",
       mes: "Política de cookies",
-      si: "Aceptar",
-      no: "Rechazar",
+      totes: "Aceptar todas",
+      essencials: "Solo esenciales",
+      personalitzar: "Personalizar",
+      desar: "Guardar mi elección",
+      tornar: "Atrás",
+      catEss: "Esenciales",
+      catEssText: "Guardan el idioma que eliges y tu respuesta a este banner. Sin ellas la web no funciona bien.",
+      sempre: "Siempre activas",
+      catAna: "Analítica",
+      catAnaText: "Microsoft Clarity: mapas de calor y cómo se mueve la gente por la web, de forma anónima. Cookies _clck y _clsk.",
     },
     en: {
       titol: "Cookies",
-      text: "I use Microsoft Clarity to see where people click and improve the site. It only runs if you accept.",
+      text: "Essential cookies make the site work. If you like, I also use Microsoft Clarity to see where people click and improve the site.",
       mes: "Cookie policy",
-      si: "Accept",
-      no: "Reject",
+      totes: "Accept all",
+      essencials: "Essential only",
+      personalitzar: "Customise",
+      desar: "Save my choice",
+      tornar: "Back",
+      catEss: "Essential",
+      catEssText: "They save the language you choose and your answer to this banner. The site doesn't work properly without them.",
+      sempre: "Always on",
+      catAna: "Analytics",
+      catAnaText: "Microsoft Clarity: heatmaps and how people move around the site, anonymously. Cookies _clck and _clsk.",
     },
   };
   const enllacInfo = { ca: "/avis-legal/#galetes", es: "/avis-legal/#es-cookies", en: "/avis-legal/#en-cookies" };
@@ -63,21 +90,27 @@ const CLARITY_ID = "zvynenn218";
     });
   }
 
+  function aplicar(analitica) {
+    desar(analitica ? "si" : "no");
+    if (analitica) carregarClarity(); else treureClarity();
+    amagar();
+  }
+
   // ----- Estil del bàner: vidre transparent («liquid glass») -----
   const estil = document.createElement("style");
   estil.textContent = `
     .galetes {
       position: fixed; z-index: 50;
       left: 50%; bottom: calc(18px + env(safe-area-inset-bottom));
-      width: min(560px, calc(100% - 24px));
+      width: min(640px, calc(100% - 24px));
+      max-height: calc(100vh - 36px); overflow-y: auto;
       transform: translate(-50%, 24px); opacity: 0;
       transition: opacity 260ms ease, transform 420ms cubic-bezier(0.23, 1, 0.32, 1);
-      display: flex; align-items: center; gap: 16px;
-      padding: 16px 16px 16px 22px;
+      padding: 18px 18px 18px 22px;
       border-radius: 26px;
       font-family: "Geist", system-ui, -apple-system, sans-serif;
       color: #142019;
-      background: linear-gradient(135deg, rgba(255,255,255,0.58), rgba(255,255,255,0.30));
+      background: linear-gradient(135deg, rgba(255,255,255,0.62), rgba(255,255,255,0.34));
       border: 1px solid rgba(255,255,255,0.65);
       box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.9),
@@ -96,11 +129,11 @@ const CLARITY_ID = "zvynenn218";
     .galetes p { margin: 0; font-size: 0.88rem; line-height: 1.45; }
     .galetes strong { font-weight: 600; }
     .galetes a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-    .galetes .botons { display: flex; gap: 8px; flex-shrink: 0; }
-    /* Els dos botons iguals: rebutjar ha de ser tan fàcil com acceptar */
+    .galetes .botons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    /* Tots els botons iguals: rebutjar ha de ser tan fàcil com acceptar */
     .galetes button {
-      font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
-      padding: 11px 20px; border-radius: 999px;
+      font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer;
+      padding: 10px 18px; border-radius: 999px;
       color: #142019;
       background: rgba(255,255,255,0.55);
       border: 1px solid rgba(20,32,25,0.18);
@@ -109,16 +142,49 @@ const CLARITY_ID = "zvynenn218";
     }
     .galetes button:hover { background: rgba(255,255,255,0.85); }
     .galetes button:active { transform: scale(0.97); }
-    .galetes button:focus-visible { outline: 2px solid #3d7a2a; outline-offset: 2px; }
+    .galetes button:focus-visible, .galetes input:focus-visible + .interruptor { outline: 2px solid #3d7a2a; outline-offset: 2px; }
+
+    /* Panell «Personalitzar» */
+    .galetes .panell { display: none; }
+    .galetes.obert .resum { display: none; }
+    .galetes.obert .panell { display: block; }
+    .galetes .categoria {
+      display: flex; align-items: center; gap: 16px;
+      padding: 12px 14px; margin-top: 10px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.45);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+    .galetes .categoria div { flex: 1; }
+    .galetes .categoria p + p { margin-top: 2px; font-size: 0.8rem; color: #4d5a52; }
+    .galetes .sempre { font-size: 0.78rem; font-weight: 600; color: #336823; white-space: nowrap; }
+    /* Interruptor com el de l'iPhone */
+    .galetes label { position: relative; flex-shrink: 0; cursor: pointer; }
+    .galetes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .galetes .interruptor {
+      display: block; width: 46px; height: 28px; border-radius: 999px;
+      background: rgba(20,32,25,0.25);
+      transition: background 200ms ease;
+    }
+    .galetes .interruptor::after {
+      content: ""; position: absolute; top: 3px; left: 3px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    .galetes input:checked + .interruptor { background: #3d7a2a; }
+    .galetes input:checked + .interruptor::after { transform: translateX(18px); }
+
     @media (max-width: 560px) {
-      .galetes { flex-direction: column; align-items: stretch; gap: 12px; padding: 18px; }
-      .galetes .botons button { flex: 1; }
+      .galetes { padding: 18px; }
+      .galetes .botons button { flex: 1 1 40%; }
+      .galetes .resum .botons button:last-child { flex-basis: 100%; }
     }
     /* Si el navegador no sap fer vidre, fons gairebé opac perquè es llegeixi */
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .galetes { background: rgba(255,255,255,0.95); }
     }
-    @media (prefers-reduced-motion: reduce) { .galetes { transition: none; } }
+    @media (prefers-reduced-motion: reduce) { .galetes, .galetes .interruptor::after { transition: none; } }
   `;
   document.head.appendChild(estil);
 
@@ -127,10 +193,21 @@ const CLARITY_ID = "zvynenn218";
   function pintarTextos() {
     if (!banner) return;
     const t = textos[idioma()];
-    banner.querySelector("p").innerHTML =
+    const posa = (sel, text) => { banner.querySelector(sel).textContent = text; };
+    banner.querySelector(".resum p").innerHTML =
       `<strong>${t.titol}.</strong> ${t.text} <a href="${enllacInfo[idioma()]}">${t.mes}</a>`;
-    banner.querySelector("[data-tria='no']").textContent = t.no;
-    banner.querySelector("[data-tria='si']").textContent = t.si;
+    posa("[data-accio='essencials']", t.essencials);
+    posa("[data-accio='totes']", t.totes);
+    posa("[data-accio='personalitzar']", t.personalitzar);
+    posa("[data-accio='tornar']", t.tornar);
+    posa("[data-accio='desar']", t.desar);
+    posa(".panell-titol", t.titol);
+    posa(".cat-ess-nom", t.catEss);
+    posa(".cat-ess-text", t.catEssText);
+    posa(".sempre", t.sempre);
+    posa(".cat-ana-nom", t.catAna);
+    posa(".cat-ana-text", t.catAnaText);
+    banner.querySelector("input").setAttribute("aria-label", t.catAna);
     banner.setAttribute("aria-label", t.titol);
   }
 
@@ -139,15 +216,41 @@ const CLARITY_ID = "zvynenn218";
     banner = document.createElement("div");
     banner.className = "galetes";
     banner.setAttribute("role", "region");
-    banner.innerHTML = `<p></p><div class="botons"><button type="button" data-tria="no"></button><button type="button" data-tria="si"></button></div>`;
+    banner.innerHTML = `
+      <div class="resum">
+        <p></p>
+        <div class="botons">
+          <button type="button" data-accio="essencials"></button>
+          <button type="button" data-accio="totes"></button>
+          <button type="button" data-accio="personalitzar"></button>
+        </div>
+      </div>
+      <div class="panell">
+        <p><strong class="panell-titol"></strong></p>
+        <div class="categoria">
+          <div><p><strong class="cat-ess-nom"></strong></p><p class="cat-ess-text"></p></div>
+          <span class="sempre"></span>
+        </div>
+        <div class="categoria">
+          <div><p><strong class="cat-ana-nom"></strong></p><p class="cat-ana-text"></p></div>
+          <label><input type="checkbox"><span class="interruptor"></span></label>
+        </div>
+        <div class="botons">
+          <button type="button" data-accio="tornar"></button>
+          <button type="button" data-accio="desar"></button>
+        </div>
+      </div>`;
+    banner.querySelector("input").checked = llegir() === "si";
     pintarTextos();
     banner.addEventListener("click", (e) => {
-      const boto = e.target.closest("[data-tria]");
+      const boto = e.target.closest("[data-accio]");
       if (!boto) return;
-      const tria = boto.dataset.tria;
-      desar(tria);
-      if (tria === "si") carregarClarity(); else treureClarity();
-      amagar();
+      const accio = boto.dataset.accio;
+      if (accio === "totes") aplicar(true);
+      else if (accio === "essencials") aplicar(false);
+      else if (accio === "desar") aplicar(banner.querySelector("input").checked);
+      else if (accio === "personalitzar") { banner.classList.add("obert"); banner.querySelector("input").focus(); }
+      else if (accio === "tornar") { banner.classList.remove("obert"); banner.querySelector("[data-accio='personalitzar']").focus(); }
     });
     document.body.appendChild(banner);
     requestAnimationFrame(() => requestAnimationFrame(() => banner.classList.add("visible")));
@@ -164,8 +267,11 @@ const CLARITY_ID = "zvynenn218";
   // Si es canvia d'idioma amb els botons CA/ES/EN, el bàner també canvia
   new MutationObserver(pintarTextos).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  // Per al botó «Canviar la meva tria» de l'avís legal
-  window.obrirGaletes = mostrar;
+  // Per al botó «Canviar la meva tria» de l'avís legal: obre directament el panell
+  window.obrirGaletes = function () {
+    mostrar();
+    banner.classList.add("obert");
+  };
 
   // ----- En obrir la pàgina -----
   const tria = llegir();
