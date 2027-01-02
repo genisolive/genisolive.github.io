@@ -81,7 +81,7 @@ function idiomaInicial() {
   const enllac = new URLSearchParams(location.search).get("lang");
   let triat = null;
   try { triat = localStorage.getItem("arrel-idioma"); } catch (e) { /* navegació privada */ }
-  for (const opcio of [enllac, triat]) if (textos[opcio]) return opcio;
+  for (const opcio of [enllac, triat]) if (Object.hasOwn(textos, opcio ?? "")) return opcio;
   const navegador = (navigator.language || "ca").slice(0, 2);
   return navegador === "es" ? "es" : navegador === "en" ? "en" : "ca";
 }

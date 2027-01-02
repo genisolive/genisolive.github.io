@@ -81,3 +81,6 @@ idiomes.forEach((idioma, i) => {
   fs.writeFileSync(path.join(desti, "avis-legal", "index.html"), legal);
   console.log("Fet:", path.relative(path.dirname(carpeta), path.join(desti, "index.html")));
 });
+
+// Les proteccions de seguretat de la capçalera (vegeu seguretat.js)
+require("../seguretat.js");

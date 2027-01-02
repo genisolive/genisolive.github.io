@@ -6,6 +6,8 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mxrGjsd6RBVp4IaqjSZNzoQIvGuSbI6rRcbaBrkzUxM=' 'sha256-WZRJfWvsnNCPcxzZwvyhovnZGqhZaC+8gPGPRbx6wTk=' 'sha256-du/GJZjktpzj9SxxQpWUtVXQDCe+s54e+oVVJKRG6YU=' https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://c.bing.com; frame-src 'self'; form-action 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex">
   <meta name="description" content="Avís legal i política de privacitat de la web de Genís Olivé, dissenyador web per a comerços.">
@@ -41,6 +43,8 @@
     }
     @keyframes pagina-entra { from { opacity: 0; transform: translateY(24px); } }
   </style>
+  <!-- Si una altra web fica aquesta pàgina dins d'un marc (per enganyar qui hi clica), l'amaguem i obrim la bona -->
+  <script>if (window.self !== window.top) { document.documentElement.style.display = "none"; window.top.location.href = window.self.location.href; }</script>
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -80,7 +84,7 @@
       <h2 id="galetes">Galetes (cookies)</h2>
       <p>Si ho acceptes al bàner, faig servir <strong>Microsoft Clarity</strong> (de Microsoft) per veure, de manera anònima, on clica la gent, fins on baixa i com es mou per la web. Així sé què funciona i què he de millorar. Clarity desa unes galetes al teu navegador (<code>_clck</code> i <code>_clsk</code>, d'1 any i 1 dia) i no veu el que escrius als formularis. Més informació a la <a href="https://privacy.microsoft.com/ca-es/privacystatement">declaració de privadesa de Microsoft</a>.</p>
       <p>Si prems «Rebutjar», Clarity no es carrega. A més, la web desa al teu navegador l'idioma que tries i la teva resposta al bàner, perquè la propera vegada no te la torni a demanar. Les botigues de mostra «Ca la Flama» i «Radi» hi desen les comandes de prova que fas, sense nom ni telèfon; les pots esborrar des de la mateixa botiga. Les lletres de totes les webs estan guardades aquí mateix. Algunes webs de mostra tenen un mapa de Google que <strong>només es carrega si prems «Mostrar el mapa»</strong>; llavors Google pot desar-hi galetes pròpies.</p>
-      <p><button type="button" class="tria-galetes" onclick="obrirGaletes()">Canviar la meva tria</button></p>
+      <p><button type="button" class="tria-galetes">Canviar la meva tria</button></p>
     </article>
 
     <!-- ==================== CASTELLANO ==================== -->
@@ -109,7 +113,7 @@
       <h2 id="es-cookies">Cookies</h2>
       <p>Si lo aceptas en el banner, uso <strong>Microsoft Clarity</strong> (de Microsoft) para ver, de forma anónima, dónde hace clic la gente, hasta dónde baja y cómo se mueve por la web. Así sé qué funciona y qué debo mejorar. Clarity guarda unas cookies en tu navegador (<code>_clck</code> y <code>_clsk</code>, de 1 año y 1 día) y no ve lo que escribes en los formularios. Más información en la <a href="https://privacy.microsoft.com/es-es/privacystatement">declaración de privacidad de Microsoft</a>.</p>
       <p>Si pulsas «Rechazar», Clarity no se carga. Además, la web guarda en tu navegador el idioma que eliges y tu respuesta al banner, para no volver a preguntártelo. Las tiendas de muestra «Ca la Flama» y «Radi» guardan en él los pedidos de prueba que haces, sin nombre ni teléfono; puedes borrarlos desde la propia tienda. Las letras de todas las webs están guardadas aquí mismo. Algunas webs de muestra tienen un mapa de Google que <strong>solo se carga si pulsas «Mostrar el mapa»</strong>; entonces Google puede guardar sus propias cookies.</p>
-      <p><button type="button" class="tria-galetes" onclick="obrirGaletes()">Cambiar mi elección</button></p>
+      <p><button type="button" class="tria-galetes">Cambiar mi elección</button></p>
     </article>
 
     <!-- ==================== ENGLISH ==================== -->
@@ -138,7 +142,7 @@
       <h2 id="en-cookies">Cookies</h2>
       <p>If you accept in the banner, I use <strong>Microsoft Clarity</strong> (by Microsoft) to see, anonymously, where people click, how far they scroll and how they move around the site. That way I know what works and what to improve. Clarity stores some cookies in your browser (<code>_clck</code> and <code>_clsk</code>, lasting 1 year and 1 day) and doesn't see what you type in forms. More in <a href="https://privacy.microsoft.com/en-gb/privacystatement">Microsoft's privacy statement</a>.</p>
       <p>If you press “Reject”, Clarity isn't loaded. The site also saves your chosen language and your answer to the banner in your browser, so it won't ask again. The “Ca la Flama” and “Radi” sample shops save the test orders you place there, without name or phone number; you can clear them from the same shop. The fonts of all the websites are stored right here. Some sample websites have a Google map that <strong>only loads if you press “Show the map”</strong>; Google may then store its own cookies.</p>
-      <p><button type="button" class="tria-galetes" onclick="obrirGaletes()">Change my choice</button></p>
+      <p><button type="button" class="tria-galetes">Change my choice</button></p>
     </article>
   </main>
 
@@ -160,6 +164,7 @@
       else window.scrollTo(0, 0);
     }
     window.addEventListener("hashchange", mostrar);
+    document.querySelectorAll(".tria-galetes").forEach((b) => b.addEventListener("click", () => window.obrirGaletes()));
     mostrar();
   </script>
   <script src="/cookies.js?v=4"></script>

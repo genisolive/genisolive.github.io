@@ -74,6 +74,9 @@ for (const [idioma, datos] of Object.entries(idiomas)) {
   console.log(`✓ ${datos.archivo}`);
 }
 
+// Las protecciones de seguridad de la cabecera (ver seguretat.js)
+require("./seguretat.js");
+
 if (faltan) {
   console.log(`\nFaltan ${faltan} textos: añádelos en idioma.js y vuelve a ejecutar.`);
   process.exitCode = 1;

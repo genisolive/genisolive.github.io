@@ -4,6 +4,8 @@
 <html lang="ca">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-mxrGjsd6RBVp4IaqjSZNzoQIvGuSbI6rRcbaBrkzUxM=' 'sha256-TvCxGA90lAYuDpYC9GCoAkGesbJ/5dNaCg9LaAMesQA=' https://*.clarity.ms; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.clarity.ms https://c.bing.com https://api.web3forms.com; frame-src 'self'; form-action 'self' https://api.web3forms.com; object-src 'none'; base-uri 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#98a29e">
   <!-- Prueba para Google Search Console de que la web es de Genís (no es secreta) -->
@@ -67,6 +69,8 @@
     "priceRange": "250–700 €"
   }
   </script>
+  <!-- Si una altra web fica aquesta pàgina dins d'un marc (per enganyar qui hi clica), l'amaguem i obrim la bona -->
+  <script>if (window.self !== window.top) { document.documentElement.style.display = "none"; window.top.location.href = window.self.location.href; }</script>
   <link rel="stylesheet" href="/style.css?v=45">
   <!-- Si qui mira la web té un Android, el mòbil de les demos es dibuixa com un Android
        (foradet de càmera en lloc de la illa de l'iPhone). Va aquí dalt perquè no es vegi el canvi. -->
@@ -486,7 +490,7 @@
   <script src="/desplegables.js?v=14"></script>
   <script src="/menu-movil.js?v=13"></script>
   <script src="/copiar.js?v=18"></script>
-  <script src="/contacto.js?v=10"></script>
+  <script src="/contacto.js?v=11"></script>
   <script src="/cookies.js?v=4"></script>
 </body>
 </html>
