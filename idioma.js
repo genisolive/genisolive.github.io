@@ -77,7 +77,7 @@ const textos = {
     f5: "<span>En aprovar-la</span><span>Primer pagament (50 %).</span><span>Confirmació del pagament.</span>",
     f6: "<span>Dia 5–8</span><span>Ajustos: canviem colors, textos i fotos (2 rondes a la Bàsica i 3 a la Completa i a la Botiga).</span><span>Cada canvi, visible al mateix enllaç.</span>",
     f7: "<span>Dia 8–9</span><span>Revisió final: provo la web en diversos mòbils, tots els botons i que carregui ràpid.</span><span>Una web sense errors.</span>",
-    f8: "<span>Dia 9–10</span><span>Creem junts el teu compte d'allotjament, gratuït, i si vols comprem el domini. Publico la web i fas el segon pagament (50 %).</span><span>La teva web en línia i l'accés a tot.</span>",
+    f8: "<span>Dia 9–10</span><span>Creem junts el teu compte d'allotjament, gratuït, i si has comprat un domini, el connecto a la web. La publico i fas el segon pagament (50 %).</span><span>La teva web en línia i l'accés a tot.</span>",
     f10: "<span>30 dies</span><span>Seguiment: si alguna cosa falla, l'arreglo gratis.</span><span>Tranquil·litat.</span>",
     flujoHerramientas: "Faig servir eines modernes, inclosa la intel·ligència artificial, per treballar més ràpid, i reviso cada detall a mà. La teva web queda al teu propi compte, en un servei professional, ràpid i segur, i no pagues res per allotjar-la.",
     // --- Garantia ---
@@ -236,7 +236,7 @@ const textos = {
     f5: "<span>Al aprobarla</span><span>Primer pago (50 %).</span><span>Confirmación del pago.</span>",
     f6: "<span>Día 5–8</span><span>Ajustes: cambiamos colores, textos y fotos (2 rondas en la Básica y 3 en la Completa y en la Tienda).</span><span>Cada cambio, visible en el mismo enlace.</span>",
     f7: "<span>Día 8–9</span><span>Revisión final: pruebo la web en varios móviles, todos los botones y que cargue rápido.</span><span>Una web sin errores.</span>",
-    f8: "<span>Día 9–10</span><span>Creamos juntos tu cuenta de alojamiento, gratuita, y si quieres compramos el dominio. Publico la web y haces el segundo pago (50 %).</span><span>Tu web en línea y el acceso a todo.</span>",
+    f8: "<span>Día 9–10</span><span>Creamos juntos tu cuenta de alojamiento, gratuita, y si has comprado un dominio, lo conecto a la web. La publico y haces el segundo pago (50 %).</span><span>Tu web en línea y el acceso a todo.</span>",
     f10: "<span>30 días</span><span>Seguimiento: si algo falla, lo arreglo gratis.</span><span>Tranquilidad.</span>",
     flujoHerramientas: "Uso herramientas modernas, incluida la inteligencia artificial, para trabajar más rápido, y reviso cada detalle a mano. Tu web queda en tu propia cuenta, en un servicio profesional, rápido y seguro, y no pagas nada por alojarla.",
     // --- Garantía ---
@@ -395,7 +395,7 @@ const textos = {
     f5: "<span>Once approved</span><span>First payment (50%).</span><span>Payment confirmation.</span>",
     f6: "<span>Days 5–8</span><span>Changes: colours, text and photos (2 rounds for Basic, 3 for Complete and Shop).</span><span>Every change on the same link.</span>",
     f7: "<span>Days 8–9</span><span>Final check: I test it on several phones, every button, and make sure it loads fast.</span><span>A website with no errors.</span>",
-    f8: "<span>Days 9–10</span><span>We set up your free hosting account together and, if you want, buy the domain. I publish the website and you make the second payment (50%).</span><span>Your live website and access to everything.</span>",
+    f8: "<span>Days 9–10</span><span>We set up your free hosting account together and, if you've bought a domain, I connect it to the website. I publish it and you make the second payment (50%).</span><span>Your live website and access to everything.</span>",
     f10: "<span>30 days</span><span>Follow-up: if anything breaks, I fix it for free.</span><span>Peace of mind.</span>",
     flujoHerramientas: "I use modern tools, including AI, to work faster, and I check every detail by hand. Your website lives in your own account, on a professional service that's fast and secure, and you pay nothing to host it.",
     // --- Guarantee ---
