@@ -11,6 +11,11 @@ const LLETRES = {
   barri: [["Alfa Slab One", "alfa-slab-one-latin", "400"], ["Work Sans", "work-sans-latin", "100 900"]],
 };
 
+// El navegador bloqueja tot el que no surti en aquesta llista: si la web ha de carregar res d'un altre lloc, afegeix-l'hi
+const PROTECCIO = [
+  `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-src https://www.google.com https://maps.google.com; form-action 'self'; object-src 'none'; base-uri 'none'">`,
+  `<meta name="referrer" content="strict-origin-when-cross-origin">`,
+];
 const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const json = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
 const hora = (m) => `${Math.floor((m % 1440) / 60)}:${String(m % 60).padStart(2, "0")}`;
@@ -71,7 +76,7 @@ function pagina(f, idioma, fotos, versio) {
 
   const titol = `${f.nom} · ${f.adreca.poblacio}`;
   const cap = [
-    `<meta charset="utf-8">`, `<meta name="viewport" content="width=device-width, initial-scale=1">`,
+    `<meta charset="utf-8">`, ...PROTECCIO, `<meta name="viewport" content="width=device-width, initial-scale=1">`,
     `<title>${esc(titol)}</title>`, `<meta name="description" content="${esc(t(f.descripcio))}">`,
     !f.publicada && `<meta name="robots" content="noindex">`,
     `<meta name="theme-color" content="${f.estil === "barri" ? f.colors.principal : f.colors.fons}">`,

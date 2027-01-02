@@ -15,7 +15,7 @@ function idiomaInicial() {
   const enllac = new URLSearchParams(location.search).get("lang");
   let triat = null;
   try { triat = localStorage.getItem("radi-idioma"); } catch (e) { /* navegació privada */ }
-  for (const opcio of [enllac, triat]) if (textos[opcio]) return opcio;
+  for (const opcio of [enllac, triat]) if (Object.hasOwn(textos, opcio ?? "")) return opcio;
   const navegador = (navigator.language || "ca").slice(0, 2);
   return textos[navegador] ? navegador : "ca";
 }
@@ -177,7 +177,6 @@ document.getElementById("veure-mapa").addEventListener("click", () => {
   iframe.src = "https://www.google.com/maps?q=Carrer+de+Pujades+112,+08005+Barcelona&output=embed";
   iframe.title = f().mapaTitol;
   iframe.loading = "lazy";
-  iframe.referrerPolicy = "no-referrer-when-downgrade";
   document.getElementById("mapa").replaceChildren(iframe);
 });
 

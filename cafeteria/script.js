@@ -49,7 +49,7 @@ function idiomaInicial() {
   const triat = llegirGuardat("tassa-idioma");
   const enllac = new URLSearchParams(location.search).get("lang");
   const navegador = (navigator.language || "ca").slice(0, 2);
-  for (const opcio of [enllac, triat]) if (textos[opcio]) return opcio;
+  for (const opcio of [enllac, triat]) if (Object.hasOwn(textos, opcio ?? "")) return opcio;
   if (navegador === "es") return "es";
   if (navegador === "ca") return "ca";
   return navegador === "en" ? "en" : "ca";

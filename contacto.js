@@ -161,7 +161,10 @@ document.addEventListener("click", (evento) => {
 // Si alguien entra con un enlace directo a una sección, vamos de golpe (sin recorrer
 // toda la página) y solo una vez más cuando acaba de cargar, si aún no ha tocado nada.
 if (location.hash.length > 1) {
-  const destino = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  // Una dirección mal escrita (#%) no tiene que romper nada
+  let id = "";
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* res */ }
+  const destino = document.getElementById(id);
   direccionLimpia();
   if (destino) {
     const ir = () => destino.scrollIntoView({ behavior: "instant" });

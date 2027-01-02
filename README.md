@@ -40,3 +40,10 @@ Cada idioma tiene su propia dirección (así Google los encuentra todos):
 ## Fotos de les demos (mòbil)
 
 Al mòbil, el portafoli ensenya una foto de cada demo (`assets/demos/`) en lloc de la web de verdad, perquè no es quedi sense memòria. Si canvies la portada d'una demo, torna a fer les fotos amb `node generar-fotos-demos.js` (les instruccions són a dalt del fitxer).
+
+## Seguridad
+
+Cada página lleva arriba una lista de lo que puede cargar (Content-Security-Policy). Lo que no está en la lista, el navegador lo bloquea.
+
+- Si añades una página, cambias un `<script>` escrito dentro de un HTML o quieres cargar algo de otra web (un vídeo, otro mapa...), mira `seguretat.js` y ejecuta: `node seguretat.js`
+- Este repositorio es público: nunca subas contraseñas ni claves. `.gitignore` frena los archivos típicos (`.env`, `.dev.vars`).
